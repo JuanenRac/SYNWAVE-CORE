@@ -13,7 +13,7 @@ from enum import StrEnum
 class Severity(StrEnum):
     INFO = "INFO"
     WARNING = "WARNING"
-    MAJOR = "MAJOR"
+    ERROR = "ERROR"
     CRITICAL = "CRITICAL"
 
 

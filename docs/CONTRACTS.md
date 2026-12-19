@@ -17,6 +17,12 @@ The Python package reads the schemas from a checkout of this repository; an inst
 | Alarm and event | `alarm`, `event` | `alarms` | Acknowledging does not clear; a gap in the sequence asks for a snapshot. |
 | Command and first answer | `command`, `command-result` | none | Each command has an identifier of its own. |
 
+## Severities and roles
+
+Alarms and events are `INFO`, `WARNING`, `ERROR` or `CRITICAL`. The roles are viewer, operator, engineer, service and administrator.
+
+The error codes here are those of the hardware and software contract. The API has a catalogue of its own, to be defined with SYNWAVE-SERVER.
+
 ## Configuration transaction
 
 `CREATED` -> `STAGED` -> `VALIDATED` -> `PREPARED` -> `COMMITTED` -> `COMPLETE`
@@ -38,7 +44,8 @@ These are left out on purpose, not filled with a guess:
 
 - serialisation, byte order, message size limits, integrity algorithm and the format of a deadline;
 - the link between the compute module and the FPGA: framing, message identifiers and register map;
-- inter-process communication, asynchronous topics and API paths;
+- inter-process communication;
+- messaging topics (MQTT and WebSocket), API paths and API error codes, which are defined with SYNWAVE-SERVER;
 - freshness limits and timeouts, which come from measurement and safety analysis;
 - severity, retry and latching of each error code;
 - the permissions of each role;
