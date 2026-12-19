@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "SYNWAVE",
+  "name": "SYNWAVE-CORE",
+  "version": "0.0.1",
+  "role": "Domain model, contracts and shared definitions",
+  "stack": "Python 3.11+, JSON Schema, OpenAPI 3.1",
+  "technologies": [
+    "Python",
+    "JSON Schema",
+    "OpenAPI",
+    "Contracts"
+  ],
+  "deployment_target": "Library used by the other repositories",
+  "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
+  "family": "Platform",
+  "parent": "SYNWAVE",
+  "native_version": "0.0.1",
+  "build": "python -m unittest discover -s tests",
+  "notes": "Repository skeleton. Python package with telemetry quality states, configuration transaction states and roles; telemetry JSON schema; first OpenAPI file; tests. Nothing has run on SYNWAVE hardware."
+}

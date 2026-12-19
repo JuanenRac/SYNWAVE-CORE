@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: SYNWAVE server API
+  version: "0.0.1"
+  license:
+    name: GPL-3.0-or-later
+    identifier: GPL-3.0-or-later
+paths:
+  /api/health:
+    get:
+      summary: Health of the server
+      responses:
+        "200":
+          description: The server is running; transmit is inhibited
+  /api/info:
+    get:
+      summary: Name and version
+      responses:
+        "200":
+          description: Identification of the server
