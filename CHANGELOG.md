@@ -4,8 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Error codes, message envelope check and subsystem health states.
+- Configuration transactions: idempotency, discard on interruption, commit guard and readback.
+- Transmitter states, RF condition from the mute feedback and the software transmit permission with freshness.
+- Profile life cycle and validation results; alarms, event severities and detection of missed events.
+- JSON schemas for the envelope, configuration transaction, event, alarm, command and command answer, with a checker without dependencies.
+- Conformance documents and the exported model (`schemas/conformance/`), and the contracts document (`docs/CONTRACTS.md`).
+
 ### Changed
 
+- Configuration transaction states are now CREATED, STAGED, VALIDATED, PREPARED, COMMITTED and COMPLETE, with REJECTED, ABORTED, EXPIRED and ROLLBACK_REQUIRED. COMMIT_REQUESTED is gone.
+- The telemetry schema identifies a reading by `schema_version`, `metric_id` and `source_id`, replacing `source` and `name`; `age_ms` is optional and a VALID reading must carry a value.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
 

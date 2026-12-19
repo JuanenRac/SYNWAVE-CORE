@@ -1,0 +1,100 @@
+# =============================================================================
+# SYNWAVE - src/synwave_core/transmitter.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
+"""Operating states of the transmitter, the RF condition shown to people and the software transmit permission.
+
+This is the software view. The hardware interlock has its own permission and the last word.
+"""
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+
+
+class TransmitterState(StrEnum):
+    STOPPED = "STOPPED"
+    VALIDATING = "VALIDATING"
+    PREPARING = "PREPARING"
+    READY_MUTED = "READY_MUTED"
+    TX_ACTIVE = "TX_ACTIVE"
+    STOPPING = "STOPPING"
+    FAULT_MUTED = "FAULT_MUTED"
+    RECOVERY_REQUIRED = "RECOVERY_REQUIRED"
+
+
+class RfCondition(StrEnum):
+    MUTED = "MUTED"
+    ACTIVE = "ACTIVE"
+    FAULT_MUTED = "FAULT-MUTED"
+    UNKNOWN = "UNKNOWN"
+
+
+_S = TransmitterState
+
+TRANSMITTER_TRANSITIONS: dict[TransmitterState, frozenset[TransmitterState]] = {
+    _S.STOPPED: frozenset({_S.VALIDATING, _S.FAULT_MUTED}),
+    _S.VALIDATING: frozenset({_S.PREPARING, _S.STOPPED, _S.FAULT_MUTED}),
+    _S.PREPARING: frozenset({_S.READY_MUTED, _S.STOPPED, _S.FAULT_MUTED}),
+    _S.READY_MUTED: frozenset({_S.TX_ACTIVE, _S.STOPPING, _S.STOPPED, _S.FAULT_MUTED}),
+    _S.TX_ACTIVE: frozenset({_S.STOPPING, _S.FAULT_MUTED}),
+    _S.STOPPING: frozenset({_S.STOPPED, _S.FAULT_MUTED}),
+    _S.FAULT_MUTED: frozenset({_S.RECOVERY_REQUIRED}),
+    _S.RECOVERY_REQUIRED: frozenset({_S.VALIDATING, _S.STOPPED, _S.FAULT_MUTED}),
+}
+
+
+def can_move(current: TransmitterState, new: TransmitterState) -> bool:
+    return new in TRANSMITTER_TRANSITIONS[current]
+
+
+def state_after_restart(previous: TransmitterState | None) -> TransmitterState:
+    """Nothing resumes by itself: a restart leaves the transmitter stopped, and a fault is still there."""
+    if previous in (_S.FAULT_MUTED, _S.RECOVERY_REQUIRED):
+        return _S.FAULT_MUTED
+    return _S.STOPPED
+
+
+def rf_condition(state: TransmitterState | None, mute_feedback: bool | None) -> RfCondition:
+    """What to show, from the state and the physical mute feedback; a missing or contradicting reading is unknown."""
+    if state is None or mute_feedback is None:
+        return RfCondition.UNKNOWN
+    if not mute_feedback:
+        return RfCondition.ACTIVE if state is _S.TX_ACTIVE else RfCondition.UNKNOWN
+    if state is _S.TX_ACTIVE:
+        return RfCondition.UNKNOWN
+    return RfCondition.FAULT_MUTED if state is _S.FAULT_MUTED else RfCondition.MUTED
+
+
+class TxCondition(StrEnum):
+    TX_REQUEST = "TX_REQUEST"
+    SYSTEM_READY = "SYSTEM_READY"
+    CONFIG_VALID = "CONFIG_VALID"
+    FPGA_READY = "FPGA_READY"
+    DAC_READY = "DAC_READY"
+    CLOCKS_VALID = "CLOCKS_VALID"
+    PA_READY = "PA_READY"
+    COOLING_OK = "COOLING_OK"
+    RF_PATH_VALID = "RF_PATH_VALID"
+    WATCHDOG_OK = "WATCHDOG_OK"
+    INTERLOCK_OK = "INTERLOCK_OK"
+    NO_LATCHED_FAULT = "NO_LATCHED_FAULT"
+
+
+@dataclass(frozen=True)
+class Signal:
+    """One condition as last read. The freshness limit comes from the installation; there is no default."""
+
+    value: bool | None
+    age_ms: int | None
+    limit_ms: int
+
+    def holds(self) -> bool:
+        return self.value is True and self.age_ms is not None and 0 <= self.age_ms <= self.limit_ms
+
+
+def tx_blockers(signals: Mapping[TxCondition, Signal]) -> tuple[TxCondition, ...]:
+    """The conditions that are false, stale or missing. Only an empty result permits, as far as software can tell."""
+    return tuple(c for c in TxCondition if c not in signals or not signals[c].holds())

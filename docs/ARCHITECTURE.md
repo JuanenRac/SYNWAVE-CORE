@@ -8,6 +8,6 @@ Flow: Schemas (JSON Schema) -> SYNWAVE-CORE (model and checks) -> Server and ser
 
 ## Today
 
-A small Python package with the telemetry quality states and the configuration transaction states, a JSON schema and a first OpenAPI file, with tests.
+A Python package without dependencies with the shared model: telemetry quality, error codes, message envelope, configuration transaction, transmitter states and transmit permission, profile validation, alarms and events. It comes with JSON schemas, conformance documents for any language and tests. The contracts are a draft, described in `docs/CONTRACTS.md`.
 
 ![Architecture](../images/architecture.svg)
