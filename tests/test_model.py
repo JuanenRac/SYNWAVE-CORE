@@ -11,7 +11,7 @@ from pathlib import Path
 from synwave_core import model, schema
 from synwave_core.alarms import Severity
 from synwave_core.errors import ErrorCode
-from synwave_core.states import ConfigState, Quality
+from synwave_core.states import ConfigState, Quality, Role
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -21,6 +21,10 @@ from export_model import TARGET, render  # noqa: E402
 class ModelTest(unittest.TestCase):
     def test_the_exported_model_is_up_to_date(self):
         self.assertEqual(TARGET.read_text(encoding="utf-8"), render())
+
+    def test_the_severities_and_roles(self):
+        self.assertEqual([s.value for s in Severity], ["INFO", "WARNING", "ERROR", "CRITICAL"])
+        self.assertEqual({r.value for r in Role}, {"viewer", "operator", "engineer", "service", "administrator"})
 
     def test_every_state_of_a_transition_table_exists(self):
         data = model.model()

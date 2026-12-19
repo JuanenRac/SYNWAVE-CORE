@@ -120,7 +120,7 @@
     "Severity": [
       "INFO",
       "WARNING",
-      "MAJOR",
+      "ERROR",
       "CRITICAL"
     ]
   },

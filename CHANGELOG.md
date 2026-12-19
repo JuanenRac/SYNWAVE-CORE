@@ -15,6 +15,9 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Alarm and event severities are INFO, WARNING, ERROR and CRITICAL; ERROR replaces MAJOR.
+- README (eight languages): what the repository holds today.
+- The contracts document states the severities and roles, and what is defined together with the server.
 - Configuration transaction states are now CREATED, STAGED, VALIDATED, PREPARED, COMMITTED and COMPLETE, with REJECTED, ABORTED, EXPIRED and ROLLBACK_REQUIRED. COMMIT_REQUESTED is gone.
 - The telemetry schema identifies a reading by `schema_version`, `metric_id` and `source_id`, replacing `source` and `name`; `age_ms` is optional and a VALID reading must carry a value.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.

@@ -56,7 +56,7 @@ Não depende de nenhum outro repositório. O servidor, os serviços e os cliente
 
 ## 🔧 O que existe hoje
 
-Um pequeno pacote Python com os estados de qualidade da telemetria e da transação de configuração, um esquema JSON e um primeiro ficheiro OpenAPI, com testes.
+Um pacote Python sem dependências com o modelo comum: qualidade da telemetria, códigos de erro, envelope das mensagens, transação de configuração, estados do transmissor e permissão de emissão, validação de perfis, alarmes e eventos. Inclui esquemas JSON, documentos de conformidade para qualquer linguagem e testes. Os contratos são um rascunho, descrito em `docs/CONTRACTS.md`.
 
 ## 📊 Estado do projeto
 
