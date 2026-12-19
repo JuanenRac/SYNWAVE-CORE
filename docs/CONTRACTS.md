@@ -1,0 +1,45 @@
+# SYNWAVE-CORE contracts
+
+**Draft.** These contracts describe the intended behaviour of SYNWAVE. They are not a frozen interface and nothing has run on SYNWAVE hardware.
+
+The schemas are in [schemas](../schemas), documents that every implementation must accept or refuse are in [schemas/conformance](../schemas/conformance), and
+[model.json](../schemas/conformance/model.json) lists every value and transition for consumers in other languages.
+The Python package reads the schemas from a checkout of this repository; an installed package alone does not carry them.
+
+| Contract | Schema | Python module | Rule that matters |
+|---|---|---|---|
+| Telemetry reading | `telemetry` | `states` | A missing, old or faulty reading is never zero and never good. |
+| Message envelope | `envelope` | `envelope` | An unknown major version or an older boot is refused. |
+| Configuration transaction | `config-transaction` | `transactions` | Complete only after a matching readback; it never arms. |
+| Transmitter state | none yet | `transmitter` | Only `READY_MUTED` reaches `TX_ACTIVE`; a restart never resumes. |
+| Transmit permission | none yet | `transmitter` | Every condition fresh and true; unknown counts as false. |
+| Profile and validation report | none yet | `profiles` | A block or a rule without evaluation does not pass. |
+| Alarm and event | `alarm`, `event` | `alarms` | Acknowledging does not clear; a gap in the sequence asks for a snapshot. |
+| Command and first answer | `command`, `command-result` | none | Each command has an identifier of its own. |
+
+## Configuration transaction
+
+`CREATED` -> `STAGED` -> `VALIDATED` -> `PREPARED` -> `COMMITTED` -> `COMPLETE`
+
+Before `COMMITTED` it may end as `REJECTED`, `ABORTED` or `EXPIRED`. A partial commit or a readback that differs ends as `ROLLBACK_REQUIRED`.
+The commit needs, read at that moment: same boot, base generation equal to the active one, target equal to base plus one, same payload digest,
+mute confirmed, disarmed, compatible hardware, no latched fault and a transaction that has not expired.
+
+## Transmitter
+
+`STOPPED` -> `VALIDATING` -> `PREPARING` -> `READY_MUTED` -> `TX_ACTIVE` -> `STOPPING` -> `STOPPED`
+
+A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
+permission is a diagnosis: the independent hardware interlock has its own and has the last word.
+
+## Not decided yet
+
+These are left out on purpose, not filled with a guess:
+
+- serialisation, byte order, message size limits, integrity algorithm and the format of a deadline;
+- the link between the compute module and the FPGA: framing, message identifiers and register map;
+- inter-process communication, asynchronous topics and API paths;
+- freshness limits and timeouts, which come from measurement and safety analysis;
+- severity, retry and latching of each error code;
+- the permissions of each role;
+- schemas for transmission profiles, installation and hardware inventory, measurements, power amplifier modules and release manifests.
