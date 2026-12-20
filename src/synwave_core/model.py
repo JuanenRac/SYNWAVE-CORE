@@ -1,6 +1,6 @@
 # =============================================================================
 # SYNWAVE - src/synwave_core/model.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """The model as plain data, so that consumers in other languages can check themselves against it."""
