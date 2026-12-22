@@ -38,6 +38,13 @@ mute confirmed, disarmed, compatible hardware, no latched fault and a transactio
 A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
 permission is a diagnosis: the independent hardware interlock has its own and has the last word.
 
+## Mute confirmation
+
+A request to mute is not a mute. It is confirmed only when three readings agree: the mute command held by the FPGA, the permit feedback of
+the inhibit circuit (no permit) and the RF detector after the switch (silence). A reading that contradicts the others is a mismatch: the latched
+`CRITICAL` alarm `RF_MUTE_FEEDBACK_MISMATCH`, once the time to confirm has passed. A missing reading never confirms. Every combination is listed
+under `mute_confirmation` in `model.json`.
+
 ## Not decided yet
 
 These are left out on purpose, not filled with a guess:
