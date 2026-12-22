@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Canonical transmitter states and how the operating states read in them (`synwave_core.canonical`, `canonical-states.json`), added without changing any value sent on the wire; host tests only.
+- Variant rules (`synwave_core.variants`, `variants.json`): the DAC module that was read, no FM and DAB together with the ECO module, channel maxima and an exact-row power table of the PA; a missing figure refuses. Host model only; the server does not call it yet.
+
 ### Changed
 
 - README (eight languages) and architecture page brought up to date from the shared sources: the contracts tell a request to mute RF from a confirmed mute.
