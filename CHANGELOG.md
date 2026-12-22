@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 - Profile life cycle and validation results; alarms, event severities and detection of missed events.
 - JSON schemas for the envelope, configuration transaction, event, alarm, command and command answer, with a checker without dependencies.
 - Conformance documents and the exported model (`schemas/conformance/`), and the contracts document (`docs/CONTRACTS.md`).
+- The OpenAPI contract of the server (`openapi/synwave-server.yaml`) now describes every route of `/api/v1` with its method, permission, command action and target, request and answer schemas, the answer envelope, the error catalogue (`code`, `retryable`, `details`), bearer authentication and the safety rules: nothing arms or transmits, a commit needs every interlock guard and a mute request is never refused for the state of the server.
+- Tests that read the OpenAPI contract (with a reader for the small YAML subset it uses): every reference resolves, every route names its permission and failures, the enums equal the exported model, the error catalogue is consistent and no route arms or transmits.
 
 ### Changed
 
