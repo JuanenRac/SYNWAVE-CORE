@@ -62,7 +62,7 @@ Non dipende da altri repository. Server, servizi e client prendono da qui la for
 
 ## 🔧 Cosa c'è oggi
 
-Un pacchetto Python senza dipendenze con il modello comune: qualità della telemetria, codici di errore, busta dei messaggi, transazione di configurazione, stati del trasmettitore e permesso di trasmissione, validazione dei profili, allarmi ed eventi. Comprende schemi JSON, documenti di conformità per qualsiasi linguaggio, il contratto OpenAPI di ogni percorso del server e il contratto AsyncAPI dei suoi messaggi WebSocket e MQTT, e test che leggono entrambi i contratti. I contratti sono una bozza, descritta in `docs/CONTRACTS.md`.
+Un pacchetto Python senza dipendenze con il modello comune: qualità della telemetria, codici di errore, busta dei messaggi, transazione di configurazione, stati del trasmettitore e permesso di trasmissione, validazione dei profili, allarmi ed eventi. Comprende schemi JSON, documenti di conformità per qualsiasi linguaggio, il contratto OpenAPI di ogni percorso del server e il contratto AsyncAPI dei suoi messaggi WebSocket e MQTT, e test che leggono entrambi i contratti. I contratti sono una bozza, descritta in `docs/CONTRACTS.md`. Distinguono una richiesta di silenziamento RF (richiesta, confermata o non confermata) da un silenziamento confermato, che richiede tre letture concordi.
 
 ## 📊 Stato del progetto
 
