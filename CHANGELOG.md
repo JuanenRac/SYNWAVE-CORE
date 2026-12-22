@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Manual package build (`package-build.yml`, started by hand): the Python wheel and source archive, with `SHA256SUMS` and a build-provenance attestation. The files are not signed and no release is published by it.
 - Error codes, message envelope check and subsystem health states.
 - Configuration transactions: idempotency, discard on interruption, commit guard and readback.
 - Transmitter states, RF condition from the mute feedback and the software transmit permission with freshness.
