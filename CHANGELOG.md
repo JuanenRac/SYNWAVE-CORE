@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README (eight languages) and architecture page brought up to date from the shared sources: the contracts tell a request to mute RF from a confirmed mute.
 - The server contracts tell a mute request from a confirmed mute: `POST /api/v1/rf/inhibit` answers 202, and the transmitter view carries `mute_request` with `REQUESTED`, `CONFIRMED` (only from a mute reading) or `UNCONFIRMED` (deadline passed or the reading lost).
 - A mute is confirmed only when three readings agree (FPGA command, inhibit circuit permit feedback, RF detector): `mute_confirmation` in the model, its full table in `model.json`, `mute_feedback` in the transmitter view and the simulator faults `mute_command_lost` and `rf_permit_stuck`.
 
