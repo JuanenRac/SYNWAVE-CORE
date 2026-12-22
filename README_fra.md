@@ -62,7 +62,7 @@ Il ne dépend d'aucun autre dépôt. Le serveur, les services et les clients y p
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un paquet Python sans dépendances avec le modèle commun : qualité de la télémétrie, codes d'erreur, enveloppe des messages, transaction de configuration, états de l'émetteur et autorisation d'émettre, validation des profils, alarmes et événements. Il est accompagné de schémas JSON, de documents de conformité pour tout langage et de tests. Les contrats sont une ébauche, décrite dans `docs/CONTRACTS.md`.
+Un paquet Python sans dépendances avec le modèle commun : qualité de la télémétrie, codes d'erreur, enveloppe des messages, transaction de configuration, états de l'émetteur et autorisation d'émettre, validation des profils, alarmes et événements. Il est accompagné de schémas JSON, de documents de conformité pour tout langage, du contrat OpenAPI de chaque route du serveur et du contrat AsyncAPI de ses messages WebSocket et MQTT, et de tests qui lisent les deux contrats. Les contrats sont une ébauche, décrite dans `docs/CONTRACTS.md`.
 
 ## 📊 État du projet
 

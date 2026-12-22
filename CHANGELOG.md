@@ -19,6 +19,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- READMEs regenerated from the shared source.
 - The OpenAPI description now points to the AsyncAPI file for the WebSocket and the MQTT topics.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - Alarm and event severities are INFO, WARNING, ERROR and CRITICAL; ERROR replaces MAJOR.

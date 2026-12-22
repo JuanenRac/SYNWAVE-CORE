@@ -62,7 +62,7 @@ No depende de ningún otro repositorio. El servidor, los servicios y los cliente
 
 ## 🔧 Qué hay hoy
 
-Un paquete Python sin dependencias con el modelo común: calidad de la telemetría, códigos de error, sobre de los mensajes, transacción de configuración, estados del transmisor y permiso de emisión, validación de perfiles, alarmas y eventos. Incluye esquemas JSON, documentos de conformidad para cualquier lenguaje y pruebas. Los contratos son un borrador, descrito en `docs/CONTRACTS.md`.
+Un paquete Python sin dependencias con el modelo común: calidad de la telemetría, códigos de error, sobre de los mensajes, transacción de configuración, estados del transmisor y permiso de emisión, validación de perfiles, alarmas y eventos. Incluye esquemas JSON, documentos de conformidad para cualquier lenguaje, el contrato OpenAPI de cada ruta del servidor y el contrato AsyncAPI de sus mensajes WebSocket y MQTT, y pruebas que leen ambos contratos. Los contratos son un borrador, descrito en `docs/CONTRACTS.md`.
 
 ## 📊 Estado del proyecto
 
