@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-CORE",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "role": "Domain model, contracts and shared definitions",
   "stack": "Python 3.11+, JSON Schema, OpenAPI 3.1",
   "technologies": [
@@ -17,7 +17,7 @@
   "hardware_bound": false,
   "family": "Platform",
   "parent": "SYNWAVE",
-  "native_version": "0.0.1",
+  "native_version": "0.0.2",
   "build": "python -m unittest discover -s tests",
   "notes": "Draft contracts and shared model: telemetry, envelope, configuration transactions, transmitter states, profiles, alarms, events and commands, with JSON schemas, conformance documents and tests. Nothing has run on SYNWAVE hardware."
 }
