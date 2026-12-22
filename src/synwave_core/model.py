@@ -10,14 +10,16 @@ from enum import StrEnum
 from itertools import product
 
 from .alarms import Severity
+from .autonomy import NEVER_COPIED, Refused
 from .errors import ErrorCode
 from .profiles import PROFILE_TRANSITIONS, ProfileState, RuleResult
+from .reference import DEFAULT_ERROR_HZ, DEFAULT_HOLDOVER_S, ReferenceSource, StopCause
 from .states import CONFIG_TRANSITIONS, ConfigState, Health, Quality, Role
 from .transactions import CommitGuard
 from .transmitter import TRANSMITTER_TRANSITIONS, RfCondition, TransmitterState, TxCondition, mute_confirmation
 
 ENUMS: tuple[type[StrEnum], ...] = (Quality, Health, ConfigState, CommitGuard, Role, ErrorCode, TransmitterState, RfCondition, TxCondition,
-                                    ProfileState, RuleResult, Severity)
+                                    ProfileState, RuleResult, Severity, ReferenceSource, StopCause, Refused)
 
 
 def _table(states: type[StrEnum], transitions: dict) -> dict[str, list[str]]:
@@ -41,4 +43,6 @@ def model() -> dict:
             "ProfileState": _table(ProfileState, PROFILE_TRANSITIONS),
         },
         "mute_confirmation": _mute_cases(),
+        "holdover": {"seconds": DEFAULT_HOLDOVER_S, "frequency_error_hz": DEFAULT_ERROR_HZ},
+        "never_copied": sorted(NEVER_COPIED),
     }

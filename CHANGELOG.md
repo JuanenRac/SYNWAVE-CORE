@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Reference and holdover rules (`synwave_core.reference`): DAB and single frequency networks need an external reference to arm, the time without one (30 days FM, 7 days DAB) and the frequency limits, the count that outlives a restart and its renewal for FM by a person. New transmit condition `REFERENCE_OK` and causes `REFERENCE_REQUIRED` and `HOLDOVER_LIMIT`. Host model only.
+- Refusals of the two emissions that could start without a person (`synwave_core.autonomy`): resuming after a power cut and the takeover and return of a standby unit, with the "local only" lock and the list of what a standby unit never copies. Host model only; nothing arms.
 - Canonical transmitter states and how the operating states read in them (`synwave_core.canonical`, `canonical-states.json`), added without changing any value sent on the wire; host tests only.
 - Variant rules (`synwave_core.variants`, `variants.json`): the DAC module that was read, no FM and DAB together with the ECO module, channel maxima and an exact-row power table of the PA; a missing figure refuses. Host model only; the server does not call it yet.
 
