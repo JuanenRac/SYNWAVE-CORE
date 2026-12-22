@@ -38,6 +38,19 @@ mute confirmed, disarmed, compatible hardware, no latched fault and a transactio
 A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
 permission is a diagnosis: the independent hardware interlock has its own and has the last word.
 
+## Canonical states
+
+`canonical` holds the thirteen canonical states and how each operating state of `transmitter` reads in them
+([canonical-states.json](../schemas/conformance/canonical-states.json)). It is added next to the operating states: no value sent on the wire changes.
+Only `TX_ACTIVE` may radiate, and no restart comes back armed. `STOPPING` is a reason inside `TX_ACTIVE`, not a state.
+
+## Variants and power table
+
+`variants` refuses a request before anything is prepared ([variants.json](../schemas/conformance/variants.json)). It uses the DAC module that was
+read, never the declared one: the ECO module cannot do FM and DAB together. The channel maximum is the smaller of the variant profile and the
+capabilities of the loaded bitstream; a missing figure refuses. With a PA, the power table must hold a row for exactly that case: nothing is
+interpolated. The figures in the cases are examples. This is a host model; the server does not call it yet.
+
 ## Mute confirmation
 
 A request to mute is not a mute. It is confirmed only when three readings agree: the mute command held by the FPGA, the permit feedback of
