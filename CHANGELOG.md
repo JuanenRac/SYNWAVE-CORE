@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The server contracts tell a mute request from a confirmed mute: `POST /api/v1/rf/inhibit` answers 202, and the transmitter view carries `mute_request` with `REQUESTED`, `CONFIRMED` (only from a mute reading) or `UNCONFIRMED` (deadline passed or the reading lost).
+
 ### Added
 
 - Manual package build (`package-build.yml`, started by hand): the Python wheel and source archive, with `SHA256SUMS` and a build-provenance attestation. The files are not signed and no release is published by it.
