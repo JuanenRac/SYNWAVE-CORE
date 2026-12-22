@@ -16,6 +16,7 @@ All notable changes to this project are documented here.
 - Tests that read the OpenAPI contract (with a reader for the small YAML subset it uses): every reference resolves, every route names its permission and failures, the enums equal the exported model, the error catalogue is consistent and no route arms or transmits.
 - The AsyncAPI contract of the server messages (`openapi/synwave-server-async.yaml`): the WebSocket `/ws` (status, token, snapshot, event and telemetry messages) and the four MQTT topics with their quality of service and retention. The server receives nothing but the token; nothing arms or transmits.
 - Tests of the AsyncAPI contract: references resolve, the topics, the message types and the enums are those of the model, the server receives only the token and no name suggests arming or transmitting.
+- Tests of the limits of the contracts (`tests/test_limits.py`): which routes may answer too large (413) or malformed (400) and which cannot, that only the mute request is never rate limited, the single success status and the 423 and 503 statuses where the cause can pass, that every status of the error catalogue is answered by some route, the 1 to 64 bounds of the settings and the length of the transaction identifier agree with their text, counters cannot be negative, no text of a schema may be empty, only the envelope accepts extra properties, and the error codes are unique, named after their value and refuse an unknown one.
 
 ### Changed
 
