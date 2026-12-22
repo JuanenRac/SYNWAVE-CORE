@@ -69,6 +69,19 @@ def rf_condition(state: TransmitterState | None, mute_feedback: bool | None) -> 
     return RfCondition.FAULT_MUTED if state is _S.FAULT_MUTED else RfCondition.MUTED
 
 
+def mute_confirmation(command_mute: bool | None, rf_permit: bool | None, rf_silent: bool | None) -> bool | None:
+    """Whether a mute is confirmed by its three readings: the mute command held by the FPGA, the permit feedback of the
+    inhibit circuit (True while it still permits RF) and the RF detector after the switch (True when it measures silence).
+
+    True only when the three agree on silence; False when any reading that exists contradicts it (a mismatch); None when
+    nothing contradicts it but a reading is missing.
+    """
+    readings = (command_mute, None if rf_permit is None else not rf_permit, rf_silent)
+    if any(reading is not None and reading is not True for reading in readings):
+        return False
+    return True if all(reading is True for reading in readings) else None
+
+
 class TxCondition(StrEnum):
     TX_REQUEST = "TX_REQUEST"
     SYSTEM_READY = "SYSTEM_READY"

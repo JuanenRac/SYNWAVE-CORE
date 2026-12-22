@@ -7,13 +7,14 @@
 from __future__ import annotations
 
 from enum import StrEnum
+from itertools import product
 
 from .alarms import Severity
 from .errors import ErrorCode
 from .profiles import PROFILE_TRANSITIONS, ProfileState, RuleResult
 from .states import CONFIG_TRANSITIONS, ConfigState, Health, Quality, Role
 from .transactions import CommitGuard
-from .transmitter import TRANSMITTER_TRANSITIONS, RfCondition, TransmitterState, TxCondition
+from .transmitter import TRANSMITTER_TRANSITIONS, RfCondition, TransmitterState, TxCondition, mute_confirmation
 
 ENUMS: tuple[type[StrEnum], ...] = (Quality, Health, ConfigState, CommitGuard, Role, ErrorCode, TransmitterState, RfCondition, TxCondition,
                                     ProfileState, RuleResult, Severity)
@@ -21,6 +22,13 @@ ENUMS: tuple[type[StrEnum], ...] = (Quality, Health, ConfigState, CommitGuard, R
 
 def _table(states: type[StrEnum], transitions: dict) -> dict[str, list[str]]:
     return {state.value: [new.value for new in states if new in transitions.get(state, ())] for state in states}
+
+
+def _mute_cases() -> list[dict[str, bool | None]]:
+    """Every combination of the three mute readings and what it means."""
+    values = (True, False, None)
+    return [{"command_mute": command, "rf_permit": permit, "rf_silent": silent, "confirmed": mute_confirmation(command, permit, silent)}
+            for command, permit, silent in product(values, repeat=3)]
 
 
 def model() -> dict:
@@ -32,4 +40,5 @@ def model() -> dict:
             "TransmitterState": _table(TransmitterState, TRANSMITTER_TRANSITIONS),
             "ProfileState": _table(ProfileState, PROFILE_TRANSITIONS),
         },
+        "mute_confirmation": _mute_cases(),
     }
