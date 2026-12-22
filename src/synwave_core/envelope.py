@@ -17,7 +17,8 @@ def check_envelope(envelope: object, *, major: int, boot_id: str, payload_length
     An unknown major version is refused; a newer minor version is accepted and its unknown optional fields are ignored.
     """
     version = envelope.get("protocol_version") if isinstance(envelope, dict) else None
-    if isinstance(version, dict) and isinstance(version.get("major"), int) and version["major"] != major:
+    declared = version.get("major") if isinstance(version, dict) else None
+    if isinstance(declared, int) and not isinstance(declared, bool) and declared != major:
         return ErrorCode.BAD_VERSION
     if schema_errors(envelope, load_schema("envelope")):
         return ErrorCode.BAD_SCHEMA

@@ -326,6 +326,53 @@ class AlarmEdgesTest(unittest.TestCase):
         self.assertTrue(self.alarm().clear(condition_verified=0).active)
 
 
+class NonFiniteTest(unittest.TestCase):
+    """JSON cannot carry NaN or infinity, so neither is a number for the checker, and neither can make a signal fresh."""
+
+    def test_nan_and_infinity_are_not_numbers_but_the_largest_float_is(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            self.assertTrue(errors(value, {"type": "number"}), repr(value))
+            self.assertTrue(errors(value, {"type": ["number", "null"]}), repr(value))
+        self.assertEqual(errors(1.7976931348623157e308, {"type": "number"}), [])
+        self.assertEqual(errors(10**400, {"type": "number"}), [])
+
+    def test_a_reading_that_is_not_finite_is_refused_even_when_valid(self):
+        vectors = json.loads((ROOT / "schemas" / "conformance" / "telemetry.json").read_text(encoding="utf-8"))["valid"]
+        reading = next(item for item in vectors if item.get("quality") == "VALID" and isinstance(item.get("value"), (int, float)))
+        self.assertEqual(errors(reading, load_schema("telemetry")), [])
+        for value in (float("nan"), float("inf"), float("-inf")):
+            self.assertTrue(errors({**reading, "value": value}, load_schema("telemetry")), repr(value))
+
+    def test_a_boolean_major_is_a_bad_schema_never_a_bad_version(self):
+        for major in (0, 1):
+            envelope = copy.deepcopy(ENVELOPE)
+            envelope["protocol_version"]["major"] = True
+            self.assertEqual(check_envelope(envelope, major=major, boot_id="boot-a"), ErrorCode.BAD_SCHEMA)
+
+    def test_a_signal_with_an_infinite_age_or_limit_never_holds(self):
+        inf, nan = float("inf"), float("nan")
+        self.assertFalse(Signal(True, inf, inf).holds())
+        self.assertFalse(Signal(True, 5, inf).holds())
+        self.assertFalse(Signal(True, inf, 100).holds())
+        self.assertFalse(Signal(True, -inf, 100).holds())
+        self.assertFalse(Signal(True, 0, nan).holds())
+        self.assertFalse(Signal(True, nan, nan).holds())
+
+    def test_a_signal_with_a_boolean_age_or_limit_never_holds(self):
+        self.assertFalse(Signal(True, True, 100).holds())
+        self.assertFalse(Signal(True, False, 100).holds())
+        self.assertFalse(Signal(True, 0, True).holds())
+
+    def test_a_signal_with_a_whole_float_age_still_holds(self):
+        self.assertTrue(Signal(True, 99.5, 100).holds())
+        self.assertTrue(Signal(True, 100.0, 100).holds())
+
+    def test_a_condition_that_is_not_finite_blocks_the_transmit_permission(self):
+        signals = {c: Signal(True, 0, 100) for c in TxCondition}
+        signals[TxCondition.WATCHDOG_OK] = Signal(True, float("inf"), float("inf"))
+        self.assertEqual(tx_blockers(signals), (TxCondition.WATCHDOG_OK,))
+
+
 class FileEndingsTest(unittest.TestCase):
     SUFFIXES = {".py", ".json", ".yaml", ".md", ".toml", ".sh", ".bat"}
     SKIP = {".git", "__pycache__", "images"}

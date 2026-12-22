@@ -10,6 +10,7 @@ It knows only the keywords those schemas use and refuses any other, so a rule is
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
@@ -30,8 +31,9 @@ def load_schema(name: str) -> dict:
 
 
 def _is(value: object, kind: str) -> bool:
-    if isinstance(value, bool) and kind in ("integer", "number"):
-        return False
+    if kind in ("integer", "number"):
+        if isinstance(value, bool) or (isinstance(value, float) and not math.isfinite(value)):
+            return False
     return isinstance(value, _TYPES[kind])
 
 

@@ -9,6 +9,7 @@ This is the software view. The hardware interlock has its own permission and the
 """
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
@@ -83,6 +84,11 @@ class TxCondition(StrEnum):
     NO_LATCHED_FAULT = "NO_LATCHED_FAULT"
 
 
+def _finite(number: object) -> bool:
+    """A real, finite number; a boolean, a missing value, NaN and infinity are not."""
+    return isinstance(number, (int, float)) and not isinstance(number, bool) and math.isfinite(number)
+
+
 @dataclass(frozen=True)
 class Signal:
     """One condition as last read. The freshness limit comes from the installation; there is no default."""
@@ -92,7 +98,9 @@ class Signal:
     limit_ms: int
 
     def holds(self) -> bool:
-        return self.value is True and self.age_ms is not None and 0 <= self.age_ms <= self.limit_ms
+        if self.value is not True or not _finite(self.age_ms) or not _finite(self.limit_ms):
+            return False
+        return 0 <= self.age_ms <= self.limit_ms
 
 
 def tx_blockers(signals: Mapping[TxCondition, Signal]) -> tuple[TxCondition, ...]:

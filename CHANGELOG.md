@@ -32,6 +32,12 @@ All notable changes to this project are documented here.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
 
+### Fixed
+
+- The schema checker took NaN and infinity for numbers, so a telemetry reading of quality VALID could carry one; they are refused now.
+- An envelope whose protocol major version is a boolean is answered with BAD_SCHEMA, not BAD_VERSION.
+- A transmit condition whose age or freshness limit is infinite, NaN or a boolean never counts as fresh (an infinite limit used to accept an infinite age).
+
 ## [0.0.1]
 
 - Repository skeleton: Python package with telemetry quality states, configuration transaction states and roles; telemetry JSON schema; first OpenAPI file; tests.
