@@ -62,7 +62,7 @@ It depends on no other repository. The server, the services and the clients take
 
 ## 🔧 What is here today
 
-A Python package without dependencies with the shared model: telemetry quality, error codes, message envelope, configuration transaction, transmitter states and transmit permission, profile validation, alarms and events. It comes with JSON schemas, conformance documents for any language and tests. The contracts are a draft, described in `docs/CONTRACTS.md`.
+A Python package without dependencies with the shared model: telemetry quality, error codes, message envelope, configuration transaction, transmitter states and transmit permission, profile validation, alarms and events. It comes with JSON schemas, conformance documents for any language, the OpenAPI contract of every route of the server and the AsyncAPI contract of its WebSocket and MQTT messages, and tests that read both contracts. The contracts are a draft, described in `docs/CONTRACTS.md`.
 
 ## 📊 Project status
 
