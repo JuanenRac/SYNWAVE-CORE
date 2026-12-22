@@ -14,9 +14,12 @@ All notable changes to this project are documented here.
 - Conformance documents and the exported model (`schemas/conformance/`), and the contracts document (`docs/CONTRACTS.md`).
 - The OpenAPI contract of the server (`openapi/synwave-server.yaml`) now describes every route of `/api/v1` with its method, permission, command action and target, request and answer schemas, the answer envelope, the error catalogue (`code`, `retryable`, `details`), bearer authentication and the safety rules: nothing arms or transmits, a commit needs every interlock guard and a mute request is never refused for the state of the server.
 - Tests that read the OpenAPI contract (with a reader for the small YAML subset it uses): every reference resolves, every route names its permission and failures, the enums equal the exported model, the error catalogue is consistent and no route arms or transmits.
+- The AsyncAPI contract of the server messages (`openapi/synwave-server-async.yaml`): the WebSocket `/ws` (status, token, snapshot, event and telemetry messages) and the four MQTT topics with their quality of service and retention. The server receives nothing but the token; nothing arms or transmits.
+- Tests of the AsyncAPI contract: references resolve, the topics, the message types and the enums are those of the model, the server receives only the token and no name suggests arming or transmitting.
 
 ### Changed
 
+- The OpenAPI description now points to the AsyncAPI file for the WebSocket and the MQTT topics.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - Alarm and event severities are INFO, WARNING, ERROR and CRITICAL; ERROR replaces MAJOR.
 - README (eight languages): what the repository holds today.
