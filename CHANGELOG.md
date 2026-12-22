@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 - The AsyncAPI contract of the server messages (`openapi/synwave-server-async.yaml`): the WebSocket `/ws` (status, token, snapshot, event and telemetry messages) and the four MQTT topics with their quality of service and retention. The server receives nothing but the token; nothing arms or transmits.
 - Tests of the AsyncAPI contract: references resolve, the topics, the message types and the enums are those of the model, the server receives only the token and no name suggests arming or transmitting.
 - Tests of the limits of the contracts (`tests/test_limits.py`): which routes may answer too large (413) or malformed (400) and which cannot, that only the mute request is never rate limited, the single success status and the 423 and 503 statuses where the cause can pass, that every status of the error catalogue is answered by some route, the 1 to 64 bounds of the settings and the length of the transaction identifier agree with their text, counters cannot be negative, no text of a schema may be empty, only the envelope accepts extra properties, and the error codes are unique, named after their value and refuse an unknown one.
+- A second round of gap tests (`tests/test_gaps.py`): exact bounds of the schema checker, booleans that are not numbers, values that are not objects, the order of the envelope answers, freshness at its limits, the commit guards and the transaction log, alarm edges, and the final line break of every text file.
 
 ### Changed
 
@@ -30,6 +31,12 @@ All notable changes to this project are documented here.
 - The telemetry schema identifies a reading by `schema_version`, `metric_id` and `source_id`, replacing `source` and `name`; `age_ms` is optional and a VALID reading must carry a value.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
+
+### Fixed
+
+- The schema checker took NaN and infinity for numbers, so a telemetry reading of quality VALID could carry one; they are refused now.
+- An envelope whose protocol major version is a boolean is answered with BAD_SCHEMA, not BAD_VERSION.
+- A transmit condition whose age or freshness limit is infinite, NaN or a boolean never counts as fresh (an infinite limit used to accept an infinite age).
 
 ## [0.0.1]
 
