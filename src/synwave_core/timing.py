@@ -3,7 +3,7 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-"""The times and limits of the reference, the resume after a power cut and the standby unit.
+"""The times and limits of the reference, single frequency networks, the resume after a power cut and the standby unit.
 
 No figure is kept in the repository: they are read with `load` from a private file of the installation. A figure that
 is missing permits nothing: no time without a reference, no resume, no takeover and no return.
@@ -34,6 +34,7 @@ class Timing:
     max_returns: int | None = None
     return_window_s: float | None = None
     peer_lost_s: float | None = None
+    sfn_resync_frames: int | None = None
 
     def holdover_s(self, has_dab: bool) -> float | None:
         return self.holdover_dab_s if has_dab else self.holdover_fm_s
@@ -57,7 +58,7 @@ def load(path: str | Path | None = None) -> Timing:
     if not isinstance(document, dict) or set(document) - {field.name for field in fields(Timing)}:
         raise ValueError("the timing file has an entry that is not understood")
     for name, value in document.items():
-        whole = name.startswith("max_")
+        whole = name.startswith("max_") or name.endswith("_frames")
         if isinstance(value, bool) or not isinstance(value, int if whole else (int, float)) or not math.isfinite(value) or value < 0:
             raise ValueError(f"the timing file has a {name} that is not valid")
     return Timing(**document)
