@@ -62,14 +62,14 @@ Il ne dépend d'aucun autre dépôt. Le serveur, les services et les clients y p
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un paquet Python sans dépendances avec le modèle commun : qualité de la télémétrie, codes d'erreur, enveloppe des messages, transaction de configuration, états de l'émetteur et autorisation d'émettre, validation des profils, alarmes et événements. Il est accompagné de schémas JSON, de documents de conformité pour tout langage, du contrat OpenAPI de chaque route du serveur et du contrat AsyncAPI de ses messages WebSocket et MQTT, et de tests qui lisent les deux contrats. Les contrats sont une ébauche, décrite dans `docs/CONTRACTS.md`. Ils distinguent une demande de coupure RF (demandée, confirmée ou non confirmée) d'une coupure confirmée, qui exige trois mesures concordantes.
+Un paquet Python sans dépendances avec le modèle commun : qualité de la télémétrie, codes d'erreur, enveloppe des messages, transaction de configuration, états de l'émetteur et autorisation d'émettre, validation des profils, alarmes et événements. Il est accompagné de schémas JSON, de documents de conformité pour tout langage, du contrat OpenAPI de chaque route du serveur et du contrat AsyncAPI de ses messages WebSocket et MQTT, et de tests qui lisent les deux contrats. Les contrats sont une ébauche, décrite dans `docs/CONTRACTS.md`. Ils distinguent une demande de coupure RF (demandée, confirmée ou non confirmée) d'une coupure confirmée, qui exige trois mesures concordantes. Il décrit aussi la grille des programmes du serveur (aucune de ses routes ne touche l'émetteur), les règles de variantes et de table de puissance, celles de la référence de temps externe et de son maintien, et les refus d'une reprise automatique après une coupure de courant ou d'un relais par une unité de secours. Le tout essayé sur ordinateur seulement. Il comporte aussi les règles d'un site de réseau à fréquence unique, sous forme de modèle sur ordinateur.
 
 ## 📊 État du projet
 
 | Élément | État |
 |---|---|
 | Ossature, tests et CI | 🟡 |
-| Fonctions | 💡 |
+| Fonctions | 🟡 |
 | Validation sur matériel réel | 🔴 |
 
 🟡 commencé, 💡 prévu, 🔴 non fait.
