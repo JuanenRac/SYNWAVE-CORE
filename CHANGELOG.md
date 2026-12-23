@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- OpenAPI contract of the programme timetable of the server (`/api/v1/programme`, its timetable, preview, override and release) and the permission `programme`. No route of it touches the transmitter.
+
+### Added
+
 - The transmitter of the API (OpenAPI and AsyncAPI) may carry the time reference with its holdover (`reference`) and the "local only" lock (`local_only`), and the simulator the faults `reference_lost` and `local_only`. Consumers that copy the contracts need to sync.
 - Reference and holdover rules (`synwave_core.reference`): DAB and single frequency networks need an external reference to arm, emission without one is limited in time and frequency error, the count outlives a restart and only a person renews it, for FM. New transmit condition `REFERENCE_OK` and causes `REFERENCE_REQUIRED` and `HOLDOVER_LIMIT`. Host model only.
 - Refusals of the two emissions that could start without a person (`synwave_core.autonomy`): resuming after a power cut and the takeover and return of a standby unit, with the "local only" lock and the list of what a standby unit never copies. Host model only; nothing arms.

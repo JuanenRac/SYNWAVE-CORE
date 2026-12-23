@@ -83,6 +83,10 @@ the inhibit circuit (no permit) and the RF detector after the switch (silence). 
 `CRITICAL` alarm `RF_MUTE_FEEDBACK_MISMATCH`, once the time to confirm has passed. A missing reading never confirms. Every combination is listed
 under `mute_confirmation` in `model.json`.
 
+## Programme timetable
+
+The OpenAPI contract has the routes of the server for the programme information (service labels, RadioText, DLS, audio source and announcements): a weekly grid, one-off events, a preview and a manual override with its own permission, `programme`. It is apart from the configuration transaction and nothing in it reaches the transmitter.
+
 ## Not decided yet
 
 These are left out on purpose, not filled with a guess:

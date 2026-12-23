@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTRACT = ROOT / "openapi" / "synwave-server.yaml"
 METHODS = ("get", "post", "put", "patch", "delete")
 PUBLIC = {("get", "/api/health"), ("get", "/api/info")}
-ACTIONS = ("read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate")
+ACTIONS = ("read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme")
 # What the server answers to every request of /api/v1, whatever the route.
 EVERY_ROUTE = ("401", "500")
 
