@@ -14,6 +14,7 @@ from .autonomy import NEVER_COPIED, Refused
 from .errors import ErrorCode
 from .profiles import PROFILE_TRANSITIONS, ProfileState, RuleResult
 from .reference import ReferenceSource, StopCause
+from .responses import responses
 from .states import CONFIG_TRANSITIONS, ConfigState, Health, Quality, Role
 from .transactions import CommitGuard
 from .transmitter import TRANSMITTER_TRANSITIONS, RfCondition, TransmitterState, TxCondition, mute_confirmation
@@ -44,4 +45,5 @@ def model() -> dict:
         },
         "mute_confirmation": _mute_cases(),
         "never_copied": sorted(NEVER_COPIED),
+        "responses": responses(),
     }

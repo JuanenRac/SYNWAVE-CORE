@@ -86,6 +86,8 @@ class TxCondition(StrEnum):
     TX_REQUEST = "TX_REQUEST"
     SYSTEM_READY = "SYSTEM_READY"
     CONFIG_VALID = "CONFIG_VALID"
+    # Every active channel is ready. It counts to arm and to start; it does not cut an emission that is on.
+    SIGNAL_READY = "SIGNAL_READY"
     FPGA_READY = "FPGA_READY"
     DAC_READY = "DAC_READY"
     CLOCKS_VALID = "CLOCKS_VALID"
@@ -118,6 +120,14 @@ class Signal:
         return 0 <= self.age_ms <= self.limit_ms
 
 
-def tx_blockers(signals: Mapping[TxCondition, Signal]) -> tuple[TxCondition, ...]:
-    """The conditions that are false, stale or missing. Only an empty result permits, as far as software can tell."""
-    return tuple(c for c in TxCondition if c not in signals or not signals[c].holds())
+# Conditions that are asked for to arm and to start, and that do not stop an emission already on.
+ONLY_TO_START = frozenset({TxCondition.SIGNAL_READY})
+
+
+def tx_blockers(signals: Mapping[TxCondition, Signal], *, emitting: bool = False) -> tuple[TxCondition, ...]:
+    """The conditions that are false, stale or missing. Only an empty result permits, as far as software can tell.
+
+    While emitting, the conditions of `ONLY_TO_START` are not asked for.
+    """
+    asked = (c for c in TxCondition if not (emitting and c in ONLY_TO_START))
+    return tuple(c for c in asked if c not in signals or not signals[c].holds())

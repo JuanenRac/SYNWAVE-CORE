@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Single list of the answers of the API (`synwave_core.responses`, `responses` in `model.json`): outcome, progress of an operation, error codes with their HTTP status and retry rule, the reading of each hardware and software code as an API code and the order in which refusals are named. Host model only.
+- Role `auditor`, and in the server contract the check of the audit hash chain (`/api/v1/audit/verify`) with `prev_hash` and `hash` in each entry; `/api/v1/me` answers every role. Consumers that copy the contracts need to sync.
+- Transmit condition `SIGNAL_READY`, asked for to arm and to start and not while emitting. Consumers that copy the contracts need to sync.
 - Version of the MQTT contract (`contract`, now `1.0`) in the retained status and in the last will of the server, with its rule: a reader accepts any minor version of the major it knows. Consumers that copy the contracts need to sync.
 - OpenAPI contract of the RDS data of the server (`/api/v1/rds`, its settings and its traffic announcement). No route of it touches the transmitter.
 - Rules of a single frequency network site (`synwave_core.sfn`): frequency reference, time reference and frames in time are asked for separately to arm, and the holdover limits stop an armed site. New figure `sfn_resync_frames` in the private timing file; without it nothing is synchronised. Host model only; no contract changes.
