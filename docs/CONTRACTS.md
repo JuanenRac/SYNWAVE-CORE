@@ -51,6 +51,27 @@ read, never the declared one: the ECO module cannot do FM and DAB together. The 
 capabilities of the loaded bitstream; a missing figure refuses. With a PA, the power table must hold a row for exactly that case: nothing is
 interpolated. The figures in the cases are examples. This is a host model; the server does not call it yet.
 
+## Reference and holdover
+
+`reference` says what refuses to arm and what stops. A profile with DAB, or in a single frequency network, needs an external reference (GNSS,
+10 MHz or 1 PPS) to arm: `REFERENCE_REQUIRED`, which is not `CLOCK_UNLOCKED`, and the condition `REFERENCE_OK`. Going from FM alone to DAB has
+to stop and arm again. Without a reference emission goes on for a limited time, counted from the loss and kept over restarts, or until the
+frequency error passes its limit: then `HOLDOVER_LIMIT` and the alarm `CLOCK_HOLDOVER_LIMIT`. FM starts again only by order of a person, with a
+new period.
+
+## Power cut and standby unit
+
+`autonomy` holds the only two emissions that could start without a person, both off unless switched on: resuming after a power cut and the
+takeover of a standby unit. It only lists what refuses them: the "local only" lock (taken as set when it cannot be read), latched faults, a
+recent update, the reference, an old copy of the configuration, too many times in a window. The service returns to the principal unit only after
+it has been stable for a while, and a limited number of times. `copyable` leaves out what belongs to each unit: network, serial number, keys,
+calibration, limits, faults and the like. Host model only: nothing arms.
+
+## Times and limits
+
+No time, count or frequency limit of these rules is in the repository. `timing.load` reads them from a private file of the installation, named by
+`SYNWAVE_TIMING_FILE`, with the fields of `timing.Timing`. A figure that is missing permits nothing. Those of the tests are invented.
+
 ## Mute confirmation
 
 A request to mute is not a mute. It is confirmed only when three readings agree: the mute command held by the FPGA, the permit feedback of
