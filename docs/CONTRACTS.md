@@ -91,6 +91,12 @@ under `mute_confirmation` in `model.json`.
 
 The OpenAPI contract has the routes of the server for the programme information (service labels, RadioText, DLS, audio source and announcements): a weekly grid, one-off events, a preview and a manual override with its own permission, `programme`. It is apart from the configuration transaction and nothing in it reaches the transmitter.
 
+## MQTT messages
+
+The topics and their messages are in [synwave-server-async.yaml](../openapi/synwave-server-async.yaml). The retained status carries the version of
+that contract (`contract`, major and minor). A change a reader could not follow raises the major; an addition raises the minor. The server only
+publishes and subscribes to nothing: no MQTT message orders anything, and nothing reaches the RF by this way.
+
 ## Not decided yet
 
 These are left out on purpose, not filled with a guess:

@@ -126,6 +126,13 @@ class AsyncContractTest(unittest.TestCase):
         self.assertEqual(self.schemas["TransmitterView"]["properties"]["transmit"]["const"], "inhibited")
         self.assertEqual(self.schemas["ServerStatus"]["properties"]["status"]["enum"], ["ok", "offline"])
 
+    def test_the_mqtt_status_carries_the_version_of_the_contract(self):
+        payload = self.contract["components"]["messages"]["MqttStatus"]["payload"]["$ref"].rsplit("/", 1)[1]
+        status, base = self.schemas[payload], self.schemas["ServerStatus"]
+        self.assertEqual(status["required"], base["required"] + ["contract"])
+        self.assertRegex(status["properties"]["contract"]["const"], r"^[0-9]+\.[0-9]+$")
+        self.assertEqual({key: value for key, value in status["properties"].items() if key != "contract"}, base["properties"])
+
     def test_nothing_arms_or_transmits(self):
         names = [*self.channels, *self.contract["operations"], *self.contract["components"]["messages"]]
         for name in names:
