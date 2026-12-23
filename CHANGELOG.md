@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.4] - Single lists of states, codes and permissions
+
 ### Added
 
 - Single list of permissions and their default roles (`synwave_core.permissions`, `permissions` in `model.json`) and the canonical states in the shared model.
