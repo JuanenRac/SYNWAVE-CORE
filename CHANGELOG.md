@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Server contract: programs (`/api/v1/programs`, their source and emergency file), content streams (`/api/v1/streams`) and network input modules (`/api/v1/input-modules`), with the permission `administer`. A simulated model; no route of it touches the transmitter. Consumers that copy the contracts need to sync.
 - Server contract: `GET /api/v1/audit/export`, the capabilities of the unit (`arm`, modes, DAC module, carrier maxima, PA, analyzer, pair, input modules and services) and `canonical_state` and `reason` in the transmitter view.
 
 ### Added

@@ -100,6 +100,10 @@ under `mute_confirmation` in `model.json`.
 
 The OpenAPI contract has the routes of the server for the programme information (service labels, RadioText, DLS, audio source and announcements): a weekly grid, one-off events, a preview and a manual override with its own permission, `programme`. It is apart from the configuration transaction and nothing in it reaches the transmitter.
 
+## Programs, streams and input modules
+
+The OpenAPI contract also has a small model of what feeds the signal: the programs of the unit (FM stations and DAB ensembles) with a primary and a backup stream and an emergency file, the content streams, and the network input modules that an administrator authorizes by their fingerprint (permission `administer`). `source` says what the rules would choose: the stream while it arrives, then the emergency file, then nothing. It is a simulated model: no stream is opened, no file is read or played and nothing in it reaches the transmitter. Only the description of an emergency file is kept.
+
 ## MQTT messages
 
 The topics and their messages are in [synwave-server-async.yaml](../openapi/synwave-server-async.yaml). The retained status carries the version of
