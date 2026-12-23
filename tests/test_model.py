@@ -3,7 +3,6 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-import json
 import sys
 import unittest
 from pathlib import Path
@@ -24,7 +23,7 @@ class ModelTest(unittest.TestCase):
 
     def test_the_severities_and_roles(self):
         self.assertEqual([s.value for s in Severity], ["INFO", "WARNING", "ERROR", "CRITICAL"])
-        self.assertEqual({r.value for r in Role}, {"viewer", "operator", "engineer", "service", "administrator"})
+        self.assertEqual({r.value for r in Role}, {"viewer", "operator", "engineer", "service", "administrator", "auditor"})
 
     def test_every_state_of_a_transition_table_exists(self):
         data = model.model()

@@ -165,7 +165,7 @@ class SignalEdgesTest(unittest.TestCase):
 
     def test_nothing_known_blocks_every_condition_in_order(self):
         self.assertEqual(tx_blockers({}), tuple(TxCondition))
-        self.assertEqual(len(tuple(TxCondition)), 13)
+        self.assertEqual(len(tuple(TxCondition)), 14)
 
     def test_one_stale_condition_blocks_alone(self):
         signals = {c: Signal(True, 0, 100) for c in TxCondition}

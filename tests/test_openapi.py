@@ -120,14 +120,15 @@ class ContractTest(unittest.TestCase):
                 continue
             where = f"{method} {path}"
             self.assertTrue(path.startswith("/api/v1/"), where)
-            self.assertIn(item["x-synwave-permission"], ACTIONS, where)
+            # Only "who am I" is open to every role, whatever it may read.
+            self.assertIn(item["x-synwave-permission"], ("any",) if path == "/api/v1/me" else ACTIONS, where)
             for code in EVERY_ROUTE:
                 self.assertIn(code, item["responses"], where)
             self.assertIn("403", item["responses"], where)
             if method == "get":
                 self.assertTrue({"200"}.issubset(item["responses"]), where)
                 self.assertNotIn("requestBody", item, where)
-                self.assertTrue(item["x-synwave-permission"] in ("read", "audit"), where)
+                self.assertTrue(item["x-synwave-permission"] in ("any", "read", "audit"), where)
             else:
                 self.assertEqual(method, "post", where)
                 for code in ("400", "413"):

@@ -52,6 +52,7 @@ class Role(StrEnum):
     ENGINEER = "engineer"
     ADMINISTRATOR = "administrator"
     SERVICE = "service"
+    AUDITOR = "auditor"
 
 
 _ENDED_BEFORE_COMMIT = {ConfigState.REJECTED, ConfigState.ABORTED, ConfigState.EXPIRED}

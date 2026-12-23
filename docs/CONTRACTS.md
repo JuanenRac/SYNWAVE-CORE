@@ -19,9 +19,18 @@ The Python package reads the schemas from a checkout of this repository; an inst
 
 ## Severities and roles
 
-Alarms and events are `INFO`, `WARNING`, `ERROR` or `CRITICAL`. The roles are viewer, operator, engineer, service and administrator.
+Alarms and events are `INFO`, `WARNING`, `ERROR` or `CRITICAL`. The roles are viewer, operator, engineer, service, administrator and auditor.
 
-The error codes here are those of the hardware and software contract. The API has a catalogue of its own, to be defined with SYNWAVE-SERVER.
+The error codes of `errors` are those of the hardware and software contract.
+
+## Answers of the API
+
+`responses` is the single list every component uses, exported under `responses` in `model.json`. Three things are not mixed: whether an order
+gets in (`outcome`: `ACCEPTED`, `REJECTED`, `CONFLICT`), how an accepted one goes (`status`: `EXECUTING`, `SUCCEEDED`, `FAILED`, `UNKNOWN`)
+and why not (the API code, with its HTTP status; only what can pass by waiting, 423, 429 and 503, may be retried). `SUCCEEDED` needs a
+readback; `UNKNOWN` means the time ran out without an answer and the order is consulted, not repeated. Each code of the hardware and software
+contract reads as one API code. When several conditions refuse an order all are reported, and the code of the answer is the first of: latched
+fault, interlock, "local only" lock, clocks, reference, the rest. The server answers only part of this list today.
 
 ## Configuration transaction
 
@@ -35,7 +44,7 @@ mute confirmed, disarmed, compatible hardware, no latched fault and a transactio
 
 `STOPPED` -> `VALIDATING` -> `PREPARING` -> `READY_MUTED` -> `TX_ACTIVE` -> `STOPPING` -> `STOPPED`
 
-A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
+`SIGNAL_READY` is asked for to arm and to start, and does not stop an emission already on. A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
 permission is a diagnosis: the independent hardware interlock has its own and has the last word.
 
 ## Canonical states
