@@ -168,7 +168,7 @@ class ContractTest(unittest.TestCase):
     def test_the_enums_are_those_of_the_model(self):
         schemas = self.contract["components"]["schemas"]
         pairs = {"Role": "Role", "Health": "Health", "TransmitterState": "TransmitterState", "RfCondition": "RfCondition",
-                 "TxCondition": "TxCondition", "CommitGuard": "CommitGuard"}
+                 "TxCondition": "TxCondition", "CommitGuard": "CommitGuard", "ReferenceSource": "ReferenceSource"}
         for schema, name in pairs.items():
             self.assertEqual(sorted(schemas[schema]["enum"]), sorted(model_enum(name)), schema)
         self.assertEqual(sorted(schemas["ValidationLine"]["properties"]["result"]["enum"]), sorted(model_enum("RuleResult")))
