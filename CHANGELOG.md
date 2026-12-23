@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Server contract: `GET /api/v1/audit/export`, the capabilities of the unit (`arm`, modes, DAC module, carrier maxima, PA, analyzer, pair, input modules and services) and `canonical_state` and `reason` in the transmitter view.
+
+### Added
+
 - Single list of the answers of the API (`synwave_core.responses`, `responses` in `model.json`): outcome, progress of an operation, error codes with their HTTP status and retry rule, the reading of each hardware and software code as an API code and the order in which refusals are named. Host model only.
 - Role `auditor`, and in the server contract the check of the audit hash chain (`/api/v1/audit/verify`) with `prev_hash` and `hash` in each entry; `/api/v1/me` answers every role. Consumers that copy the contracts need to sync.
 - Transmit condition `SIGNAL_READY`, asked for to arm and to start and not while emitting. Consumers that copy the contracts need to sync.
