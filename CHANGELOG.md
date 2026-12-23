@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- OpenAPI contract of the RDS data of the server (`/api/v1/rds`, its settings and its traffic announcement). No route of it touches the transmitter.
+
 ## [0.0.3] - Time reference, local lock and programme contracts, variant rules and fuzz tests
 
 ### Added
