@@ -47,9 +47,13 @@ Only `TX_ACTIVE` may radiate, and no restart comes back armed. `STOPPING` is a r
 ## Variants and power table
 
 `variants` refuses a request before anything is prepared ([variants.json](../schemas/conformance/variants.json)). It uses the DAC module that was
-read, never the declared one: the ECO module cannot do FM and DAB together. The channel maximum is the smaller of the variant profile and the
-capabilities of the loaded bitstream; a missing figure refuses. With a PA, the power table must hold a row for exactly that case: nothing is
-interpolated. The figures in the cases are examples. This is a host model; the server does not call it yet.
+read, never the declared one; FM and DAB together are refused unless the profile of that module says it allows them. The channel maximum is the
+smaller of the variant profile and the capabilities of the loaded bitstream; a missing figure refuses. With a PA, the power table must hold a row
+for exactly that case: nothing is interpolated.
+
+No figure of a unit is kept in the repository. `variants.load` reads them from a private file of the installation, named by
+`SYNWAVE_VARIANTS_FILE`: `{"variants": {"<module>": {"max_fm", "max_dab", "both_bands", "released"}}, "pa": {"released", "rows": [...]}}`.
+Without the file there is no profile and every request is refused. The figures of the cases are invented. This is a host model; the server does not call it yet.
 
 ## Mute confirmation
 
