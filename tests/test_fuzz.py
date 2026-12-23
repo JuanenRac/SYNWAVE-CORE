@@ -5,10 +5,8 @@
 # =============================================================================
 """Damaged envelopes, made from a fixed seed: each gets an answer of the catalogue, and only a right one passes."""
 import copy
-import json
 import random
 import unittest
-from pathlib import Path
 
 from synwave_core.envelope import check_envelope
 from synwave_core.errors import ErrorCode
