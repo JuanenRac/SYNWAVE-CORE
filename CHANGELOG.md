@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Single list of permissions and their default roles (`synwave_core.permissions`, `permissions` in `model.json`) and the canonical states in the shared model.
+- The lists of states, codes and permissions written as TypeScript, Python and C++ in `schemas/generated/`, for the other repositories to copy instead of keeping their own. Consumers that copy the contracts need to sync.
+- API code `LICENSE_DENIED` (403), and the server contract now lists every code of the single list of answers.
+
 ### Changed
 
 - README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
