@@ -11,7 +11,9 @@ from itertools import product
 
 from .alarms import Severity
 from .autonomy import NEVER_COPIED, Refused
+from .canonical import CanonicalState
 from .errors import ErrorCode
+from .permissions import DEFAULT_PERMISSIONS, Permission
 from .profiles import PROFILE_TRANSITIONS, ProfileState, RuleResult
 from .reference import ReferenceSource, StopCause
 from .responses import responses
@@ -20,7 +22,8 @@ from .transactions import CommitGuard
 from .transmitter import TRANSMITTER_TRANSITIONS, RfCondition, TransmitterState, TxCondition, mute_confirmation
 
 ENUMS: tuple[type[StrEnum], ...] = (Quality, Health, ConfigState, CommitGuard, Role, ErrorCode, TransmitterState, RfCondition, TxCondition,
-                                    ProfileState, RuleResult, Severity, ReferenceSource, StopCause, Refused)
+                                    ProfileState, RuleResult, Severity, ReferenceSource, StopCause, Refused,
+                                    CanonicalState, Permission)
 
 
 def _table(states: type[StrEnum], transitions: dict) -> dict[str, list[str]]:
@@ -46,4 +49,5 @@ def model() -> dict:
         "mute_confirmation": _mute_cases(),
         "never_copied": sorted(NEVER_COPIED),
         "responses": responses(),
+        "permissions": {permission.value: [role.value for role in roles] for permission, roles in DEFAULT_PERMISSIONS.items()},
     }

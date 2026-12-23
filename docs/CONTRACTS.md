@@ -47,6 +47,17 @@ mute confirmed, disarmed, compatible hardware, no latched fault and a transactio
 `SIGNAL_READY` is asked for to arm and to start, and does not stop an emission already on. A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
 permission is a diagnosis: the independent hardware interlock has its own and has the last word.
 
+## Permissions
+
+`permissions` is the single list of permissions and of the roles that hold each one by default, exported under `permissions` in
+`model.json`. An installation may change the roles of a permission; it cannot add a permission of its own.
+
+## One list, copied as code
+
+`python tools/export_model.py` writes, besides `model.json`, the same lists of states, codes and permissions as TypeScript,
+Python and C++ in `schemas/generated/`. The other repositories copy those files as they are, record their digest and fail a
+test when a copy differs; none keeps a list of its own.
+
 ## Canonical states
 
 `canonical` holds the thirteen canonical states and how each operating state of `transmitter` reads in them
@@ -120,5 +131,5 @@ These are left out on purpose, not filled with a guess:
 - messaging topics (MQTT and WebSocket), API paths and API error codes, which are defined with SYNWAVE-SERVER;
 - freshness limits and timeouts, which come from measurement and safety analysis;
 - severity, retry and latching of each error code;
-- the permissions of each role;
+- the permissions of the operations that do not exist yet (for example arming);
 - schemas for transmission profiles, installation and hardware inventory, measurements, power amplifier modules and release manifests.

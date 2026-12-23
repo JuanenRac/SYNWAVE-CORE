@@ -4,16 +4,21 @@
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 import json
+import sys
 import unittest
 from pathlib import Path
 
 from miniyaml import YamlSubsetError, load, scalar
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from synwave_core.permissions import Permission  # noqa: E402
+from synwave_core.responses import HTTP_STATUS, ApiCode, retryable  # noqa: E402
+
+ACTIONS = tuple(permission.value for permission in Permission)
 CONTRACT = ROOT / "openapi" / "synwave-server.yaml"
 METHODS = ("get", "post", "put", "patch", "delete")
 PUBLIC = {("get", "/api/health"), ("get", "/api/info")}
-ACTIONS = ("read", "acknowledge", "configure", "inhibit", "clear_fault", "audit", "simulate", "programme", "administer")
 # What the server answers to every request of /api/v1, whatever the route.
 EVERY_ROUTE = ("401", "500")
 
@@ -166,10 +171,17 @@ class ContractTest(unittest.TestCase):
                 if status[0] != "2":
                     self.assertIn(status, statuses, f"{method} {path}")
 
+    def test_the_error_catalogue_is_the_single_list_of_answers(self):
+        codes = self.contract["components"]["schemas"]["ApiErrorCode"]
+        self.assertEqual(codes["enum"], [code.value for code in ApiCode])
+        self.assertEqual(codes["x-synwave-errors"],
+                         {code.value: {"http": HTTP_STATUS[code], "retryable": retryable(code)} for code in ApiCode})
+
     def test_the_enums_are_those_of_the_model(self):
         schemas = self.contract["components"]["schemas"]
         pairs = {"Role": "Role", "Health": "Health", "TransmitterState": "TransmitterState", "RfCondition": "RfCondition",
-                 "TxCondition": "TxCondition", "CommitGuard": "CommitGuard", "ReferenceSource": "ReferenceSource"}
+                 "TxCondition": "TxCondition", "CommitGuard": "CommitGuard", "ReferenceSource": "ReferenceSource",
+                 "Action": "Permission"}
         for schema, name in pairs.items():
             self.assertEqual(sorted(schemas[schema]["enum"]), sorted(model_enum(name)), schema)
         self.assertEqual(sorted(schemas["ValidationLine"]["properties"]["result"]["enum"]), sorted(model_enum("RuleResult")))
