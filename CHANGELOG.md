@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Rules of a single frequency network site (`synwave_core.sfn`): frequency reference, time reference and frames in time are asked for separately to arm, and the holdover limits stop an armed site. New figure `sfn_resync_frames` in the private timing file; without it nothing is synchronised. Host model only; no contract changes.
+
 ## [0.0.3] - Time reference, local lock and programme contracts, variant rules and fuzz tests
 
 ### Added

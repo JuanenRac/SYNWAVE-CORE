@@ -63,6 +63,10 @@ to stop and arm again. Without a reference emission goes on for a limited time, 
 frequency error passes its limit: then `HOLDOVER_LIMIT` and the alarm `CLOCK_HOLDOVER_LIMIT`. FM starts again only by order of a person, with a
 new period.
 
+## Single frequency network
+
+`sfn` keeps three things apart: the frequency reference, the time reference and the arrival of time-stamped frames. To arm a site all three have to be good, with a run of `sfn_resync_frames` frames in time (`TIME_REFERENCE`, `FREQUENCY_REFERENCE`, `FRAMES_NOT_IN_TIME`). An armed site that loses a reference goes on only inside the holdover limits and then stops (`HOLDOVER_LIMIT`); a frame that is late or missing starts the run again. The time stamps are those of EDI (ETSI TS 102 693); the rules are a method of this project. Host model only: nothing arms, the causes are not part of the messages of the server and the frames are simulated in SYNWAVE-MUX.
+
 ## Power cut and standby unit
 
 `autonomy` holds the only two emissions that could start without a person, both off unless switched on: resuming after a power cut and the
