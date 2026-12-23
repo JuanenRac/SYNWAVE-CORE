@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.3] - Time reference, local lock and programme contracts, variant rules and fuzz tests
+
 ### Added
 
 - OpenAPI contract of the programme timetable of the server (`/api/v1/programme`, its timetable, preview, override and release) and the permission `programme`. No route of it touches the transmitter.
