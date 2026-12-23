@@ -89,6 +89,8 @@ class TxCondition(StrEnum):
     FPGA_READY = "FPGA_READY"
     DAC_READY = "DAC_READY"
     CLOCKS_VALID = "CLOCKS_VALID"
+    # The reference is enough for the loaded profile (see reference.arm_refusal); it is not the lock of the clocks.
+    REFERENCE_OK = "REFERENCE_OK"
     PA_READY = "PA_READY"
     COOLING_OK = "COOLING_OK"
     RF_PATH_VALID = "RF_PATH_VALID"
