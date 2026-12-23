@@ -62,14 +62,14 @@ Non dipende da altri repository. Server, servizi e client prendono da qui la for
 
 ## 🔧 Cosa c'è oggi
 
-Un pacchetto Python senza dipendenze con il modello comune: qualità della telemetria, codici di errore, busta dei messaggi, transazione di configurazione, stati del trasmettitore e permesso di trasmissione, validazione dei profili, allarmi ed eventi. Comprende schemi JSON, documenti di conformità per qualsiasi linguaggio, il contratto OpenAPI di ogni percorso del server e il contratto AsyncAPI dei suoi messaggi WebSocket e MQTT, e test che leggono entrambi i contratti. I contratti sono una bozza, descritta in `docs/CONTRACTS.md`. Distinguono una richiesta di silenziamento RF (richiesta, confermata o non confermata) da un silenziamento confermato, che richiede tre letture concordi.
+Un pacchetto Python senza dipendenze con il modello comune: qualità della telemetria, codici di errore, busta dei messaggi, transazione di configurazione, stati del trasmettitore e permesso di trasmissione, validazione dei profili, allarmi ed eventi. Comprende schemi JSON, documenti di conformità per qualsiasi linguaggio, il contratto OpenAPI di ogni percorso del server e il contratto AsyncAPI dei suoi messaggi WebSocket e MQTT, e test che leggono entrambi i contratti. I contratti sono una bozza, descritta in `docs/CONTRACTS.md`. Distinguono una richiesta di silenziamento RF (richiesta, confermata o non confermata) da un silenziamento confermato, che richiede tre letture concordi. Descrive anche il palinsesto del server (nessuna delle sue rotte tocca il trasmettitore), le regole di varianti e tabella di potenza, quelle del riferimento di tempo esterno e del suo mantenimento, e i rifiuti di una ripresa automatica dopo un'interruzione di corrente o del subentro di un'unità di riserva. Tutto provato solo su computer. Ha inoltre le regole di un sito di rete isofrequenza, come modello su computer.
 
 ## 📊 Stato del progetto
 
 | Voce | Stato |
 |---|---|
 | Scheletro, test e CI | 🟡 |
-| Funzioni | 💡 |
+| Funzioni | 🟡 |
 | Validazione su hardware reale | 🔴 |
 
 🟡 avviato, 💡 previsto, 🔴 non fatto.

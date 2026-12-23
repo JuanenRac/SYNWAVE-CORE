@@ -62,14 +62,14 @@ Não depende de nenhum outro repositório. O servidor, os serviços e os cliente
 
 ## 🔧 O que existe hoje
 
-Um pacote Python sem dependências com o modelo comum: qualidade da telemetria, códigos de erro, envelope das mensagens, transação de configuração, estados do transmissor e permissão de emissão, validação de perfis, alarmes e eventos. Inclui esquemas JSON, documentos de conformidade para qualquer linguagem, o contrato OpenAPI de cada rota do servidor e o contrato AsyncAPI das suas mensagens WebSocket e MQTT, e testes que leem os dois contratos. Os contratos são um rascunho, descrito em `docs/CONTRACTS.md`. Distinguem um pedido de silêncio de RF (pedido, confirmado ou não confirmado) de um silêncio confirmado, que exige três leituras concordantes.
+Um pacote Python sem dependências com o modelo comum: qualidade da telemetria, códigos de erro, envelope das mensagens, transação de configuração, estados do transmissor e permissão de emissão, validação de perfis, alarmes e eventos. Inclui esquemas JSON, documentos de conformidade para qualquer linguagem, o contrato OpenAPI de cada rota do servidor e o contrato AsyncAPI das suas mensagens WebSocket e MQTT, e testes que leem os dois contratos. Os contratos são um rascunho, descrito em `docs/CONTRACTS.md`. Distinguem um pedido de silêncio de RF (pedido, confirmado ou não confirmado) de um silêncio confirmado, que exige três leituras concordantes. Descreve também a grelha de programação do servidor (nenhuma das suas rotas toca no emissor), as regras de variantes e tabela de potência, as da referência de tempo externa e da sua manutenção, e as recusas de retoma automática após um corte de energia ou de substituição por uma unidade de reserva. Tudo experimentado apenas num computador. Tem ainda as regras de um local de rede de frequência única, como modelo no computador.
 
 ## 📊 Estado do projeto
 
 | Item | Estado |
 |---|---|
 | Esqueleto, testes e CI | 🟡 |
-| Funcionalidades | 💡 |
+| Funcionalidades | 🟡 |
 | Validação em hardware real | 🔴 |
 
 🟡 iniciado, 💡 previsto, 🔴 por fazer.

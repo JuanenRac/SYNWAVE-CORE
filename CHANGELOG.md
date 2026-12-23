@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
+
 ### Added
 
 - Server contract: programs (`/api/v1/programs`, their source and emergency file), content streams (`/api/v1/streams`) and network input modules (`/api/v1/input-modules`), with the permission `administer`. A simulated model; no route of it touches the transmitter. Consumers that copy the contracts need to sync.

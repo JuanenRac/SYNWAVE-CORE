@@ -62,14 +62,14 @@ It depends on no other repository. The server, the services and the clients take
 
 ## 🔧 What is here today
 
-A Python package without dependencies with the shared model: telemetry quality, error codes, message envelope, configuration transaction, transmitter states and transmit permission, profile validation, alarms and events. It comes with JSON schemas, conformance documents for any language, the OpenAPI contract of every route of the server and the AsyncAPI contract of its WebSocket and MQTT messages, and tests that read both contracts. The contracts are a draft, described in `docs/CONTRACTS.md`. They tell a request to mute RF (requested, confirmed or not confirmed) from a confirmed mute, which needs three readings that agree.
+A Python package without dependencies with the shared model: telemetry quality, error codes, message envelope, configuration transaction, transmitter states and transmit permission, profile validation, alarms and events. It comes with JSON schemas, conformance documents for any language, the OpenAPI contract of every route of the server and the AsyncAPI contract of its WebSocket and MQTT messages, and tests that read both contracts. The contracts are a draft, described in `docs/CONTRACTS.md`. They tell a request to mute RF (requested, confirmed or not confirmed) from a confirmed mute, which needs three readings that agree. It also describes the programme timetable of the server (none of its routes touches the transmitter), the variant and power table rules, the rules of the external time reference and its holdover, and the refusals of an automatic resume after a power cut or of a standby takeover. All of it is tried on a host only. It also has the rules of a single frequency network site, as a host model.
 
 ## 📊 Project status
 
 | Item | State |
 |---|---|
 | Skeleton, tests and CI | 🟡 |
-| Features | 💡 |
+| Features | 🟡 |
 | Validation on real hardware | 🔴 |
 
 🟡 started, 💡 planned, 🔴 not done.
