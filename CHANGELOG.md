@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- API: `POST /api/v1/clock/holdover/renew` (action `holdover.renew`, permission `arm`). A person renews the time without a time reference, for FM only and with a confirmation; it arms and starts nothing.
+
 ## [0.0.5] - Analyzer, notification, transmit and plant contracts
 
 - Server contract: `GET /api/v1/telemetry/dab` may also carry `chain`, the state of the DAB chain service of the same computer (`DabChain`; simulation). No new route. Consumers that copy the contracts need to sync.

@@ -212,6 +212,11 @@ class ContractTest(unittest.TestCase):
         for code in ("429", "503", "423", "422"):
             self.assertNotIn(code, stop["responses"])
 
+    def test_renewing_the_holdover_is_an_order_of_a_person_who_may_arm(self):
+        renew = self.contract["paths"]["/api/v1/clock/holdover/renew"]["post"]
+        self.assertEqual((renew["x-synwave-permission"], renew["x-synwave-action"]), ("arm", "holdover.renew"))
+        self.assertEqual(self.contract["components"]["schemas"]["RenewHoldoverParameters"]["required"], ["confirm"])
+
     def test_the_only_command_on_the_rf_side_is_the_mute_request(self):
         rf = [(path, item) for method, path, item in operations(self.contract) if method == "post" and "/rf/" in path]
         self.assertEqual([path for path, _item in rf], ["/api/v1/rf/inhibit"])
