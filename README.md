@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Stack | Python 3.11+, JSON Schema, OpenAPI 3.1 |
 | Target | Library used by the other repositories |
 | License | GPL-3.0-or-later |
-| Tests | 236 (`unittest`) |
+| Tests | 250 (`unittest`) |
 
 ## 📡 What it is
 
