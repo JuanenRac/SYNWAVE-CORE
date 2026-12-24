@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- FM and DAB telemetry snapshots (`fm-telemetry` and `dab-telemetry` schemas 1.0): audio levels, pre-emphasis, multiplex signal, pilot, RDS, ensemble, sub-channels, services, FIC, MSC, ETI, EDI, TIST and error counters, each with its `origin`. `synwave_core.broadcast_telemetry` checks what a schema cannot say. The catalog of quantities is now 1.1 with the FM and DAB numbers. Consumers need to sync the contracts.
 - Catalog of the quantities of the equipment (`schemas/catalog/quantities.json`, version 1.0, names in eight languages): power, standing wave ratio, voltages, currents, consumption, temperatures, fans, frequency and reference, with unit, range, provisional limits, hysteresis and delays. `synwave_core.quantities` builds readings and watches the limits, with shared cases in `schemas/catalog/alarm-cases.json`. Consumers need to sync the contracts.
 - Telemetry reading: new optional fields `origin` (`HARDWARE` or `SIMULATED`; anything that does not say `HARDWARE` is not a real reading) and `instance`. The schema checker now also knows `items` and `maximum`.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes SYNWAVE-IOS.

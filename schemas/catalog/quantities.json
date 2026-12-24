@@ -1,5 +1,5 @@
 {
- "catalog_version": "1.0",
+ "catalog_version": "1.1",
  "status": "draft",
  "limits_note": "Provisional monitoring defaults, not validated on hardware; an installation may replace them. They are not protections: hardware protection is independent.",
  "origins": [
@@ -76,6 +76,26 @@
    "ja": "周波数と基準信号",
    "zh": "频率与参考",
    "pt": "Frequência e referência"
+  },
+  "fm": {
+   "en": "FM",
+   "es": "FM",
+   "de": "UKW (FM)",
+   "fr": "FM",
+   "it": "FM",
+   "ja": "FM",
+   "zh": "FM（调频）",
+   "pt": "FM"
+  },
+  "dab": {
+   "en": "DAB",
+   "es": "DAB",
+   "de": "DAB",
+   "fr": "DAB",
+   "it": "DAB",
+   "ja": "DAB",
+   "zh": "DAB",
+   "pt": "DAB"
   },
   "system": {
    "en": "System",
@@ -1790,6 +1810,386 @@
    "alarm_severity": "WARNING",
    "sample_period_ms": 60000,
    "stale_after_ms": 180000
+  },
+  {
+   "id": "fm.deviation_peak",
+   "group": "fm",
+   "names": {
+    "en": "Peak deviation",
+    "es": "Desviación de pico",
+    "de": "Spitzenhub",
+    "fr": "Excursion de crête",
+    "it": "Deviazione di picco",
+    "ja": "ピーク周波数偏移",
+    "zh": "峰值频偏",
+    "pt": "Desvio de pico"
+   },
+   "unit": "Hz",
+   "type": "number",
+   "decimals": 0,
+   "range": {
+    "min": 0,
+    "max": 200000
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": null,
+    "high_warning": 75000,
+    "high_alarm": 77000
+   },
+   "hysteresis": 500,
+   "raise_delay_ms": 1000,
+   "clear_delay_ms": 5000,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 100,
+   "stale_after_ms": 1000
+  },
+  {
+   "id": "fm.pilot_deviation",
+   "group": "fm",
+   "names": {
+    "en": "Pilot deviation",
+    "es": "Desviación del piloto",
+    "de": "Pilottonhub",
+    "fr": "Excursion du pilote",
+    "it": "Deviazione del pilota",
+    "ja": "パイロット偏移",
+    "zh": "导频频偏",
+    "pt": "Desvio do piloto"
+   },
+   "unit": "Hz",
+   "type": "number",
+   "decimals": 0,
+   "range": {
+    "min": 0,
+    "max": 20000
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": 6000,
+    "high_warning": 7500,
+    "high_alarm": null
+   },
+   "hysteresis": 100,
+   "raise_delay_ms": 2000,
+   "clear_delay_ms": 5000,
+   "alarm_severity": "WARNING",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
+  },
+  {
+   "id": "fm.rds_deviation",
+   "group": "fm",
+   "names": {
+    "en": "RDS deviation",
+    "es": "Desviación del RDS",
+    "de": "RDS-Hub",
+    "fr": "Excursion du RDS",
+    "it": "Deviazione RDS",
+    "ja": "RDS偏移",
+    "zh": "RDS频偏",
+    "pt": "Desvio do RDS"
+   },
+   "unit": "Hz",
+   "type": "number",
+   "decimals": 0,
+   "range": {
+    "min": 0,
+    "max": 20000
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": null,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 0,
+   "raise_delay_ms": 0,
+   "clear_delay_ms": 0,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
+  },
+  {
+   "id": "fm.mpx_power",
+   "group": "fm",
+   "names": {
+    "en": "Multiplex signal power",
+    "es": "Potencia de la señal MPX",
+    "de": "MPX-Leistung",
+    "fr": "Puissance du signal MPX",
+    "it": "Potenza del segnale MPX",
+    "ja": "MPX信号電力",
+    "zh": "MPX信号功率",
+    "pt": "Potência do sinal MPX"
+   },
+   "unit": "dBr",
+   "type": "number",
+   "decimals": 1,
+   "range": {
+    "min": -60,
+    "max": 30
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": null,
+    "high_warning": 0.5,
+    "high_alarm": 3
+   },
+   "hysteresis": 0.5,
+   "raise_delay_ms": 60000,
+   "clear_delay_ms": 60000,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
+  },
+  {
+   "id": "fm.audio_level_left",
+   "group": "fm",
+   "names": {
+    "en": "Audio level, left",
+    "es": "Nivel de audio izquierdo",
+    "de": "Audiopegel links",
+    "fr": "Niveau audio gauche",
+    "it": "Livello audio sinistro",
+    "ja": "左チャンネル音声レベル",
+    "zh": "左声道音频电平",
+    "pt": "Nível de áudio esquerdo"
+   },
+   "unit": "dBFS",
+   "type": "number",
+   "decimals": 1,
+   "range": {
+    "min": -200,
+    "max": 20
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": -60,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 3,
+   "raise_delay_ms": 10000,
+   "clear_delay_ms": 2000,
+   "alarm_severity": "WARNING",
+   "sample_period_ms": 100,
+   "stale_after_ms": 1000
+  },
+  {
+   "id": "fm.audio_level_right",
+   "group": "fm",
+   "names": {
+    "en": "Audio level, right",
+    "es": "Nivel de audio derecho",
+    "de": "Audiopegel rechts",
+    "fr": "Niveau audio droit",
+    "it": "Livello audio destro",
+    "ja": "右チャンネル音声レベル",
+    "zh": "右声道音频电平",
+    "pt": "Nível de áudio direito"
+   },
+   "unit": "dBFS",
+   "type": "number",
+   "decimals": 1,
+   "range": {
+    "min": -200,
+    "max": 20
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": -60,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 3,
+   "raise_delay_ms": 10000,
+   "clear_delay_ms": 2000,
+   "alarm_severity": "WARNING",
+   "sample_period_ms": 100,
+   "stale_after_ms": 1000
+  },
+  {
+   "id": "dab.capacity_used",
+   "group": "dab",
+   "names": {
+    "en": "Capacity used",
+    "es": "Capacidad usada",
+    "de": "Belegte Kapazität",
+    "fr": "Capacité utilisée",
+    "it": "Capacità usata",
+    "ja": "使用容量",
+    "zh": "已用容量",
+    "pt": "Capacidade usada"
+   },
+   "unit": "CU",
+   "type": "number",
+   "decimals": 0,
+   "range": {
+    "min": 0,
+    "max": 864
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "reported",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": null,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 0,
+   "raise_delay_ms": 0,
+   "clear_delay_ms": 0,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
+  },
+  {
+   "id": "dab.lost_frames",
+   "group": "dab",
+   "names": {
+    "en": "Lost frames",
+    "es": "Tramas perdidas",
+    "de": "Verlorene Rahmen",
+    "fr": "Trames perdues",
+    "it": "Frame persi",
+    "ja": "損失フレーム数",
+    "zh": "丢失帧数",
+    "pt": "Tramas perdidas"
+   },
+   "unit": "count",
+   "type": "number",
+   "decimals": 0,
+   "range": {
+    "min": 0,
+    "max": 1000000000000
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "reported",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": null,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 0,
+   "raise_delay_ms": 0,
+   "clear_delay_ms": 0,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
+  },
+  {
+   "id": "dab.edi_lost_packets",
+   "group": "dab",
+   "names": {
+    "en": "EDI packets lost",
+    "es": "Paquetes EDI perdidos",
+    "de": "Verlorene EDI-Pakete",
+    "fr": "Paquets EDI perdus",
+    "it": "Pacchetti EDI persi",
+    "ja": "EDI損失パケット数",
+    "zh": "丢失的EDI数据包",
+    "pt": "Pacotes EDI perdidos"
+   },
+   "unit": "count",
+   "type": "number",
+   "decimals": 0,
+   "range": {
+    "min": 0,
+    "max": 1000000000000
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "reported",
+   "limits": {
+    "low_alarm": null,
+    "low_warning": null,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 0,
+   "raise_delay_ms": 0,
+   "clear_delay_ms": 0,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
+  },
+  {
+   "id": "dab.mer",
+   "group": "dab",
+   "names": {
+    "en": "Modulation error ratio (MER)",
+    "es": "Relación de error de modulación (MER)",
+    "de": "Modulationsfehlerverhältnis (MER)",
+    "fr": "Taux d'erreur de modulation (MER)",
+    "it": "Rapporto di errore di modulazione (MER)",
+    "ja": "変調誤差比 (MER)",
+    "zh": "调制误差比 (MER)",
+    "pt": "Razão de erro de modulação (MER)"
+   },
+   "unit": "dB",
+   "type": "number",
+   "decimals": 1,
+   "range": {
+    "min": 0,
+    "max": 60
+   },
+   "instance": {
+    "dimension": "channel",
+    "max": 8
+   },
+   "source": "sensor",
+   "limits": {
+    "low_alarm": 20,
+    "low_warning": 27,
+    "high_warning": null,
+    "high_alarm": null
+   },
+   "hysteresis": 1,
+   "raise_delay_ms": 5000,
+   "clear_delay_ms": 10000,
+   "alarm_severity": "ERROR",
+   "sample_period_ms": 1000,
+   "stale_after_ms": 3000
   }
  ]
 }

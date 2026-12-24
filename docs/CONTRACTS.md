@@ -33,6 +33,20 @@ A level is raised after it has held for `raise_delay_ms` and lowered after `clea
 hysteresis; a reading that is not valid changes nothing. Every implementation reproduces
 [alarm-cases.json](../schemas/catalog/alarm-cases.json). `low_*` is crossed below the limit and `high_*` above it.
 
+## FM and DAB snapshots
+
+A snapshot is the whole state of one channel at a moment: [fm-telemetry](../schemas/fm-telemetry.schema.json) and
+[dab-telemetry](../schemas/dab-telemetry.schema.json), version `1.0`. Every snapshot says its `origin` and `quality`; a figure that is not known
+is null, never zero, and a snapshot that is not `HARDWARE` is shown as simulated. The valid documents under `schemas/conformance` are examples.
+
+FM: frequency, audio input levels and silence, pre-emphasis (0, 50 or 75 microseconds), stereo, peak deviation, multiplex power, pilot and RDS
+deviation, an optional spectrum (`start_hz`, `step_hz`, `level_db`) and the RDS data as sent.
+
+DAB (transmission mode I): ensemble, capacity (864 CU), sub-channels and services, FIC and MSC counters, ETI (frames of 6144 bytes, FCT 0 to
+249, FP 0 to 7), EDI, TIST (ticks of 1/16.384 MHz; the value 16777215 that means "no time stamp" is written as null) and error counters.
+`synwave_core.broadcast_telemetry.dab_problems` also refuses overlapping sub-channels, a capacity that does not add up and a service that names
+a sub-channel that does not exist.
+
 ## Severities and roles
 
 Alarms and events are `INFO`, `WARNING`, `ERROR` or `CRITICAL`. The roles are viewer, operator, engineer, service, administrator and auditor.
