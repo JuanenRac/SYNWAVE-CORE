@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技术栈 | Python 3.11+, JSON Schema, OpenAPI 3.1 |
 | 目标环境 | 供其他仓库使用的库 |
 | 许可证 | GPL-3.0-or-later |
-| 测试 | 236 (`unittest`) |
+| 测试 | 250 (`unittest`) |
 
 ## 📡 项目简介
 
