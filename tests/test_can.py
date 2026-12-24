@@ -58,6 +58,20 @@ class CanTest(unittest.TestCase):
         for item in catalog["node_states"] + catalog["address_states"]:
             self.assertEqual(sorted(item["names"]), sorted(catalog["languages"]), item["id"])
 
+    def test_the_update_the_log_and_the_info_pages(self):
+        catalog = can.load_can()
+        for table in ("fw_states", "fw_results"):
+            self.assertEqual([row["number"] for row in catalog[table]], list(range(len(catalog[table]))))
+            for row in catalog[table]:
+                self.assertEqual(sorted(row["names"]), sorted(catalog["languages"]), row["id"])
+        for layout, size in ((catalog["image"], catalog["image"]["header_bytes"]), (catalog["log_record"], catalog["log_record"]["bytes"])):
+            used = [byte for field in layout["fields"] for byte in range(field["offset"], field["offset"] + field["size"])]
+            self.assertEqual(len(used), len(set(used)))
+            self.assertLessEqual(max(used) + 1, size)
+        log = catalog["log_record"]
+        self.assertGreaterEqual(log["parts"] * log["part_bytes"], log["bytes"])
+        self.assertEqual([row["page"] for row in catalog["info_pages"]], list(range(6)))
+
     def test_the_alarms_point_at_faults_of_the_catalog(self):
         codes = [alarm["code"] for alarm in can.load_can()["alarms"]]
         self.assertEqual(len(codes), len(set(codes)))
