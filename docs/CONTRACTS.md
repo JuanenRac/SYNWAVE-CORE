@@ -73,7 +73,11 @@ new generation. It travels through the configuration transaction above; applying
 leave every channel unused. Every implementation reproduces [settings-cases.json](../schemas/catalog/settings-cases.json).
 
 The DAB multiplex is a document of its own ([multiplex-config](../schemas/multiplex-config.schema.json)), with the fields of the configuration
-of SYNWAVE-MUX. `synwave_core.multiplex` gives the capacity units (EEP-A, 864 CU) and refuses what does not fit; SYNWAVE-MUX has the last word.
+of SYNWAVE-MUX. A sub-channel says its
+`protection`: `eep-a` (the value when absent), `eep-b` or `uep`; levels are 1 to 4, and 1 to 5 with `uep`. `synwave_core.multiplex` gives the
+capacity units (tables 8, 9 and 10 of ETSI EN 300 401, 864 CU) and refuses what does not fit, a profile the standard does not have, DAB+ audio
+with `uep` and DAB audio with equal protection at a bit rate of table 8. Every implementation reproduces
+[multiplex-cases.json](../schemas/catalog/multiplex-cases.json). SYNWAVE-MUX has the last word.
 
 ## Severities and roles
 
