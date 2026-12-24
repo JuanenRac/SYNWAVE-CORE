@@ -158,7 +158,8 @@ Without the file there is no profile and every request is refused. The figures o
 10 MHz or 1 PPS) to arm: `REFERENCE_REQUIRED`, which is not `CLOCK_UNLOCKED`, and the condition `REFERENCE_OK`. Going from FM alone to DAB has
 to stop and arm again. Without a reference emission goes on for a limited time, counted from the loss and kept over restarts, or until the
 frequency error passes its limit: then `HOLDOVER_LIMIT` and the alarm `CLOCK_HOLDOVER_LIMIT`. FM starts again only by order of a person, with a
-new period.
+new period. That order is `POST /api/v1/clock/holdover/renew`: FM only (refused while a DAB channel is enabled), with the permission `arm`, a
+confirmation and an audit entry. It arms and starts nothing.
 
 ## Single frequency network
 
