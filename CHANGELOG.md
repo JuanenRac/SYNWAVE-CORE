@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- DAB multiplex: `multiplex-config` and `synwave_core.multiplex` now take `protection` (`eep-a`, the value when absent, `eep-b` or `uep`, with level 5 only for `uep`), compute the capacity units of the three after ETSI EN 300 401, and refuse DAB+ audio with `uep` and DAB audio with equal protection at the bit rates of unequal protection, as SYNWAVE-MUX does. A multiplex that gave DAB (not DAB+) audio equal protection at one of those bit rates is no longer accepted. The bit rate reaches 1824 kbit/s (set B), also in `dab-telemetry`. Shared cases in `schemas/catalog/multiplex-cases.json`. Consumers need to sync the contracts.
 - Server contract: read and write of the settings (`/api/v1/settings`, its catalog and the way back). Consumers that copy the contracts need to sync.
 - Server contract: history of the readings (`GET /api/v1/history`) and its CSV export (`/api/v1/history/export`). Consumers that copy the contracts need to sync.
 - State machine and numbered catalog of faults (`schemas/catalog/states.json` and `faults.json` 1.0, names in eight languages): the thirteen canonical states with their transitions and reasons, and each fault with its number, code, severity, effect and related quantity. `synwave_core.machine` and `synwave_core.faults` read them, with shared cases in `state-cases.json`. No event of a fault arms or starts emission. A design, not validated on hardware. Consumers need to sync the contracts.

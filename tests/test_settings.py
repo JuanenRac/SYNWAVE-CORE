@@ -75,6 +75,28 @@ class MultiplexTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             multiplex.size_cu(100, 3)
 
+    def test_the_shared_multiplex_cases(self):
+        shared = json.loads((SCHEMAS / "catalog" / "multiplex-cases.json").read_text(encoding="utf-8"))
+        self.assertEqual({str(rate): list(sizes) for rate, sizes in multiplex.UEP_CU.items()}, shared["uep_cu"])
+        for case in shared["cases"]:
+            found = multiplex.problems(case["config"])
+            self.assertEqual(not found, case["accepted"], (case["name"], found))
+            if case["accepted"]:
+                self.assertEqual(multiplex.used_cu(case["config"]), case["used_cu"], case["name"])
+
+    def test_the_conformance_documents_follow_the_rules(self):
+        for document in json.loads((SCHEMAS / "conformance" / "multiplex-config.json").read_text(encoding="utf-8"))["valid"]:
+            self.assertEqual(multiplex.problems(document), [])
+
+    def test_the_tables_of_the_standard(self):
+        # Table 8 has 64 profiles; tables 9 and 10 give the units of equal protection.
+        self.assertEqual(sum(size is not None for sizes in multiplex.UEP_CU.values() for size in sizes), 64)
+        self.assertEqual([multiplex.size_cu(64, level, "eep-b") for level in (1, 2, 3, 4)], [54, 42, 36, 30])
+        for rate, level, protection in ((56, 1, "uep"), (64, 0, "uep"), (64, 6, "uep"), (48, 3, "eep-b"), (1856, 4, "eep-b"),
+                                        (64, 5, "eep-a"), (64, 3, "eep-c")):
+            with self.assertRaises(ValueError):
+                multiplex.size_cu(rate, level, protection)
+
     def test_the_rules(self):
         cases = [lambda c: c["subchannels"][0].update(bitrate_kbps=1728), lambda c: c["subchannels"][0].update(bitrate_kbps=100),
                  lambda c: c["subchannels"].append(c["subchannels"][0]), lambda c: c["services"].append(c["services"][0]),
