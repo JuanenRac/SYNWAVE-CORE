@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README (eight languages): the number of automated tests.
 - Server contract: the check before putting the unit to work (`GET /api/v1/preflight`), the report of a month (`GET /api/v1/reports/monthly`) and the preferences of each user (`GET` and `POST /api/v1/preferences`). Consumers that copy the contracts need to sync.
 - Protocol of the bus of the module controllers (`schemas/catalog/can.json` 1.0): identifiers, messages, addresses, orders, alarms, node and address states with names in eight languages, with shared frames in `can-cases.json` and `synwave_core.can`. A draft tried with no bus. Consumers need to sync the contracts.
 - Server contract: the channels that tell of alarms (`GET /api/v1/notifications`) and a test notice (`POST /api/v1/notifications/test`). Consumers that copy the contracts need to sync.

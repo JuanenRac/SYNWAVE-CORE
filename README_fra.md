@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technologies | Python 3.11+, JSON Schema, OpenAPI 3.1 |
 | Cible | Bibliothèque utilisée par les autres dépôts |
 | Licence | GPL-3.0-or-later |
-| Tests | 191 (`unittest`) |
+| Tests | 236 (`unittest`) |
 
 ## 📡 De quoi il s'agit
 
