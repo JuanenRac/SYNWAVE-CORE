@@ -1,5 +1,5 @@
 {
- "can_version": "1.0",
+ "can_version": "1.1",
  "status": "draft",
  "note": "Protocol of the bus between the compute module and the controllers of the modules. Tried only with simulated nodes; nothing has run on a bus. The bus informs and asks: it protects nothing, and no message of it can undo a hardware cut.",
  "languages": ["en", "es", "de", "fr", "it", "ja", "zh", "pt"],
@@ -133,7 +133,7 @@
  ],
  "alarm_flags": {"latched": 1, "hardware_cut": 2, "active": 4},
  "heartbeat_flags": {"hardware_cut": 1, "calibrated": 2, "limits_valid": 4},
- "host_flags": {"bias_permitted": 1},
+ "host_flags": {"bias_permitted": 1, "service": 2},
  "fan_flags": {"stopped": 1, "slow": 2, "overcurrent": 4, "safety_full": 8},
  "alarms": [
   {"code": 1, "id": "HOST_LOST", "severity": 2, "fault": "SUPERVISOR_HEARTBEAT_LOST"},
@@ -159,6 +159,45 @@
   {"code": 771, "id": "FAN_OVERCURRENT", "severity": 1, "fault": null},
   {"code": 772, "id": "FAN_SUPPLY_OUT_OF_RANGE", "severity": 1, "fault": "SUPPLY_RAIL_OUT_OF_RANGE"},
   {"code": 773, "id": "FAN_AIRFLOW_LOW", "severity": 0, "fault": null}
+ ],
+ "fw_operations": [
+  {"number": 1, "id": "BEGIN"}, {"number": 2, "id": "SEGMENT"}, {"number": 3, "id": "SEGMENT_END"}, {"number": 4, "id": "VERIFY"},
+  {"number": 5, "id": "ACTIVATE"}, {"number": 6, "id": "CONFIRM"}, {"number": 7, "id": "ABORT"}
+ ],
+ "fw_states": [
+  {"number": 0, "id": "IDLE", "names": {"en": "No update", "es": "Sin actualización", "de": "Keine Aktualisierung", "fr": "Aucune mise à jour", "it": "Nessun aggiornamento", "ja": "更新なし", "zh": "无更新", "pt": "Sem atualização"}},
+  {"number": 1, "id": "ERASING", "names": {"en": "Erasing", "es": "Borrando", "de": "Löschen", "fr": "Effacement", "it": "Cancellazione", "ja": "消去中", "zh": "正在擦除", "pt": "A apagar"}},
+  {"number": 2, "id": "RECEIVING", "names": {"en": "Receiving", "es": "Recibiendo", "de": "Empfang", "fr": "Réception", "it": "Ricezione", "ja": "受信中", "zh": "正在接收", "pt": "A receber"}},
+  {"number": 3, "id": "CHECKING", "names": {"en": "Checking", "es": "Comprobando", "de": "Prüfung", "fr": "Vérification", "it": "Verifica", "ja": "確認中", "zh": "正在校验", "pt": "A verificar"}},
+  {"number": 4, "id": "READY", "names": {"en": "Image ready", "es": "Imagen lista", "de": "Image bereit", "fr": "Image prête", "it": "Immagine pronta", "ja": "イメージ準備完了", "zh": "镜像就绪", "pt": "Imagem pronta"}},
+  {"number": 5, "id": "TRIAL", "names": {"en": "On trial", "es": "A prueba", "de": "Auf Probe", "fr": "À l'essai", "it": "In prova", "ja": "試用中", "zh": "试运行中", "pt": "À experiência"}},
+  {"number": 6, "id": "ERROR", "names": {"en": "Failed", "es": "Con error", "de": "Fehlgeschlagen", "fr": "Échec", "it": "Non riuscito", "ja": "失敗", "zh": "失败", "pt": "Falhou"}}
+ ],
+ "fw_results": [
+  {"number": 0, "id": "ok", "names": {"en": "Done", "es": "Correcto", "de": "Erledigt", "fr": "Effectué", "it": "Fatto", "ja": "完了", "zh": "完成", "pt": "Concluído"}},
+  {"number": 1, "id": "wrong_state", "names": {"en": "Not possible now", "es": "No es posible ahora", "de": "Derzeit nicht möglich", "fr": "Impossible pour le moment", "it": "Non possibile ora", "ja": "現在は不可", "zh": "当前无法执行", "pt": "Não é possível agora"}},
+  {"number": 2, "id": "bad_size", "names": {"en": "Wrong size", "es": "Tamaño incorrecto", "de": "Falsche Größe", "fr": "Taille incorrecte", "it": "Dimensione errata", "ja": "サイズが不正", "zh": "大小错误", "pt": "Tamanho errado"}},
+  {"number": 3, "id": "bad_crc", "names": {"en": "Damaged in transfer", "es": "Dañada en el envío", "de": "Bei der Übertragung beschädigt", "fr": "Endommagée pendant le transfert", "it": "Danneggiata nel trasferimento", "ja": "転送中に破損", "zh": "传输中损坏", "pt": "Danificada no envio"}},
+  {"number": 4, "id": "bad_signature", "names": {"en": "Signature not valid", "es": "Firma no válida", "de": "Signatur ungültig", "fr": "Signature non valide", "it": "Firma non valida", "ja": "署名が無効", "zh": "签名无效", "pt": "Assinatura inválida"}},
+  {"number": 5, "id": "wrong_family_or_board", "names": {"en": "For another node or board", "es": "De otro nodo o placa", "de": "Für anderen Knoten oder Platine", "fr": "Pour un autre nœud ou carte", "it": "Per un altro nodo o scheda", "ja": "別のノードまたは基板用", "zh": "适用于其他节点或电路板", "pt": "Para outro nó ou placa"}},
+  {"number": 6, "id": "old_version", "names": {"en": "Older or other version", "es": "Versión antigua o distinta", "de": "Ältere oder andere Version", "fr": "Version ancienne ou différente", "it": "Versione vecchia o diversa", "ja": "古いか別のバージョン", "zh": "版本过旧或不符", "pt": "Versão antiga ou diferente"}},
+  {"number": 7, "id": "flash_failed", "names": {"en": "Memory failure", "es": "Fallo de memoria", "de": "Speicherfehler", "fr": "Défaut mémoire", "it": "Errore di memoria", "ja": "メモリ障害", "zh": "存储器故障", "pt": "Falha de memória"}},
+  {"number": 8, "id": "rf_not_inhibited", "names": {"en": "RF is not inhibited", "es": "La RF no está inhibida", "de": "HF nicht gesperrt", "fr": "RF non inhibée", "it": "RF non inibita", "ja": "RF が禁止されていない", "zh": "射频未被禁止", "pt": "A RF não está inibida"}}
+ ],
+ "fw_transfer": {"segment_max_bytes": 393216, "block_frames": 32, "frame_bytes": 6, "padding": 255, "crc": "CRC-32C", "confirm_ms": 60000, "idle_abort_ms": 10000},
+ "image": {"header_bytes": 256, "magic": "SWFW", "header_version": 1, "signature": "Ed25519", "signed_bytes": 192, "max_keys": 2,
+  "families": [{"number": 1, "id": "pa"}, {"number": 2, "id": "psu"}, {"number": 3, "id": "fan"}, {"number": 4, "id": "input"}],
+  "fields": [{"name": "magic", "offset": 0, "size": 4}, {"name": "header_version", "offset": 4, "size": 2}, {"name": "family", "offset": 6, "size": 1},
+   {"name": "board_min", "offset": 8, "size": 1}, {"name": "board_max", "offset": 9, "size": 1}, {"name": "security_counter", "offset": 10, "size": 2},
+   {"name": "version", "offset": 12, "size": 4}, {"name": "length", "offset": 16, "size": 4}, {"name": "load_address", "offset": 20, "size": 4},
+   {"name": "sha256", "offset": 32, "size": 32}, {"name": "key_number", "offset": 64, "size": 4}, {"name": "signature", "offset": 192, "size": 64}]},
+ "log_record": {"bytes": 32, "ring": 64, "parts": 7, "part_bytes": 5, "not_measured": 32768,
+  "fields": [{"name": "number", "offset": 0, "size": 4}, {"name": "seconds", "offset": 4, "size": 4}, {"name": "start", "offset": 8, "size": 2},
+   {"name": "code", "offset": 10, "size": 2}, {"name": "severity", "offset": 12, "size": 1}, {"name": "state", "offset": 13, "size": 1},
+   {"name": "value", "offset": 14, "size": 2}, {"name": "measures", "offset": 16, "size": 12}, {"name": "crc32c", "offset": 28, "size": 4}]},
+ "info_pages": [
+  {"page": 0, "id": "version"}, {"page": 1, "id": "image"}, {"page": 2, "id": "limits"}, {"page": 3, "id": "calibration"},
+  {"page": 4, "id": "life"}, {"page": 5, "id": "log"}
  ],
  "timing": {"host_heartbeat_ms": 100, "host_timeout_ms": 300, "node_heartbeat_ms": 100, "claim_listen_step_ms": 5, "claim_listen_slots": 64, "claim_guard_ms": 300, "claim_retry_min_ms": 20, "claim_retry_max_ms": 340, "conflict_claim_period_ms": 2000, "conflict_claim_jitter_ms": 500, "conflict_quiet_ms": 10000, "alarm_repeat_ms": 1000}
 }
