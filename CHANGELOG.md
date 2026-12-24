@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Catalog of faults: 806 to 812, the alarms of the limits of the RF analyzer (FM mask, modulation error ratio, echo beyond the guard interval, deviation, pilot, frequency and transmitter identification); warnings that change nothing. Consumers need to sync the contracts.
 - Server contract: `multiplex.apply` also takes `network` (`ChainNetworkSettings`: ZeroMQ encoder inputs, live changes, further EDI destinations), alone or with `multiplex`; `DabMultiplexView` carries `takes_network` and the DAB chain of the telemetry carries `network`. Consumers that copy the contracts need to sync.
 - Server contract: the DAB chain of `GET /api/v1/telemetry/dab` may carry `destinations` (further EDI destinations), `multiplex_updates`, `multiplex_refused`, the audio levels of a ZeroMQ encoder in each sub-channel, and the input state `disabled`. All optional to read; consumers that copy the contracts need to sync.
 - Settings catalogue: the factory value of `system.history_days` is 1 (24 hours) instead of 30.
