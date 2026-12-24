@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.5] - Analyzer, notification, transmit and plant contracts
+
 - Server contract: `GET /api/v1/telemetry/dab` may also carry `chain`, the state of the DAB chain service of the same computer (`DabChain`; simulation). No new route. Consumers that copy the contracts need to sync.
 - Catalog of quantities 1.2: temperature of the heatsink base, running hours of each fan, loads switched off to save power and the stored ceiling of the output level; catalog of faults: 205 `PWR_LOAD_SHED` and 304 `FAN_CHANGE_DUE` (warnings that change nothing). Nothing measures or applies them yet. Consumers need to sync the contracts.
 - Permissions `arm` and `transmit` (operator), and the routes `transmitter/arm-request`, `transmitter/activate-request` and `transmitter/stop` of the server contract, with what was asked and what a reading confirmed. Arming is towards the simulated supervisor only and off by default; nothing is transmitted.
