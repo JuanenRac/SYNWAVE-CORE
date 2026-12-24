@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: the RDS settings describe the ways of showing the station name, messages in turns, timed messages, group sequence, injection level and presets; `Rds` names what cannot be sent yet, and the preferences gain `rds_profile`. All optional.
 - Server contract: `GET /api/v1/analyzer/waterfall` takes the optional query parameters `rows` (1 to 600) and `cols` (1 to 16384) for a smaller answer that keeps the peaks, and answers `INVALID_SCHEMA` (400) outside them. Consumers that copy the contracts need to sync.
 - Server contract: `Me` may carry `equipment_settings`: a PIN session of the screen has no `configure` and writes only the settings of the equipment.
 - Server contract: `GET` and `POST /api/v1/dab/multiplex` (action `multiplex.apply`, permission `configure`) and `POST /api/v1/dab/multiplex/revert` (`multiplex.revert`): a multiplex configuration is applied to the DAB chain service of the same computer and can be taken back. Simulation; off unless set up. Consumers that copy the contracts need to sync.
