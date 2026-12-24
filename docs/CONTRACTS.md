@@ -117,6 +117,10 @@ slot; a node sends nothing else until it has won it with a `CLAIM`. A value that
 The bus informs and asks: it protects nothing, and no message of it can undo a hardware cut. `synwave_core.can` reads and writes the frames;
 every implementation reproduces [can-cases.json](../schemas/catalog/can-cases.json). Tried only with simulated nodes.
 
+The same catalog fixes the update of a node over the bus (operations, states and results with names in eight languages, segments, blocks and the
+signed header of an image), the record of the fault log and the pages of `INFO`. A node takes an image only while bias is not permitted and its
+outputs are off, and a new image that is not confirmed is left for the previous one. Host flag 2 says that the equipment is in service.
+
 ## Permissions
 
 `permissions` is the single list of permissions and of the roles that hold each one by default, exported under `permissions` in
