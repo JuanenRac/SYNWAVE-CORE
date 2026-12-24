@@ -27,6 +27,9 @@ class Permission(StrEnum):
     PROGRAMME = "programme"
     # Trusting an input module of the network.
     ADMINISTER = "administer"
+    # The two orders to be on air. Stopping needs neither: whoever may inhibit may stop.
+    ARM = "arm"
+    TRANSMIT = "transmit"
 
 
 _R = Role
@@ -42,4 +45,6 @@ DEFAULT_PERMISSIONS: dict[Permission, tuple[Role, ...]] = {
     Permission.SIMULATE: (_R.ENGINEER, _R.SERVICE),
     Permission.PROGRAMME: (_R.OPERATOR, _R.ENGINEER),
     Permission.ADMINISTER: (_R.ADMINISTRATOR,),
+    Permission.ARM: (_R.OPERATOR,),
+    Permission.TRANSMIT: (_R.OPERATOR,),
 }

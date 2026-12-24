@@ -63,6 +63,8 @@ class PermissionTest(unittest.TestCase):
 
     def test_clearing_a_fault_is_not_for_operators(self):
         self.assertNotIn(Role.OPERATOR, DEFAULT_PERMISSIONS[Permission.CLEAR_FAULT])
+        self.assertEqual(DEFAULT_PERMISSIONS[Permission.ARM], (Role.OPERATOR,))
+        self.assertEqual(DEFAULT_PERMISSIONS[Permission.TRANSMIT], (Role.OPERATOR,))
 
 
 if __name__ == "__main__":
