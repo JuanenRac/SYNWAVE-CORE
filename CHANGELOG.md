@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: `GET /api/v1/telemetry` may also carry `supervisor` (`SupervisorService`): service USB, front LEDs, fan test, whether the fan record is saved and the notices of the simulated supervisor, each null when unknown. No new route. Consumers that copy the contracts need to sync.
 - API: `POST /api/v1/clock/holdover/renew` (action `holdover.renew`, permission `arm`). A person renews the time without a time reference, for FM only and with a confirmation; it arms and starts nothing.
 
 ## [0.0.5] - Analyzer, notification, transmit and plant contracts
