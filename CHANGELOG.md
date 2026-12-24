@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: `transmitter/arm-request` and `activate-request` may answer `CLOCK_NOT_READY` or `REFERENCE_REQUIRED` (423), and the settings routes `RF_PLAN_CONFLICT` (422). The codes no route answers yet are listed with their reason (`x-synwave-reserved-codes`), and a test fails when a code is in neither place. The events of a boot are numbered from 1, so `sequence=0` asks for all of them. No list of codes changes.
 - Permission `level_ceiling` (administrator) and the routes `GET` and `POST /api/v1/transmitter/level-ceiling` (action `ceiling.set`): the stored ceiling of the output level. Lowering it needs only `inhibit`; raising it needs `level_ceiling` and a confirmation; both only with the RF off. Consumers that copy the shared lists need to sync.
 - Server contract: `GET /api/v1/telemetry` may also carry `supervisor` (`SupervisorService`): service USB, front LEDs, fan test, whether the fan record is saved and the notices of the simulated supervisor, each null when unknown. No new route. Consumers that copy the contracts need to sync.
 - API: `POST /api/v1/clock/holdover/renew` (action `holdover.renew`, permission `arm`). A person renews the time without a time reference, for FM only and with a confirmation; it arms and starts nothing.

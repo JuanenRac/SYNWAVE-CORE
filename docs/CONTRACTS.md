@@ -94,6 +94,10 @@ readback; `UNKNOWN` means the time ran out without an answer and the order is co
 contract reads as one API code. When several conditions refuse an order all are reported, and the code of the answer is the first of: latched
 fault, interlock, "local only" lock, clocks, reference, the rest. The server answers only part of this list today.
 
+Every code is either named by a route of the server contract, in an answer or in its description, or listed with its reason under
+`x-synwave-reserved-codes` as a code that no route answers yet; a test keeps the two lists complete. The events of a boot are numbered from 1,
+so asking for what follows sequence 0 gives every event of that boot that is still kept.
+
 ## Configuration transaction
 
 `CREATED` -> `STAGED` -> `VALIDATED` -> `PREPARED` -> `COMMITTED` -> `COMPLETE`
