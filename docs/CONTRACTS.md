@@ -109,6 +109,14 @@ mute confirmed, disarmed, compatible hardware, no latched fault and a transactio
 `SIGNAL_READY` is asked for to arm and to start, and does not stop an emission already on. A critical fault leads to `FAULT_MUTED` from any state, then to `RECOVERY_REQUIRED`, never directly back to transmission. The software
 permission is a diagnosis: the independent hardware interlock has its own and has the last word.
 
+## Bus of the module controllers
+
+[can.json](../schemas/catalog/can.json) is the protocol between the compute module and the controllers of the amplifiers, the supplies and the
+fan board: CAN 2.0A, 8 data bytes, little-endian, identifier `class << 8 | message << 5 | address`. The address comes from the position of the
+slot; a node sends nothing else until it has won it with a `CLAIM`. A value that was not measured is marked invalid and is never read as zero.
+The bus informs and asks: it protects nothing, and no message of it can undo a hardware cut. `synwave_core.can` reads and writes the frames;
+every implementation reproduces [can-cases.json](../schemas/catalog/can-cases.json). Tried only with simulated nodes.
+
 ## Permissions
 
 `permissions` is the single list of permissions and of the roles that hold each one by default, exported under `permissions` in
