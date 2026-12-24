@@ -30,6 +30,8 @@ class Permission(StrEnum):
     # The two orders to be on air. Stopping needs neither: whoever may inhibit may stop.
     ARM = "arm"
     TRANSMIT = "transmit"
+    # Raising the stored ceiling of the output level. Lowering it needs only "inhibit"; it gives no other RF permission.
+    LEVEL_CEILING = "level_ceiling"
 
 
 _R = Role
@@ -47,4 +49,5 @@ DEFAULT_PERMISSIONS: dict[Permission, tuple[Role, ...]] = {
     Permission.ADMINISTER: (_R.ADMINISTRATOR,),
     Permission.ARM: (_R.OPERATOR,),
     Permission.TRANSMIT: (_R.OPERATOR,),
+    Permission.LEVEL_CEILING: (_R.ADMINISTRATOR,),
 }

@@ -217,6 +217,13 @@ class ContractTest(unittest.TestCase):
         self.assertEqual((renew["x-synwave-permission"], renew["x-synwave-action"]), ("arm", "holdover.renew"))
         self.assertEqual(self.contract["components"]["schemas"]["RenewHoldoverParameters"]["required"], ["confirm"])
 
+    def test_lowering_the_level_ceiling_needs_no_more_than_stopping(self):
+        path = self.contract["paths"]["/api/v1/transmitter/level-ceiling"]
+        self.assertEqual(path["get"]["x-synwave-permission"], "read")
+        self.assertEqual((path["post"]["x-synwave-permission"], path["post"]["x-synwave-action"]), ("inhibit", "ceiling.set"))
+        parameters = self.contract["components"]["schemas"]["SetLevelCeilingParameters"]
+        self.assertEqual(parameters["required"], ["level_dbm"])
+
     def test_the_only_command_on_the_rf_side_is_the_mute_request(self):
         rf = [(path, item) for method, path, item in operations(self.contract) if method == "post" and "/rf/" in path]
         self.assertEqual([path for path, _item in rf], ["/api/v1/rf/inhibit"])
