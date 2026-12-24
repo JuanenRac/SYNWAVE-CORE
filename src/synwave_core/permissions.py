@@ -30,7 +30,7 @@ class Permission(StrEnum):
     # The two orders to be on air. Stopping needs neither: whoever may inhibit may stop.
     ARM = "arm"
     TRANSMIT = "transmit"
-    # Raising the stored ceiling of the output level. Lowering it needs only "inhibit"; it gives no other RF permission.
+    # Changing the stored ceiling of the output level, in either direction. It gives no other RF permission.
     LEVEL_CEILING = "level_ceiling"
 
 
