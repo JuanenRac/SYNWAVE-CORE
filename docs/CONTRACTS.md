@@ -219,3 +219,10 @@ These are left out on purpose, not filled with a guess:
 - severity, retry and latching of each error code of the hardware and software contract;
 - the permissions of the operations that do not exist yet;
 - schemas for transmission profiles, installation and hardware inventory, measurements, power amplifier modules and release manifests.
+
+## Link to the FPGA
+
+[frame.json](../schemas/catalog/frame.json) is the only place where the frame between the compute module and the FPGA
+is defined; [FRAME.md](FRAME.md) is its readable form. `synwave_core.frame` reads and writes frames, and every
+implementation accepts or refuses [frame-cases.json](../schemas/catalog/frame-cases.json) in the same way. It is
+checked on a host and in simulation only.
