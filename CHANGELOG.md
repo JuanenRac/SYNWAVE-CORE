@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Catalog of quantities 1.2: temperature of the heatsink base, running hours of each fan, loads switched off to save power and the stored ceiling of the output level; catalog of faults: 205 `PWR_LOAD_SHED` and 304 `FAN_CHANGE_DUE` (warnings that change nothing). Nothing measures or applies them yet. Consumers need to sync the contracts.
 - Permissions `arm` and `transmit` (operator), and the routes `transmitter/arm-request`, `transmitter/activate-request` and `transmitter/stop` of the server contract, with what was asked and what a reading confirmed. Arming is towards the simulated supervisor only and off by default; nothing is transmitted.
 - Protocol of the bus 1.1: operations, states and results of the update of a node (names in eight languages), signed image header, record of the fault log, pages of `INFO` and host flag 2 (equipment in service). Consumers need to sync the contracts.
 - README (eight languages): the number of automated tests.
