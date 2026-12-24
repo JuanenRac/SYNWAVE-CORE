@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: the channels that tell of alarms (`GET /api/v1/notifications`) and a test notice (`POST /api/v1/notifications/test`). Consumers that copy the contracts need to sync.
 - Server contract: the RF analyzer, read only (`GET /api/v1/analyzer`, `/spectrum`, `/waterfall`, `/fm`, `/dab`), and the fault 805 `DAB_MASK_EXCEEDED` (a warning; it changes nothing). Consumers that copy the contracts need to sync.
 - DAB multiplex: `multiplex-config` and `synwave_core.multiplex` now take `protection` (`eep-a`, the value when absent, `eep-b` or `uep`, with level 5 only for `uep`), compute the capacity units of the three after ETSI EN 300 401, and refuse DAB+ audio with `uep` and DAB audio with equal protection at the bit rates of unequal protection, as SYNWAVE-MUX does. A multiplex that gave DAB (not DAB+) audio equal protection at one of those bit rates is no longer accepted. The bit rate reaches 1824 kbit/s (set B), also in `dab-telemetry`. Shared cases in `schemas/catalog/multiplex-cases.json`. Consumers need to sync the contracts.
 - Server contract: read and write of the settings (`/api/v1/settings`, its catalog and the way back). Consumers that copy the contracts need to sync.
