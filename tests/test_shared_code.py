@@ -66,6 +66,9 @@ class PermissionTest(unittest.TestCase):
         self.assertEqual(DEFAULT_PERMISSIONS[Permission.ARM], (Role.OPERATOR,))
         self.assertEqual(DEFAULT_PERMISSIONS[Permission.TRANSMIT], (Role.OPERATOR,))
 
+    def test_only_the_administrator_raises_the_level_ceiling(self):
+        self.assertEqual(DEFAULT_PERMISSIONS[Permission.LEVEL_CEILING], (Role.ADMINISTRATOR,))
+
 
 if __name__ == "__main__":
     unittest.main()
