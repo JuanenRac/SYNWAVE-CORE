@@ -65,6 +65,8 @@ Es hängt von keinem anderen Repository ab. Server, Dienste und Clients überneh
 
 Ein Python-Paket ohne Abhängigkeiten mit dem gemeinsamen Modell: Telemetriequalität, Fehlercodes, Nachrichtenumschlag, Konfigurationstransaktion, Senderzustände und Sendeerlaubnis, Profilprüfung, Alarme und Ereignisse. Dazu gehören JSON-Schemas, Konformitätsdokumente für jede Sprache, der OpenAPI-Vertrag jeder Route des Servers und der AsyncAPI-Vertrag seiner WebSocket- und MQTT-Nachrichten sowie Tests, die beide Verträge lesen. Die Verträge sind ein Entwurf, beschrieben in `docs/CONTRACTS.md`. Sie unterscheiden eine Anforderung zur HF-Stummschaltung (angefordert, bestätigt oder unbestätigt) von einer bestätigten Stummschaltung, die drei übereinstimmende Messwerte braucht. Es beschreibt außerdem den Programmplan des Servers (keine seiner Routen berührt den Sender), die Regeln für Varianten und Leistungstabelle, die Regeln der externen Zeitreferenz und ihres Freilaufs sowie die Verweigerung eines selbsttätigen Wiederanlaufs nach Stromausfall oder einer Übernahme durch eine Reserveeinheit. Alles nur auf einem Rechner erprobt. Dazu kommen die Regeln eines Standorts im Gleichwellennetz, als Rechnermodell.
 
+Die Verträge decken außerdem den RDS-Editor mit seinem Zeitplan ab, das Anwenden eines Multiplex mit Netzwerkein- und -ausgängen auf die DAB-Kette und die Definitionen der Verbindung zum FPGA (ein Rahmenformat mit CRC, in C++, SystemVerilog und Python). Nur auf einem Rechner geprüft.
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |
