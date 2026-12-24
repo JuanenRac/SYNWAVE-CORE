@@ -14,6 +14,8 @@ The Python package reads the schemas from a checkout of this repository; an inst
 | Transmitter state | none yet | `transmitter` | Only `READY_MUTED` reaches `TX_ACTIVE`; a restart never resumes. |
 | Transmit permission | none yet | `transmitter` | Every condition fresh and true; unknown counts as false. |
 | Profile and validation report | none yet | `profiles` | A block or a rule without evaluation does not pass. |
+| State machine | `state-machine` | `machine` | An event that is not listed changes nothing. |
+| Catalog of faults | `fault-catalog` | `faults` | No fault arms or starts emission. |
 | Alarm and event | `alarm`, `event` | `alarms` | Acknowledging does not clear; a gap in the sequence asks for a snapshot. |
 | Command and first answer | `command`, `command-result` | none | Each command has an identifier of its own. |
 
@@ -46,6 +48,17 @@ DAB (transmission mode I): ensemble, capacity (864 CU), sub-channels and service
 249, FP 0 to 7), EDI, TIST (ticks of 1/16.384 MHz; the value 16777215 that means "no time stamp" is written as null) and error counters.
 `synwave_core.broadcast_telemetry.dab_problems` also refuses overlapping sub-channels, a capacity that does not add up and a service that names
 a sub-channel that does not exist.
+
+## State machine and faults
+
+[states.json](../schemas/catalog/states.json) gives the canonical states, the reasons shown next to them and the allowed transitions
+(`from`, `event`, `to`); an event that is not listed for a state is refused. Emission takes two orders: `arm_requested` and `transmit`.
+
+[faults.json](../schemas/catalog/faults.json) is the numbered catalog of faults. The `code` is the one an alarm carries and a number is never
+reused: 1xx amplifier, 2xx power, 3xx cooling, 4xx clock and reference, 5xx RF safety, 6xx hardware, 7xx configuration, 8xx signal and outputs,
+9xx system. `effect` is `trip` (to `FAULT_LATCHED`), `disarm`, `refuse_arm`, `reduce_power` or `alarm_only`; `by_state` changes it in some states.
+No fault arms or starts emission. Severities and effects are proposed and not validated on hardware. Every implementation reproduces
+[state-cases.json](../schemas/catalog/state-cases.json).
 
 ## Settings
 
@@ -175,6 +188,6 @@ These are left out on purpose, not filled with a guess:
 - inter-process communication;
 - messaging topics (MQTT and WebSocket), API paths and API error codes, which are defined with SYNWAVE-SERVER;
 - freshness limits and timeouts, which come from measurement and safety analysis;
-- severity, retry and latching of each error code;
+- severity, retry and latching of each error code of the hardware and software contract;
 - the permissions of the operations that do not exist yet (for example arming);
 - schemas for transmission profiles, installation and hardware inventory, measurements, power amplifier modules and release manifests.
