@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Catalog of faults: 806 to 812, the alarms of the limits of the RF analyzer (FM mask, modulation error ratio, echo beyond the guard interval, deviation, pilot, frequency and transmitter identification); warnings that change nothing. Consumers need to sync the contracts.
 - README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
 - Server contract: `multiplex.apply` also takes `network` (`ChainNetworkSettings`: ZeroMQ encoder inputs, live changes, further EDI destinations), alone or with `multiplex`; `DabMultiplexView` carries `takes_network` and the DAB chain of the telemetry carries `network`. Consumers that copy the contracts need to sync.
