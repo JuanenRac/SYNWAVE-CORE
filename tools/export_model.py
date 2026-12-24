@@ -6,7 +6,8 @@
 """Writes schemas/conformance/model.json from the Python model, and from it the shared names of the other languages.
 
 schemas/generated/ holds the same lists as code (TypeScript, Python and C++). The other repositories copy these files as
-they are instead of writing lists of their own.
+they are instead of writing lists of their own. It also holds what comes out of schemas/catalog/frame.json, the one
+file of definitions of the FPGA link: a C++ header, a SystemVerilog package and the test vectors; docs/FRAME.md too.
 
     python tools/export_model.py            # writes the files
     python tools/export_model.py --check    # exit 1 when a file is out of date
@@ -23,6 +24,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 from synwave_core.model import model  # noqa: E402
 from shared_code import GENERATORS  # noqa: E402
+import frame_code  # noqa: E402
+from synwave_core.frame import load_frame  # noqa: E402
 
 TARGET = ROOT / "schemas" / "conformance" / "model.json"
 GENERATED = ROOT / "schemas" / "generated"
@@ -35,7 +38,11 @@ def render() -> str:
 def outputs() -> dict[Path, str]:
     """Every generated file and the text it must have."""
     data = model()
-    return {TARGET: render(), **{GENERATED / name: generate(data) for name, generate in GENERATORS.items()}}
+    frame = load_frame()
+    cases = json.loads((ROOT / "schemas" / "catalog" / "frame-cases.json").read_text(encoding="utf-8"))["cases"]
+    return {TARGET: render(), **{GENERATED / name: generate(data) for name, generate in GENERATORS.items()},
+            GENERATED / "frame.hpp": frame_code.cpp(frame), GENERATED / "synwave_frame_pkg.sv": frame_code.systemverilog(frame),
+            GENERATED / "frame-vectors.txt": frame_code.vectors(frame, cases), ROOT / "docs" / "FRAME.md": frame_code.document(frame)}
 
 
 def main() -> int:
