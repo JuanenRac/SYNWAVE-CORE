@@ -17,6 +17,22 @@ The Python package reads the schemas from a checkout of this repository; an inst
 | Alarm and event | `alarm`, `event` | `alarms` | Acknowledging does not clear; a gap in the sequence asks for a snapshot. |
 | Command and first answer | `command`, `command-result` | none | Each command has an identifier of its own. |
 
+## Quantities
+
+[quantities.json](../schemas/catalog/quantities.json) is the single list of what the equipment measures: identifier, name in eight languages, unit,
+type, range, instances (amplifier module, supply, fan, rail or channel), whether it is read by a sensor, computed or reported, limits, hysteresis,
+delays, sample period and the age after which it is stale. `catalog_version` changes the minor number when something is added and the major one
+when a reader could not follow. Its schema is `quantity-catalog`.
+
+A reading is a `telemetry` document whose `metric_id` is the identifier of the catalog, with `instance` when there are several and `origin`.
+**Only `origin: "HARDWARE"` is a real reading.** A simulated one, or one without origin, is always shown as simulated. A value that is not
+valid is null, never zero; outside the range it is `OUT_OF_RANGE`.
+
+The limits are provisional monitoring defaults, not validated on any hardware, and an installation may replace them. They are not protections.
+A level is raised after it has held for `raise_delay_ms` and lowered after `clear_delay_ms`; leaving it needs the value to come back by the
+hysteresis; a reading that is not valid changes nothing. Every implementation reproduces
+[alarm-cases.json](../schemas/catalog/alarm-cases.json). `low_*` is crossed below the limit and `high_*` above it.
+
 ## Severities and roles
 
 Alarms and events are `INFO`, `WARNING`, `ERROR` or `CRITICAL`. The roles are viewer, operator, engineer, service, administrator and auditor.
