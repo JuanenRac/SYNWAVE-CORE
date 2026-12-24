@@ -47,6 +47,21 @@ DAB (transmission mode I): ensemble, capacity (864 CU), sub-channels and service
 `synwave_core.broadcast_telemetry.dab_problems` also refuses overlapping sub-channels, a capacity that does not add up and a service that names
 a sub-channel that does not exist.
 
+## Settings
+
+[settings.json](../schemas/catalog/settings.json) lists everything that can be changed, so that a client builds its forms from it: identifier
+(`fm.{channel}.frequency_hz`), group, name in eight languages, type, unit, limits, step or values, factory value, permission and `apply`:
+`live` while emitting, `live_gap` while emitting with a short gap, `rf_off` only with RF confirmed off (unknown is not off). Alarm limits are
+the keys `alarm.<quantity>.<field>` over the catalog of quantities.
+
+A change is checked as a whole: one wrong setting and nothing is applied, and every reason is given with the codes of the API
+(`INVALID_SCHEMA`, `PERMISSION_DENIED`, `INVALID_STATE`, `RF_PLAN_CONFLICT`, `STALE_REVISION`). Every change, the way back included, makes a
+new generation. It travels through the configuration transaction above; applying never arms and never starts emission, and the factory values
+leave every channel unused. Every implementation reproduces [settings-cases.json](../schemas/catalog/settings-cases.json).
+
+The DAB multiplex is a document of its own ([multiplex-config](../schemas/multiplex-config.schema.json)), with the fields of the configuration
+of SYNWAVE-MUX. `synwave_core.multiplex` gives the capacity units (EEP-A, 864 CU) and refuses what does not fit; SYNWAVE-MUX has the last word.
+
 ## Severities and roles
 
 Alarms and events are `INFO`, `WARNING`, `ERROR` or `CRITICAL`. The roles are viewer, operator, engineer, service, administrator and auditor.
