@@ -127,8 +127,8 @@ outputs are off, and a new image that is not confirmed is left for the previous 
 
 ## Permissions
 
-The ceiling of the output level is read and set with `GET` and `POST /api/v1/transmitter/level-ceiling`, only with the RF off. Lowering it needs
-`inhibit`; raising it, or setting the first one, also needs `level_ceiling` and a confirmation. It protects against a fault of the program, not
+The ceiling of the output level is read and set with `GET` and `POST /api/v1/transmitter/level-ceiling`, only with the RF off. Changing it needs
+`level_ceiling` (administrator by default), and raising it or setting the first one also a confirmation. By default nothing is armed while no ceiling is set. It protects against a fault of the program, not
 against a host that has been taken over, and it is simulation only here.
 
 `permissions` is the single list of permissions and of the roles that hold each one by default, exported under `permissions` in
