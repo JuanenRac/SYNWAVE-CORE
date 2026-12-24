@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: the DAB chain of `GET /api/v1/telemetry/dab` may carry `destinations` (further EDI destinations), `multiplex_updates`, `multiplex_refused`, the audio levels of a ZeroMQ encoder in each sub-channel, and the input state `disabled`. All optional to read; consumers that copy the contracts need to sync.
 - Settings catalogue: the factory value of `system.history_days` is 1 (24 hours) instead of 30.
 - Server contract: the RDS settings describe the ways of showing the station name, messages in turns, timed messages, group sequence, injection level and presets; `Rds` names what cannot be sent yet, and the preferences gain `rds_profile`. All optional.
 - Server contract: `GET /api/v1/analyzer/waterfall` takes the optional query parameters `rows` (1 to 600) and `cols` (1 to 16384) for a smaller answer that keeps the peaks, and answers `INVALID_SCHEMA` (400) outside them. Consumers that copy the contracts need to sync.
