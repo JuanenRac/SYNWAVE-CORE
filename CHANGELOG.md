@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: `Me` may carry `equipment_settings`: a PIN session of the screen has no `configure` and writes only the settings of the equipment.
 - Server contract: `GET` and `POST /api/v1/dab/multiplex` (action `multiplex.apply`, permission `configure`) and `POST /api/v1/dab/multiplex/revert` (`multiplex.revert`): a multiplex configuration is applied to the DAB chain service of the same computer and can be taken back. Simulation; off unless set up. Consumers that copy the contracts need to sync.
 - Definitions of the link to the FPGA in one file (`schemas/catalog/frame.json`): frame of 40 bytes of header with CRC-32C, message types, result codes, block descriptor, channel states and causes. From it come a C++ header, a SystemVerilog package and `docs/FRAME.md`. `synwave_core.frame` reads and writes frames, with 29 shared cases in `frame-cases.json` (also as text in `schemas/generated/frame-vectors.txt`). A design checked on a host; nothing has run on hardware. Consumers need to copy the generated files.
 - Contract of the output level ceiling: lowering it now needs the permission `level_ceiling` too, and arming is refused with `no_level_ceiling` while none is set, unless the server is told not to require one.
