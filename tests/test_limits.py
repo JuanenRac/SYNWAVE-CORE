@@ -40,9 +40,9 @@ class RouteLimitsTest(unittest.TestCase):
         for method, path, item in self.routes:
             self.assertEqual("requestBody" in item, method == "post", f"{method} {path}")
 
-    def test_only_the_mute_request_is_never_rate_limited(self):
+    def test_only_the_requests_to_take_the_rf_off_are_never_rate_limited(self):
         without = {(method, path) for method, path, item in self.routes if "429" not in item["responses"]}
-        self.assertEqual(without, {MUTE})
+        self.assertEqual(without, {MUTE, ("post", "/api/v1/transmitter/stop")})
 
     def test_every_route_of_the_api_can_fail_for_its_token_and_its_server(self):
         for method, path, item in self.routes:
@@ -62,8 +62,10 @@ class RouteLimitsTest(unittest.TestCase):
             for status in statuses:
                 if status in item["responses"]:
                     statuses[status].add(path)
-        self.assertEqual(statuses["423"], {"/api/v1/config-transactions/{id}/commit", "/api/v1/maintenance/clear-fault"})
-        self.assertEqual(statuses["503"], {"/api/v1/maintenance/clear-fault"})
+        self.assertEqual(statuses["423"], {"/api/v1/config-transactions/{id}/commit", "/api/v1/maintenance/clear-fault",
+                                           "/api/v1/transmitter/arm-request", "/api/v1/transmitter/activate-request"})
+        self.assertEqual(statuses["503"], {"/api/v1/maintenance/clear-fault", "/api/v1/transmitter/arm-request",
+                                           "/api/v1/transmitter/activate-request"})
 
     def test_every_status_of_the_catalogue_is_answered_by_some_route(self):
         documented = {status for _, _, item in self.routes for status in item["responses"]}

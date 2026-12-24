@@ -186,19 +186,31 @@ class ContractTest(unittest.TestCase):
             self.assertEqual(sorted(schemas[schema]["enum"]), sorted(model_enum(name)), schema)
         self.assertEqual(sorted(schemas["ValidationLine"]["properties"]["result"]["enum"]), sorted(model_enum("RuleResult")))
 
-    def test_nothing_in_the_contract_arms_or_transmits(self):
-        forbidden = ("arm", "transmit", "tx", "start", "enable", "on-air", "power")
+    def test_only_the_two_transmitter_orders_arm_or_activate_and_nothing_real_is_on_air(self):
+        allowed = {"/api/v1/transmitter/arm-request": ("arm", "transmitter.arm"),
+                   "/api/v1/transmitter/activate-request": ("transmit", "transmitter.activate")}
+        forbidden = ("arm", "activate", "transmit", "tx", "start", "enable", "on-air", "power")
         for method, path, item in operations(self.contract):
-            words = [part.lower() for part in path.replace("-", "/").split("/")] + [item["operationId"].lower()]
+            words = path.replace("-", "/").split("/")
+            if path in allowed:
+                self.assertEqual((item["x-synwave-permission"], item["x-synwave-action"]), allowed[path])
+                self.assertIn("422", item["responses"])
+                continue
             for word in forbidden:
-                self.assertNotIn(word, [part for part in words if part == word], f"{method} {path}")
-            self.assertNotRegex(item["operationId"].lower(), r"^(arm|transmit|start|enable)")
+                self.assertNotIn(word, words, f"{method} {path}")
         schemas = self.contract["components"]["schemas"]
         self.assertEqual(schemas["TransmitterView"]["properties"]["transmit"]["const"], "inhibited")
         self.assertEqual(schemas["ServerStatus"]["properties"]["transmit"]["const"], "inhibited")
         self.assertEqual(schemas["Capabilities"]["properties"]["transmit"]["const"], "never")
+        self.assertEqual(schemas["ArmSummary"]["properties"]["mode"]["const"], "SIMULATION")
         self.assertIs(schemas["Capabilities"]["properties"]["simulated"]["const"], True)
         self.assertEqual(schemas["Capabilities"]["properties"]["evidence"]["const"], "simulator")
+
+    def test_stopping_is_never_held_back(self):
+        stop = self.contract["paths"]["/api/v1/transmitter/stop"]["post"]
+        self.assertEqual(stop["x-synwave-permission"], "inhibit")
+        for code in ("429", "503", "423", "422"):
+            self.assertNotIn(code, stop["responses"])
 
     def test_the_only_command_on_the_rf_side_is_the_mute_request(self):
         rf = [(path, item) for method, path, item in operations(self.contract) if method == "post" and "/rf/" in path]

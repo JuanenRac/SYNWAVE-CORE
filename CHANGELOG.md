@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Permissions `arm` and `transmit` (operator), and the routes `transmitter/arm-request`, `transmitter/activate-request` and `transmitter/stop` of the server contract, with what was asked and what a reading confirmed. Arming is towards the simulated supervisor only and off by default; nothing is transmitted.
 - README (eight languages): the number of automated tests.
 - Server contract: the check before putting the unit to work (`GET /api/v1/preflight`), the report of a month (`GET /api/v1/reports/monthly`) and the preferences of each user (`GET` and `POST /api/v1/preferences`). Consumers that copy the contracts need to sync.
 - Protocol of the bus of the module controllers (`schemas/catalog/can.json` 1.0): identifiers, messages, addresses, orders, alarms, node and address states with names in eight languages, with shared frames in `can-cases.json` and `synwave_core.can`. A draft tried with no bus. Consumers need to sync the contracts.

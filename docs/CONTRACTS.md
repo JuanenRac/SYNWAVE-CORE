@@ -122,6 +122,9 @@ every implementation reproduces [can-cases.json](../schemas/catalog/can-cases.js
 `permissions` is the single list of permissions and of the roles that hold each one by default, exported under `permissions` in
 `model.json`. An installation may change the roles of a permission; it cannot add a permission of its own.
 
+`arm` and `transmit` (operator) are the two orders to be on air. They exist only towards the simulated supervisor, are off unless
+the server switches them on, and nothing sends either by itself. Stopping needs neither of them: whoever may inhibit may stop.
+
 ## One list, copied as code
 
 `python tools/export_model.py` writes, besides `model.json`, the same lists of states, codes and permissions as TypeScript,
@@ -201,5 +204,5 @@ These are left out on purpose, not filled with a guess:
 - messaging topics (MQTT and WebSocket), API paths and API error codes, which are defined with SYNWAVE-SERVER;
 - freshness limits and timeouts, which come from measurement and safety analysis;
 - severity, retry and latching of each error code of the hardware and software contract;
-- the permissions of the operations that do not exist yet (for example arming);
+- the permissions of the operations that do not exist yet;
 - schemas for transmission profiles, installation and hardware inventory, measurements, power amplifier modules and release manifests.
