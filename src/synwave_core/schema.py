@@ -17,7 +17,7 @@ from pathlib import Path
 
 SCHEMAS = Path(__file__).resolve().parents[2] / "schemas"
 KEYWORDS = {"$schema", "title", "description", "type", "required", "properties", "additionalProperties", "enum", "const",
-            "minLength", "minimum", "format", "if", "then"}
+            "minLength", "minimum", "maximum", "items", "format", "if", "then"}
 _TYPES = {"object": dict, "array": list, "string": str, "integer": int, "number": (int, float), "boolean": bool, "null": type(None)}
 
 
@@ -68,6 +68,11 @@ def errors(value: object, schema: dict, where: str = "$") -> list[str]:
                 found.append(f"{where}: not a date and time with a time zone")
     if "minimum" in schema and _is(value, "number") and value < schema["minimum"]:
         found.append(f"{where}: below {schema['minimum']}")
+    if "maximum" in schema and _is(value, "number") and value > schema["maximum"]:
+        found.append(f"{where}: above {schema['maximum']}")
+    if isinstance(value, list) and "items" in schema:
+        for index, item in enumerate(value):
+            found += errors(item, schema["items"], f"{where}[{index}]")
     if isinstance(value, dict):
         properties = schema.get("properties", {})
         found += [f"{where}: {key} is missing" for key in schema.get("required", []) if key not in value]
