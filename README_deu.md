@@ -32,7 +32,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ehrlicher Stand:** Dieses Repository ist ein Grundgerüst. Umgesetzt ist nur, was unten aufgeführt ist, und nichts lief auf echter SYNWAVE-Hardware.
+**Ehrlicher Stand:** Dieses Repository ist in einer frühen Phase. Umgesetzt ist nur, was unten aufgeführt ist, und nichts lief auf echter SYNWAVE-Hardware.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Version | `0.0.4` |
-| Reifegrad | Grundgerüst |
+| Reifegrad | Frühe Phase |
 | Technik | Python 3.11+, JSON Schema, OpenAPI 3.1 |
 | Ziel | Bibliothek für die anderen Repositorys |
 | Lizenz | GPL-3.0-or-later |
@@ -69,7 +69,7 @@ Ein Python-Paket ohne Abhängigkeiten mit dem gemeinsamen Modell: Telemetriequal
 
 | Punkt | Stand |
 |---|---|
-| Grundgerüst, Tests und CI | 🟡 |
+| Struktur, Tests und CI | 🟡 |
 | Funktionen | 🟡 |
 | Prüfung auf echter Hardware | 🔴 |
 
