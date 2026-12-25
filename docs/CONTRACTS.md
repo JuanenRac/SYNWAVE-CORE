@@ -49,6 +49,14 @@ DAB (transmission mode I): ensemble, capacity (864 CU), sub-channels and service
 `synwave_core.broadcast_telemetry.dab_problems` also refuses overlapping sub-channels, a capacity that does not add up and a service that names
 a sub-channel that does not exist.
 
+## Several outputs at once
+
+[outputs.json](../schemas/catalog/outputs.json) says how many outputs run at once (8 FM and 4 DAB) and where the DAB chain service of each multiplex
+lives. Channel N of the settings (`dab.N.*`) and of the telemetry is the multiplex of chain N. Chain 1 keeps the names and ports a single multiplex
+always had; chains 2 to 4 have their own settings file, unit, folders and ports. The programs of a chain may be kept on some cores: `auto` takes the fast
+ones of a machine with two kinds of core, `off` and a list such as `4-7` are the other values. Every implementation reproduces
+[outputs-cases.json](../schemas/catalog/outputs-cases.json). Software on a computer: no board has been tried.
+
 ## State machine and faults
 
 [states.json](../schemas/catalog/states.json) gives the canonical states, the reasons shown next to them and the allowed transitions
