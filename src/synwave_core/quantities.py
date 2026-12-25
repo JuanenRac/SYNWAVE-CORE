@@ -73,16 +73,24 @@ def reading(quantity_id: str, value: float | None, *, origin: str, source_id: st
     return out
 
 
+def _finite(value: float) -> bool:
+    """math.isfinite, with False for a whole number too large to be one of them."""
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def with_overrides(quantity: dict, overrides: dict) -> dict:
     """The quantity with the limits, hysteresis or delays of an installation; raises when they make no sense."""
     out = {**quantity, "limits": dict(quantity["limits"])}
     for name, value in overrides.items():
         if name in LEVELS:
-            if value is not None and (isinstance(value, bool) or not math.isfinite(value)):
+            if value is not None and (isinstance(value, bool) or not _finite(value)):
                 raise ValueError(f"{name} is not a number")
             out["limits"][name] = value
         elif name in ("hysteresis", "raise_delay_ms", "clear_delay_ms"):
-            if isinstance(value, bool) or not math.isfinite(value) or value < 0:
+            if isinstance(value, bool) or not _finite(value) or value < 0:
                 raise ValueError(f"{name} is not zero or more")
             out[name] = value
         else:
@@ -129,7 +137,7 @@ class LimitMonitor:
 
     def update(self, value: float | None, now_ms: int) -> str | None:
         """The level that holds after this reading: None, or one of LEVELS."""
-        if value is None:
+        if value is None or not math.isfinite(value):
             self._above.clear()
             self._lower_since = None
             return self.level

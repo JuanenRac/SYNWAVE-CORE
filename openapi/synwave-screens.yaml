@@ -1,0 +1,643 @@
+# =============================================================================
+# SYNWAVE - openapi/synwave-screens.yaml
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
+openapi: 3.1.0
+info:
+  title: SYNWAVE server API, meters, status, reception, calibration and pairing
+  version: "0.0.1"
+  description: "Routes of the server outside /api/v1. synwave-server.yaml holds those of /api/v1. Every answer but the event stream is the envelope of that file, and every refusal its error envelope. The bodies of the orders are plain objects, not the command of /api/v1. Nothing here transmits, arms or tunes a transmitter."
+  license:
+    name: GPL-3.0-or-later
+    identifier: GPL-3.0-or-later
+servers:
+  - url: "http://127.0.0.1:8470"
+security:
+  - bearerAuth: []
+tags:
+  - name: screens
+    description: "What the screens and meters read."
+  - name: reception
+    description: "The EDI reception of the computer."
+  - name: calibration
+    description: "Level calibration of the RF analyzer. Reception only."
+  - name: pairing
+    description: "Pairing of a phone by QR and the discovery switch."
+paths:
+  /api/levels:
+    get:
+      operationId: getLevels
+      tags: [screens]
+      summary: "One look at the level meters"
+      x-synwave-permission: read
+      parameters:
+        - name: kinds
+          in: query
+          description: "Comma separated: station, chain, fm_audio, mpx."
+          schema: {type: string}
+        - name: ids
+          in: query
+          description: "Comma separated meter ids."
+          schema: {type: string}
+      responses:
+        "200":
+          description: "The meters now."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/LevelFrame"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/levels/stream:
+    get:
+      operationId: streamLevels
+      tags: [screens]
+      summary: "The level meters as server-sent events"
+      description: "First a hello event with rate_hz, then one levels event each time, with a LevelFrame as data. A client that does not read misses frames. The session is looked at again while it listens. UNSUPPORTED_CAPABILITY when the stream is switched off, RESOURCE_EXHAUSTED when too many are open."
+      x-synwave-permission: read
+      parameters:
+        - name: rate
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 30, default: 25}
+        - name: kinds
+          in: query
+          schema: {type: string}
+        - name: ids
+          in: query
+          schema: {type: string}
+      responses:
+        "200":
+          description: "The stream."
+          content:
+            text/event-stream:
+              schema: {type: string}
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "422":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/mux-status:
+    get:
+      operationId: getMuxStatus
+      tags: [screens]
+      summary: "Stations, chains, output files, services and computer"
+      description: "Read only. What cannot be known is null."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The multiplex now."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/MuxStatus"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/reception:
+    get:
+      operationId: getReception
+      tags: [reception]
+      summary: "What the EDI reception receives and how it is switched"
+      description: "Off until the server is given its address. The groups the services are sent to are null for who may only read. Labels come from the stream: show them as text only."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The reception."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Reception"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/reception/switch:
+    post:
+      operationId: switchReception
+      tags: [reception]
+      summary: "One switch of the reception"
+      description: "For the roles with configure or administer. Audited. At most 1 kB."
+      x-synwave-permission: configure
+      x-synwave-also: [administer]
+      x-synwave-action: reception.switch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReceptionSwitch"
+      responses:
+        "200":
+          description: "The reception after the order."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Reception"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "422":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/analyzer/calibration:
+    get:
+      operationId: getCalibration
+      tags: [calibration]
+      summary: "Level calibration profiles of the RF analyzer"
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The profiles."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Calibration"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "422":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+    post:
+      operationId: calibrate
+      tags: [calibration]
+      summary: "One step of the level calibration"
+      description: "For the roles with configure or administer and the role service, never from a PIN session of the screen. Audited. It only changes how received figures are read. Levels in dBm appear beside dBFS only while a profile applies. INVALID_STATE with details.reason not_measured when there is no usable signal."
+      x-synwave-permission: configure
+      x-synwave-also: [administer]
+      x-synwave-action: analyzer.calibration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CalibrationOrder"
+      responses:
+        "200":
+          description: "The profiles after the order."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Calibration"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "422":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/pairing/settings:
+    get:
+      operationId: getPairingSettings
+      tags: [pairing]
+      summary: "Pairing and discovery switches, fingerprint and ports"
+      description: "Administrator only, never from a PIN session. Pairing is off and discovery on from the factory."
+      x-synwave-permission: administer
+      responses:
+        "200":
+          description: "The settings."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/PairingSettings"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+    post:
+      operationId: setPairing
+      tags: [pairing]
+      summary: "Switch pairing, discovery or both"
+      description: "Administrator only. Switching pairing off forgets the codes. Audited."
+      x-synwave-permission: administer
+      x-synwave-action: pairing.settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PairingSwitches"
+      responses:
+        "200":
+          description: "The settings after the order."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/PairingSettings"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/pairing/code:
+    post:
+      operationId: makePairingCode
+      tags: [pairing]
+      summary: "A one time code for the QR"
+      description: "Administrator only. The code lives five minutes, at most twenty at once. NOT_FOUND while pairing is off. It carries no password or token."
+      x-synwave-permission: administer
+      x-synwave-action: pairing.code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                origin:
+                  type: string
+                  maxLength: 200
+                  description: "https://host[:port]; the Host of the request when absent."
+      responses:
+        "200":
+          description: "The code."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/PairingCode"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/pairing/{code}:
+    get:
+      operationId: readPairing
+      tags: [pairing]
+      summary: "What a code stands for, once, without a token"
+      description: "Unknown, used, expired and pairing off are all NOT_FOUND. It opens no session. At most ten tries a minute from one address."
+      security: []
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: "Where to connect."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/PairingFacts"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  responses:
+    Refused:
+      description: "Refused; error.code says why."
+      content:
+        application/json:
+          schema:
+            $ref: "synwave-server.yaml#/components/schemas/ErrorEnvelope"
+  schemas:
+    LevelFrame:
+      type: object
+      required: [seq, at, meters]
+      properties:
+        seq: {type: integer, minimum: 0}
+        at: {type: string, format: date-time}
+        meters:
+          type: array
+          items:
+            $ref: "#/components/schemas/Meter"
+    Meter:
+      type: object
+      required: [id, kind, label, simulated, source_interval_ms]
+      properties:
+        id:
+          type: string
+          description: "station:3, chain:1:0, fm:1:audio or fm:1:mpx."
+        kind:
+          type: string
+          enum: [station, chain, fm_audio, mpx]
+        label:
+          type: [string, "null"]
+        simulated: {type: boolean}
+        source_interval_ms: {type: integer, minimum: 1}
+        peak_dbfs:
+          type: [array, "null"]
+          items:
+            type: [number, "null"]
+        rms_dbfs:
+          type: [array, "null"]
+          items:
+            type: [number, "null"]
+        hold_dbfs:
+          type: [array, "null"]
+          items:
+            type: [number, "null"]
+        clip:
+          type: [array, "null"]
+          items: {type: boolean}
+        silent:
+          type: [boolean, "null"]
+        deviation_peak_hz: {type: number}
+        deviation_limit_hz: {type: number}
+        power_dbr: {type: number}
+    MuxStatus:
+      type: object
+      required: [origin, measured_at, stations, chains, outputs, services, host]
+      properties:
+        origin: {type: string, const: SIMULATED}
+        measured_at: {type: string, format: date-time}
+        stations:
+          type: object
+          required: [enabled, link, total, with_sound, list]
+          properties:
+            enabled: {type: boolean}
+            link:
+              type: string
+              enum: ["off", unreachable, ok]
+            output:
+              type: [boolean, "null"]
+            channel:
+              type: [string, "null"]
+            chain_state:
+              type: [string, "null"]
+            total: {type: integer, minimum: 0}
+            with_sound: {type: integer, minimum: 0}
+            list:
+              type: array
+              items: {type: object}
+        chains:
+          type: array
+          items: {type: object}
+        outputs:
+          type: array
+          items:
+            type: object
+            required: [kind, name, bytes, bytes_per_s, age_ms]
+            properties:
+              kind:
+                type: string
+                enum: [eti, edi]
+              name: {type: string}
+              bytes:
+                type: [integer, "null"]
+              bytes_per_s:
+                type: [integer, "null"]
+              age_ms:
+                type: [integer, "null"]
+        services:
+          type: array
+          items:
+            type: object
+            required: [unit, state, memory_bytes, cpu_percent]
+            properties:
+              unit: {type: string}
+              state:
+                type: string
+                enum: [running, not_running, unknown]
+              memory_bytes:
+                type: [integer, "null"]
+              cpu_percent:
+                type: [number, "null"]
+        host:
+          type: object
+          properties:
+            cpus: {type: integer}
+            load_1m: {type: number}
+            memory_free_bytes: {type: integer}
+            memory_total_bytes: {type: integer}
+    Reception:
+      type: object
+      required: [enabled, link, reading]
+      properties:
+        enabled: {type: boolean}
+        link:
+          type: string
+          enum: ["off", ok, unreachable, refused, invalid]
+        reading:
+          type: [object, "null"]
+          properties:
+            status:
+              type: [string, "null"]
+              enum: [waiting, receiving, silent, null]
+            input:
+              type: [string, "null"]
+            seconds_since_frame:
+              type: [number, "null"]
+            frames:
+              type: [number, "null"]
+            send_errors:
+              type: [number, "null"]
+            control: {type: boolean}
+            ensemble: {type: object}
+            switches: {type: object}
+            services:
+              type: array
+              items: {type: object}
+            issues:
+              type: array
+              items: {type: object}
+    ReceptionSwitch:
+      type: object
+      additionalProperties: false
+      required: [name, value]
+      properties:
+        name:
+          type: string
+          enum: [multicast, announce, read_labels, format, send]
+        value:
+          type: [boolean, string]
+          description: "coded or pcm for format, true or false for the others."
+        sid:
+          type: string
+          description: "One to eight hexadecimal digits; only with send, and required there."
+    Calibration:
+      type: object
+      required: [calibration_profiles]
+      properties:
+        calibration_profiles:
+          type: object
+          description: "enabled, profile, profiles, draft and status, as SYNWAVE-RF-ANALYZER gives them."
+    CalibrationOrder:
+      type: object
+      additionalProperties: false
+      required: [action]
+      x-synwave-fields:
+        enable: [enabled]
+        measure_level: [reference_hz, reference_dbm]
+        measure_frequency: [reference_hz, method]
+        save: [name, antenna, attenuator_db, span_hz]
+        discard: []
+        select: [profile]
+        delete: [name]
+      properties:
+        action:
+          type: string
+          enum: [enable, measure_level, measure_frequency, save, discard, select, delete]
+        enabled: {type: boolean}
+        reference_hz: {type: number}
+        reference_dbm: {type: number}
+        method: {type: string, maxLength: 64}
+        name: {type: string, maxLength: 64}
+        antenna: {type: string, maxLength: 64}
+        attenuator_db: {type: number}
+        span_hz:
+          type: number
+          description: "How far from the reference a level profile holds; 5000000 unless said."
+        profile:
+          type: [string, "null"]
+          maxLength: 64
+    PairingSwitches:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        pairing: {type: boolean}
+        discovery: {type: boolean}
+    PairingSettings:
+      type: object
+      required: [pairing, discovery, kept, cert_fingerprint, discovery_port, public_port]
+      properties:
+        pairing: {type: boolean}
+        discovery: {type: boolean}
+        kept: {type: boolean}
+        cert_fingerprint:
+          type: [string, "null"]
+        discovery_port: {type: integer}
+        public_port: {type: integer}
+    PairingCode:
+      type: object
+      required: [code, expires_at, origin, cert_fingerprint]
+      properties:
+        code: {type: string}
+        expires_at: {type: string, format: date-time}
+        origin: {type: string}
+        cert_fingerprint:
+          type: string
+          description: "64 lower case hex digits, or empty."
+    PairingFacts:
+      type: object
+      required: [origin, cert_fingerprint]
+      properties:
+        origin: {type: string}
+        cert_fingerprint: {type: string}

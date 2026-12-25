@@ -19,6 +19,12 @@ The Python package reads the schemas from a checkout of this repository; an inst
 | Alarm and event | `alarm`, `event` | `alarms` | Acknowledging does not clear; a gap in the sequence asks for a snapshot. |
 | Command and first answer | `command`, `command-result` | none | Each command has an identifier of its own. |
 
+## Server API
+
+[synwave-server.yaml](../openapi/synwave-server.yaml) is the contract of `/api/v1` and [synwave-server-async.yaml](../openapi/synwave-server-async.yaml) that of the WebSocket and MQTT.
+[synwave-screens.yaml](../openapi/synwave-screens.yaml) is that of the routes of the server outside `/api/v1`: level meters, multiplex status, EDI reception,
+level calibration and pairing. Their bodies are plain objects, not commands.
+
 ## Quantities
 
 [quantities.json](../schemas/catalog/quantities.json) is the single list of what the equipment measures: identifier, name in eight languages, unit,

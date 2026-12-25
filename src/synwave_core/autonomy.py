@@ -13,6 +13,7 @@ A host model: it never arms. An empty result means that nothing here refuses, an
 """
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
 
@@ -45,8 +46,8 @@ def copyable(settings: Mapping[str, object]) -> dict[str, object]:
 
 
 def _too_often(times: Iterable[float], now_s: float, window_s: float | None, at_most: int | None) -> bool:
-    # A time in the future means the clock moved back: it counts.
-    return window_s is None or at_most is None or sum(1 for when in times if now_s - when < window_s) >= at_most
+    # A time in the future means the clock moved back: it counts. So does one that is not a number.
+    return window_s is None or at_most is None or not math.isfinite(now_s) or sum(1 for when in times if not now_s - when >= window_s) >= at_most
 
 
 def _common(enabled: bool | None, local_only: bool | None, latched_fault: bool | None) -> list[Refused]:
@@ -82,7 +83,7 @@ def takeover_refusals(*, enabled: bool | None, local_only: bool | None, latched_
     """Why a standby unit does not take over. `peer_quiet_s` is the time since the last heartbeat; None is never heard."""
     found = _common(enabled, local_only, latched_fault)
     lost = timing.peer_lost_s
-    if not peer_failed_and_silent and (lost is None or peer_quiet_s is None or peer_quiet_s < lost):
+    if not peer_failed_and_silent and (lost is None or peer_quiet_s is None or not lost <= peer_quiet_s < math.inf):
         found.append(Refused.PEER_PRESENT)
     if copy_current is not True:
         found.append(Refused.STALE_COPY)
@@ -97,7 +98,7 @@ def return_refusals(*, local_only: bool | None, latched_fault: bool | None, upda
     found = _common(True, local_only, latched_fault)
     if updated is not False:
         found.append(Refused.UPDATED)
-    if timing.stable_return_s is None or stable_s is None or stable_s < timing.stable_return_s:
+    if timing.stable_return_s is None or stable_s is None or not timing.stable_return_s <= stable_s < math.inf:
         found.append(Refused.NOT_STABLE)
     if _too_often(returned_at_s, now_s, timing.return_window_s, timing.max_returns):
         found.append(Refused.TOO_OFTEN)

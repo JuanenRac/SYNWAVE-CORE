@@ -11,7 +11,6 @@ starts emission. schemas/catalog/settings-cases.json holds cases every implement
 from __future__ import annotations
 
 import json
-import math
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -79,7 +78,8 @@ def _value_problem(spec: dict, value: object) -> str | None:
     if kind == "enum":
         same = any(value == option and type(value) is type(option) for option in spec["values"])
         return None if same else "not one of the values"
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    # The bound also keeps a whole number of hundreds of digits out of the arithmetic below.
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not -1e18 <= value <= 1e18:
         return "not a number"
     if kind == "integer" and not isinstance(value, int):
         return "not a whole number"

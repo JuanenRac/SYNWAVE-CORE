@@ -66,11 +66,10 @@ def holdover_remaining_s(holdover: Holdover, now_s: float, *, has_dab: bool,
     is not configured, leaves none."""
     if holdover.lost_at_s is None:
         return None
-    elapsed = now_s - holdover.lost_at_s
     period = timing.holdover_s(has_dab)
-    if period is None or not _number(now_s) or not _number(holdover.lost_at_s) or elapsed < 0:
+    if period is None or not _number(now_s) or not _number(holdover.lost_at_s) or now_s < holdover.lost_at_s:
         return 0
-    return max(0, period - elapsed)
+    return max(0, period - (now_s - holdover.lost_at_s))
 
 
 def stop_cause(holdover: Holdover, now_s: float, *, has_dab: bool, frequency_error_hz: float | None = None,

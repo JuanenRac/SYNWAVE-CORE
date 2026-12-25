@@ -84,7 +84,11 @@ def encode(message_type: int, payload: bytes = b"", **fields: int) -> bytes:
     if len(payload) > load_frame()["max_payload_bytes"]:
         raise FrameError("BAD_LENGTH")
     _check(message_type, fields.get("flags", 0), len(payload))
-    return pack_raw(message_type, payload, **fields)
+    try:
+        return pack_raw(message_type, payload, **fields)
+    except struct.error:
+        # A number that does not fit its field of the header.
+        raise FrameError("BAD_SCHEMA") from None
 
 
 def decode(frame: bytes) -> dict:
