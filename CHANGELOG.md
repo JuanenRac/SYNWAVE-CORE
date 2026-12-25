@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.6] - Contracts for several outputs, RDS, DAB network and RF analyzer alarms
+
 - Several outputs at once: `schemas/catalog/outputs.json` (8 FM and 4 DAB outputs; names and ports of the DAB chain service of each multiplex, the first one unchanged), `synwave_core.outputs` with the choice of cores for the programs of a chain (the fast ones on a machine with two kinds, off or a list), and the cases every implementation reproduces.
 - Server contract: `GET /api/v1/outputs` (every FM and DAB output), `channel` in `GET /api/v1/dab/multiplex` and in the parameters of `multiplex.apply` and `multiplex.revert`, and `chains` in the DAB telemetry. All optional; a client of one multiplex works as before. Consumers that copy the contracts need to sync.
 - Catalog of faults: 806 to 812, the alarms of the limits of the RF analyzer (FM mask, modulation error ratio, echo beyond the guard interval, deviation, pilot, frequency and transmitter identification); warnings that change nothing. Consumers need to sync the contracts.
