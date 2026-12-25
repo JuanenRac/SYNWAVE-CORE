@@ -55,13 +55,19 @@ def encode(name: str, fields: Mapping[str, int]) -> bytes:
     unknown = set(fields) - {field["name"] for field in layout}
     if unknown:
         raise ValueError(f"{name} has no field {sorted(unknown)}")
+    missing = [field["name"] for field in layout if field["name"] not in fields]
+    if missing:
+        raise ValueError(f"{name} lacks {missing}")
     data = bytearray(8)
     for field in layout:
         size, signed = _SIZES[field["type"]], field["type"].startswith("i")
         value = fields[field["name"]]
         if isinstance(value, bool) or not isinstance(value, int):
             raise ValueError(f"{field['name']} is not an integer")
-        data[field["offset"]:field["offset"] + size] = value.to_bytes(size, "little", signed=signed)
+        try:
+            data[field["offset"]:field["offset"] + size] = value.to_bytes(size, "little", signed=signed)
+        except OverflowError:
+            raise ValueError(f"{field['name']} does not fit in {field['type']}") from None
     return bytes(data)
 
 

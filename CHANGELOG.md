@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Contract of the routes of the server outside `/api/v1` (`openapi/synwave-screens.yaml`): level meters and their event stream, multiplex status, EDI reception and its switches, level calibration of the RF analyzer and pairing by QR, with permissions, statuses and bodies, and contract tests. It describes what the server already answers; `synwave-server.yaml` does not change, so nothing has to be synced.
+- Fixed: a time that is not a number no longer lets a unit resume, take over or go back by itself; no clock leaves no time without a reference; a reading that is not a number never clears nor raises an alarm; a whole number of hundreds of digits is refused as a setting or limit; a number too large for the frame header or for a field of the bus, and a missing field of the bus, are refused with the usual error.
+
 ## [0.0.6] - Contracts for several outputs, RDS, DAB network and RF analyzer alarms
 
 - Several outputs at once: `schemas/catalog/outputs.json` (8 FM and 4 DAB outputs; names and ports of the DAB chain service of each multiplex, the first one unchanged), `synwave_core.outputs` with the choice of cores for the programs of a chain (the fast ones on a machine with two kinds, off or a list), and the cases every implementation reproduces.
