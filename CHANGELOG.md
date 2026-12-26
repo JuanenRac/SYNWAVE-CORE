@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Contract of the clock of the screens: `GET` and `POST /api/v1/time` and `GET /api/v1/time/zones`.
 - Contract of `/api/audio`: meters and listening at chosen points of the audio path.
 - Audio processor: catalog of the stages and settings that exist (the FM processor of SYNWAVE-BROADCAST and the DAB loudness leveller of SYNWAVE-MUX, `schemas/catalog/processor.json`, names in eight languages), the routes `/api/processor` and the `meters` messages of `/ws`. Off as shipped; it works over a simulated signal.
 - Contract of the phones paired with the screen (`docs/PHONE_LINK.md`, with fixed test values): the encrypted channel between a phone and the computer of the equipment, carried by the screen over its Wi-Fi and USB cable. Off as shipped. Tests on a computer only.
