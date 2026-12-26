@@ -5,6 +5,9 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
+- Server contract: the clock of the screens has a selectable source: internet time or the time of the computer, which is given also when the system has not synchronised it (`computer_utc_ms`, `computer_synced`).
+- Contract of the clock of the screens: `GET` and `POST /api/v1/time` and `GET /api/v1/time/zones`.
+- Contract of `/api/audio`: meters and listening at chosen points of the audio path.
 - Audio processor: catalog of the stages and settings that exist (the FM processor of SYNWAVE-BROADCAST and the DAB loudness leveller of SYNWAVE-MUX, `schemas/catalog/processor.json`, names in eight languages), the routes `/api/processor` and the `meters` messages of `/ws`. Off as shipped; it works over a simulated signal.
 - Contract of the phones paired with the screen (`docs/PHONE_LINK.md`, with fixed test values): the encrypted channel between a phone and the computer of the equipment, carried by the screen over its Wi-Fi and USB cable. Off as shipped. Tests on a computer only.
 - Contract of the routes outside `/api/v1`: the single programme grid (`/api/grid`), continuity, the recorder, the black box and the roles (`/api/admin/roles`).
