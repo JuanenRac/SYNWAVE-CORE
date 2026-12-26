@@ -13,6 +13,15 @@ CASES = json.loads((SCHEMAS / "catalog" / "can-cases.json").read_text(encoding="
 
 
 class CanTest(unittest.TestCase):
+    def test_an_alarm_number_that_is_not_known_is_not_dropped(self):
+        known = {alarm["code"]: alarm["fault"] for alarm in can.load_can()["alarms"]}
+        for number, fault in known.items():
+            self.assertEqual(can.fault_of_alarm(number), fault)
+        self.assertNotIn(999, known)
+        self.assertEqual(can.fault_of_alarm(999), "NODE_ALARM_UNKNOWN")
+        entry = faults.by_code()["NODE_ALARM_UNKNOWN"]
+        self.assertEqual((entry["severity"], entry["effect"], entry["latched"]), ("WARNING", "alarm_only", False))
+
     def test_every_message_has_a_frame_that_is_produced_and_read_back(self):
         self.assertEqual({case["message"] for case in CASES["frames"]}, set(can.messages()))
         for case in CASES["frames"]:
