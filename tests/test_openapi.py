@@ -224,6 +224,10 @@ class ContractTest(unittest.TestCase):
         description = self.contract["paths"]["/api/v1/ews"]["post"]["description"]
         self.assertIn("unless the server is set to resume it (ews.resume)", description)
 
+    def test_the_profiles_of_the_rds_editor(self):
+        profile = self.contract["components"]["schemas"]["WritePreferencesChanges"]["properties"]["rds_profile"]
+        self.assertEqual(profile["enum"], ["basic", "intermediate", "advanced", "complete", "rds2"])
+
     def test_renewing_the_holdover_is_an_order_of_a_person_who_may_arm(self):
         renew = self.contract["paths"]["/api/v1/clock/holdover/renew"]["post"]
         self.assertEqual((renew["x-synwave-permission"], renew["x-synwave-action"]), ("arm", "holdover.renew"))
