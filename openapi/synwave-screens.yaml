@@ -124,6 +124,33 @@ paths:
           $ref: "#/components/responses/Refused"
         "500":
           $ref: "#/components/responses/Refused"
+  /api/broadcast:
+    get:
+      operationId: getBroadcast
+      tags: [screens]
+      summary: "What SYNWAVE-BROADCAST says it is generating"
+      description: "Read only, from the status file of synwave-fm. Its signal is simulated or a recording, never hardware. A part that is switched off there is null."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The status, or that there is none."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Broadcast"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
   /api/reception:
     get:
       operationId: getReception
@@ -417,6 +444,29 @@ components:
           schema:
             $ref: "synwave-server.yaml#/components/schemas/ErrorEnvelope"
   schemas:
+    Broadcast:
+      type: object
+      required: [enabled, link, origin, age_ms, mpx, rds_set, uecp, ews]
+      properties:
+        enabled:
+          type: boolean
+        link:
+          type: string
+          enum: ["off", "ok", "stale", "unreadable"]
+        origin:
+          type: [string, "null"]
+          enum: [SIMULATED, FILE, null]
+        age_ms:
+          type: [integer, "null"]
+        mpx:
+          type: [object, "null"]
+          description: "The mpx object of the status: the figures of the multiplex and the RDS read from it."
+        rds_set:
+          type: [object, "null"]
+        uecp:
+          type: [object, "null"]
+        ews:
+          type: [object, "null"]
     LevelFrame:
       type: object
       required: [seq, at, meters]

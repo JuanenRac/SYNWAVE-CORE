@@ -12,6 +12,7 @@ from test_openapi import CONTRACT, document, operations, references
 SCREENS = CONTRACT.parent / "synwave-screens.yaml"
 ROUTES = {
     ("get", "/api/levels"): "getLevels", ("get", "/api/levels/stream"): "streamLevels", ("get", "/api/mux-status"): "getMuxStatus",
+    ("get", "/api/broadcast"): "getBroadcast",
     ("get", "/api/reception"): "getReception", ("post", "/api/reception/switch"): "switchReception",
     ("get", "/api/analyzer/calibration"): "getCalibration", ("post", "/api/analyzer/calibration"): "calibrate",
     ("get", "/api/pairing/settings"): "getPairingSettings", ("post", "/api/pairing/settings"): "setPairing",
