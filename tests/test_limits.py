@@ -66,7 +66,7 @@ class RouteLimitsTest(unittest.TestCase):
                                            "/api/v1/transmitter/arm-request", "/api/v1/transmitter/activate-request",
                                        "/api/v1/clock/holdover/renew"})
         self.assertEqual(statuses["503"], {"/api/v1/maintenance/clear-fault", "/api/v1/transmitter/arm-request", "/api/v1/clock/holdover/renew",
-                                           "/api/v1/transmitter/level-ceiling",
+                                           "/api/v1/transmitter/level-ceiling", "/api/v1/equipment",
                                            "/api/v1/transmitter/activate-request"})
 
     def test_every_status_of_the_catalogue_is_answered_by_some_route(self):

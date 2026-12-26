@@ -32,6 +32,8 @@ class Permission(StrEnum):
     TRANSMIT = "transmit"
     # Changing the stored ceiling of the output level, in either direction. It gives no other RF permission.
     LEVEL_CEILING = "level_ceiling"
+    # Fixing what the unit is for and its power model. An operation of the factory: no role holds it as shipped.
+    FACTORY = "factory"
 
 
 _R = Role
@@ -50,4 +52,5 @@ DEFAULT_PERMISSIONS: dict[Permission, tuple[Role, ...]] = {
     Permission.ARM: (_R.OPERATOR,),
     Permission.TRANSMIT: (_R.OPERATOR,),
     Permission.LEVEL_CEILING: (_R.ADMINISTRATOR,),
+    Permission.FACTORY: (),
 }
