@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Contract of the phones paired with the screen (`docs/PHONE_LINK.md`, with fixed test values): the encrypted channel between a phone and the computer of the equipment, carried by the screen over its Wi-Fi and USB cable. Off as shipped. Tests on a computer only.
 - Contract of the routes outside `/api/v1`: the single programme grid (`/api/grid`), continuity, the recorder, the black box and the roles (`/api/admin/roles`).
 - `GET /api/v1/clock` says `time_quality`: `SYNCED`, `HOLDOVER` or `UNSYNCED`.
 - Contract of the audio sources of the DAB chain: a backup input, `test:` signals, a stereo alarm and packet data sources, each only with a chain service that lists it in `source_fields`, and all off unless named.
