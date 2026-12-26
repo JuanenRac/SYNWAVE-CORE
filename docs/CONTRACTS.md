@@ -23,7 +23,7 @@ The Python package reads the schemas from a checkout of this repository; an inst
 
 [synwave-server.yaml](../openapi/synwave-server.yaml) is the contract of `/api/v1` and [synwave-server-async.yaml](../openapi/synwave-server-async.yaml) that of the WebSocket and MQTT.
 [synwave-screens.yaml](../openapi/synwave-screens.yaml) is that of the routes of the server outside `/api/v1`: level meters, multiplex status, EDI reception,
-level calibration and pairing. Their bodies are plain objects, not commands.
+level calibration, pairing, the single programme grid, continuity, the recorder, the black box and the roles. Their bodies are plain objects, not commands.
 
 ## Quantities
 
@@ -197,7 +197,7 @@ The server answers it at `GET /api/v1/equipment`; clients show what `features`, 
 to stop and arm again. Without a reference emission goes on for a limited time, counted from the loss and kept over restarts, or until the
 frequency error passes its limit: then `HOLDOVER_LIMIT` and the alarm `CLOCK_HOLDOVER_LIMIT`. FM starts again only by order of a person, with a
 new period. That order is `POST /api/v1/clock/holdover/renew`: FM only (refused while a DAB channel is enabled), with the permission `arm`, a
-confirmation and an audit entry. It arms and starts nothing.
+confirmation and an audit entry. It arms and starts nothing. `GET /api/v1/clock` also says `time_quality`, the quality of the time of day: `SYNCED`, `HOLDOVER` or `UNSYNCED`.
 
 ## Single frequency network
 

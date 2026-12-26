@@ -17,7 +17,19 @@ ROUTES = {
     ("get", "/api/analyzer/calibration"): "getCalibration", ("post", "/api/analyzer/calibration"): "calibrate",
     ("get", "/api/pairing/settings"): "getPairingSettings", ("post", "/api/pairing/settings"): "setPairing",
     ("post", "/api/pairing/code"): "makePairingCode", ("get", "/api/pairing/{code}"): "readPairing",
+    ("get", "/api/grid"): "getGrid", ("post", "/api/grid"): "setGrid", ("get", "/api/grid/preview"): "previewGrid",
+    ("get", "/api/grid/import"): "importGrid", ("get", "/api/continuity"): "getContinuity",
+    ("post", "/api/continuity/peer"): "reportPeer", ("get", "/api/recorder"): "getRecorder",
+    ("get", "/api/recorder/list"): "listRecordings", ("get", "/api/recorder/marks"): "listRecorderMarks",
+    ("post", "/api/recorder/mark"): "markRecording", ("post", "/api/recorder/export"): "exportRecording",
+    ("get", "/api/recorder/file"): "downloadRecording", ("get", "/api/blackbox"): "getBlackbox",
+    ("get", "/api/blackbox/{id}"): "downloadCapture", ("post", "/api/blackbox/{id}/keep"): "keepCapture",
+    ("get", "/api/admin/roles"): "getRoles", ("post", "/api/admin/roles"): "setRoles",
 }
+# Read by every role; what hands over content or shows who may do what asks for more.
+NOT_READ = {"/api/recorder/file", "/api/admin/roles"}
+# Opened by the token of the other unit, which is not a role.
+PEER = ("post", "/api/continuity/peer")
 PUBLIC = ("get", "/api/pairing/{code}")
 
 
@@ -66,6 +78,9 @@ class ScreensContractTest(unittest.TestCase):
                 self.assertIn(status, item["responses"], where)
             if (method, path) == PUBLIC:
                 continue
+            if (method, path) == PEER:
+                self.assertEqual(item["security"], [{"peerToken": []}], where)
+                continue
             self.assertLessEqual({item["x-synwave-permission"], *item.get("x-synwave-also", [])}, actions, where)
             self.assertLessEqual({"401", "403"}, set(item["responses"]), where)
             self.assertEqual("requestBody" in item, method == "post", where)
@@ -73,7 +88,12 @@ class ScreensContractTest(unittest.TestCase):
                 self.assertIn("400", item["responses"], where)
                 self.assertRegex(item["x-synwave-action"], r"^[a-z]+\.[a-z]+$", where)
             else:
-                self.assertEqual(item["x-synwave-permission"] == "read", "pairing" not in path, where)
+                self.assertEqual(item["x-synwave-permission"] == "read", "pairing" not in path and path not in NOT_READ, where)
+
+    def test_changing_roles_is_of_an_administrator_with_a_confirmation(self):
+        order = self.contract["paths"]["/api/admin/roles"]["post"]
+        self.assertEqual(order["x-synwave-permission"], "administer")
+        self.assertIn("confirm", self.contract["components"]["schemas"]["RolesWrite"]["required"])
 
     def test_nothing_here_can_arm_or_transmit(self):
         for method, path, _item in operations(self.contract):

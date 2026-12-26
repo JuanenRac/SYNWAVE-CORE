@@ -217,12 +217,22 @@ class ContractTest(unittest.TestCase):
         self.assertEqual(list(route), ["get"])
         self.assertEqual(route["get"]["x-synwave-permission"], "read")
         schemas = self.contract["components"]["schemas"]
-        self.assertEqual(schemas["ClockView"]["required"], ["simulated", "reference", "ocxo"])
+        self.assertEqual(schemas["ClockView"]["required"], ["simulated", "reference", "ocxo", "time_quality"])
+        self.assertEqual(schemas["ClockView"]["properties"]["time_quality"]["enum"], ["SYNCED", "HOLDOVER", "UNSYNCED"])
         self.assertEqual(schemas["OcxoView"]["required"], ["tune_used_percent", "exhaustion_date"])
 
     def test_the_warning_ends_with_a_restart_only_when_it_is_not_resumed(self):
         description = self.contract["paths"]["/api/v1/ews"]["post"]["description"]
         self.assertIn("unless the server is set to resume it (ews.resume)", description)
+
+    def test_the_new_things_of_a_source_are_listed_by_the_service_and_start_off(self):
+        schemas = self.contract["components"]["schemas"]
+        fields = schemas["DabMultiplexView"]["properties"]["source_fields"]["items"]["enum"]
+        for name in ("test_input", "input_backup", "stereo_alarm_after_s", "packets"):
+            self.assertIn(name, fields)
+        source = schemas["ChainSource"]
+        self.assertEqual(source["required"], ["subchannel", "codec"])
+        self.assertIn("off", source["properties"]["stereo_alarm_after_s"]["description"])
 
     def test_the_profiles_of_the_rds_editor(self):
         profile = self.contract["components"]["schemas"]["WritePreferencesChanges"]["properties"]["rds_profile"]

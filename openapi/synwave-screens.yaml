@@ -5,7 +5,7 @@
 # =============================================================================
 openapi: 3.1.0
 info:
-  title: SYNWAVE server API, meters, status, reception, calibration and pairing
+  title: SYNWAVE server API outside /api/v1
   version: "0.0.1"
   description: "Routes of the server outside /api/v1. synwave-server.yaml holds those of /api/v1. Every answer but the event stream is the envelope of that file, and every refusal its error envelope. The bodies of the orders are plain objects, not the command of /api/v1. Nothing here transmits, arms or tunes a transmitter."
   license:
@@ -18,6 +18,16 @@ security:
 tags:
   - name: screens
     description: "What the screens and meters read."
+  - name: grid
+    description: "The single programme grid."
+  - name: continuity
+    description: "Offers after a mains cut and as reserve."
+  - name: recorder
+    description: "The continuous recorder."
+  - name: blackbox
+    description: "The black box of the supervisor."
+  - name: roles
+    description: "The permissions of the roles."
   - name: reception
     description: "The EDI reception of the computer."
   - name: calibration
@@ -431,11 +441,622 @@ paths:
           $ref: "#/components/responses/Refused"
         "500":
           $ref: "#/components/responses/Refused"
+  /api/grid:
+    get:
+      operationId: getGrid
+      tags: [grid]
+      summary: "The single programme grid and what it sets now"
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The single programme grid and what it sets now."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/GridView"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+    post:
+      operationId: setGrid
+      tags: [grid]
+      summary: "Replace the single programme grid"
+      description: "The whole grid with the revision it was read at. Off as shipped, simulation only: nothing arms, enables or mutes a transmitter. Accepted and refused orders are written to the audit."
+      x-synwave-permission: configure
+      x-synwave-action: grid.write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GridWrite"
+      responses:
+        "200":
+          description: "Replace the single programme grid."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/GridView"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "422":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/grid/preview:
+    get:
+      operationId: previewGrid
+      tags: [grid]
+      summary: "The changes of the grid from a moment on"
+      x-synwave-permission: read
+      parameters:
+        - name: from
+          in: query
+          description: "Now when left out; a date from 2000 to 2099."
+          schema: {type: string, format: date-time}
+        - name: days
+          in: query
+          description: "7 when left out."
+          schema: {type: integer, minimum: 1, maximum: 31}
+      responses:
+        "200":
+          description: "The changes of the grid from a moment on."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/GridPreview"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/grid/import:
+    get:
+      operationId: importGrid
+      tags: [grid]
+      summary: "A grid proposed from the earlier timetables"
+      description: "Only a proposal: nothing is changed and the grid it gives is off."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "A grid proposed from the earlier timetables."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/GridImport"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/continuity:
+    get:
+      operationId: getContinuity
+      tags: [continuity]
+      summary: "Offers after a mains cut and as reserve"
+      description: "Off as shipped. An offer is taken only with the arm and activate orders of a person. Simulation."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "Offers after a mains cut and as reserve."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Continuity"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/continuity/peer:
+    post:
+      operationId: reportPeer
+      tags: [continuity]
+      summary: "What the other unit says of itself"
+      description: "Sent by the other unit with its own token, which opens nothing else. Without a configured token there is no such route. It orders nothing."
+      security:
+        - peerToken: []
+      x-synwave-action: continuity.peer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PeerReport"
+      responses:
+        "200":
+          description: "What the other unit says of itself."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/PeerTaken"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "422":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/recorder:
+    get:
+      operationId: getRecorder
+      tags: [recorder]
+      summary: "The state of the recorder"
+      description: "Off as shipped."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The state of the recorder."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Recorder"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/recorder/list:
+    get:
+      operationId: listRecordings
+      tags: [recorder]
+      summary: "The recorded pieces"
+      x-synwave-permission: read
+      parameters:
+        - name: from_ms
+          in: query
+          description: "Start of the span, in milliseconds."
+          schema: {type: integer, minimum: 0}
+        - name: to_ms
+          in: query
+          description: "End of the span, in milliseconds."
+          schema: {type: integer, minimum: 0}
+        - name: stream
+          in: query
+          description: "audio, eti or edi; all when left out."
+          schema: {type: string}
+      responses:
+        "200":
+          description: "The recorded pieces."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/RecordingList"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/recorder/marks:
+    get:
+      operationId: listRecorderMarks
+      tags: [recorder]
+      summary: "The marks of the recorder"
+      x-synwave-permission: read
+      parameters:
+        - name: from_ms
+          in: query
+          description: "Start of the span, in milliseconds."
+          schema: {type: integer, minimum: 0}
+        - name: to_ms
+          in: query
+          description: "End of the span, in milliseconds."
+          schema: {type: integer, minimum: 0}
+      responses:
+        "200":
+          description: "The marks of the recorder."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/MarkList"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/recorder/mark:
+    post:
+      operationId: markRecording
+      tags: [recorder]
+      summary: "Set a mark in the recording"
+      x-synwave-permission: acknowledge
+      x-synwave-action: recorder.mark
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecorderMark"
+      responses:
+        "200":
+          description: "Set a mark in the recording."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Nothing"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/recorder/export:
+    post:
+      operationId: exportRecording
+      tags: [recorder]
+      summary: "Export a span to a folder of the recorder"
+      x-synwave-permission: configure
+      x-synwave-also: [administer]
+      x-synwave-action: recorder.export
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecorderExport"
+      responses:
+        "200":
+          description: "Export a span to a folder of the recorder."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/RecorderExported"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/recorder/file:
+    get:
+      operationId: downloadRecording
+      tags: [recorder]
+      summary: "One recorded file"
+      x-synwave-permission: configure
+      x-synwave-also: [administer, audit]
+      x-synwave-action: recorder.download
+      parameters:
+        - name: name
+          in: query
+          description: "A file of the list."
+          schema: {type: string}
+      responses:
+        "200":
+          description: "One recorded file."
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/blackbox:
+    get:
+      operationId: getBlackbox
+      tags: [blackbox]
+      summary: "The captures of the black box"
+      description: "Off as shipped."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "The captures of the black box."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Blackbox"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/blackbox/{id}:
+    get:
+      operationId: downloadCapture
+      tags: [blackbox]
+      summary: "One capture as JSON lines"
+      x-synwave-permission: read
+      x-synwave-action: blackbox.download
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: "The identifier of a capture."
+          schema: {type: string}
+      responses:
+        "200":
+          description: "One capture as JSON lines."
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/blackbox/{id}/keep:
+    post:
+      operationId: keepCapture
+      tags: [blackbox]
+      summary: "Keep a capture or let it go"
+      x-synwave-permission: acknowledge
+      x-synwave-action: blackbox.keep
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: "The identifier of a capture."
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CaptureKeep"
+      responses:
+        "200":
+          description: "Keep a capture or let it go."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/CaptureKept"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+  /api/admin/roles:
+    get:
+      operationId: getRoles
+      tags: [roles]
+      summary: "What each role may do and who has it"
+      description: "For an administrator signed in, never from a PIN session of the screen."
+      x-synwave-permission: administer
+      responses:
+        "200":
+          description: "What each role may do and who has it."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Roles"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+    post:
+      operationId: setRoles
+      tags: [roles]
+      summary: "Change the roles of actions"
+      description: "Off as shipped. All of the changes or none, with confirm true. administer and factory never change; arm, transmit and level_ceiling need a second switch; nobody loses the order that mutes."
+      x-synwave-permission: administer
+      x-synwave-action: role.change
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RolesWrite"
+      responses:
+        "200":
+          description: "Change the roles of actions."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Roles"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
+    peerToken:
+      type: http
+      scheme: bearer
+      description: "The token of the other unit of a pair; it opens only the report route."
   responses:
     Refused:
       description: "Refused; error.code says why."
@@ -444,6 +1065,341 @@ components:
           schema:
             $ref: "synwave-server.yaml#/components/schemas/ErrorEnvelope"
   schemas:
+    GridView:
+      type: object
+      required: [revision, grid, time_zone, now_utc, now_local, holiday, in_force, missing_presets, simulated]
+      properties:
+        revision:
+          type: integer
+          minimum: 0
+        grid:
+          $ref: "#/components/schemas/Grid"
+        time_zone:
+          type: string
+        now_utc:
+          type: string
+          format: date-time
+        now_local:
+          type: string
+        holiday:
+          type: [string, "null"]
+        in_force:
+          $ref: "#/components/schemas/GridResolved"
+        missing_presets:
+          type: array
+          items:
+            type: string
+        simulated:
+          const: true
+    Grid:
+      type: object
+      description: "Week slots and dated events with the changes they make. The server checks every field."
+      required: [enabled, ramp_seconds, holidays, defaults, week, events]
+      properties:
+        enabled:
+          type: boolean
+        ramp_seconds:
+          type: integer
+          minimum: 0
+          maximum: 600
+        holidays:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+        defaults:
+          type: object
+        week:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+        events:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+    GridResolved:
+      type: object
+      required: [changes, sources]
+      properties:
+        changes:
+          type: object
+        sources:
+          type: object
+          description: "Where each changed field comes from."
+    GridWrite:
+      type: object
+      required: [base_revision, grid]
+      properties:
+        base_revision:
+          type: integer
+          minimum: 0
+        grid:
+          $ref: "#/components/schemas/Grid"
+    GridPreview:
+      type: object
+      required: [time_zone, from_utc, days, changes, truncated, simulated]
+      properties:
+        time_zone:
+          type: string
+        from_utc:
+          type: string
+          format: date-time
+        days:
+          type: integer
+        changes:
+          type: array
+          items:
+            type: object
+        truncated:
+          type: boolean
+        simulated:
+          const: true
+    GridImport:
+      type: object
+      required: [revision, grid, left_out]
+      properties:
+        revision:
+          type: integer
+          minimum: 0
+        grid:
+          $ref: "#/components/schemas/Grid"
+        left_out:
+          type: array
+          items:
+            type: object
+            required: [from, what]
+            properties:
+              from:
+                type: string
+                enum: [programme, rds_timetable, rds_schedule, power]
+              what:
+                type: string
+    Continuity:
+      type: object
+      required: [enabled, available, link, resume, standby, was_on_air_at_cut, peer_alarm, take, peer, simulated]
+      properties:
+        enabled:
+          type: boolean
+        available:
+          type: boolean
+        link:
+          type: string
+          enum: ["off", "unknown", "ok"]
+        resume:
+          type: [object, "null"]
+          description: "state and reason of the offer after a mains cut."
+        standby:
+          type: [object, "null"]
+          description: "state and reason of the offer as reserve."
+        was_on_air_at_cut:
+          type: [boolean, "null"]
+        peer_alarm:
+          type: [string, "null"]
+        take:
+          type: object
+          required: [orders, arm_enabled]
+          properties:
+            orders:
+              type: array
+              items:
+                type: string
+            arm_enabled:
+              type: boolean
+        peer:
+          type: object
+          required: [receives, sends, sent_ok, last_report_at]
+          properties:
+            receives:
+              type: boolean
+            sends:
+              type: boolean
+            sent_ok:
+              type: [boolean, "null"]
+            last_report_at:
+              type: [string, "null"]
+              format: date-time
+        simulated:
+          const: true
+    PeerReport:
+      type: object
+      required: [on_air, failed, muted, local_only, config_revision]
+      properties:
+        on_air:
+          type: boolean
+        failed:
+          type: boolean
+        muted:
+          type: boolean
+        local_only:
+          type: boolean
+        config_revision:
+          type: integer
+          minimum: 0
+    PeerTaken:
+      type: object
+      required: [taken]
+      properties:
+        taken:
+          const: true
+    Recorder:
+      type: object
+      required: [enabled, link, downloads, mark_alarms, marks_lost, bytes, dropped_bytes, errors, stopped_no_space, marks, audio_codec, audio_fallback]
+      properties:
+        enabled:
+          type: boolean
+        link:
+          type: string
+          enum: ["off", "ok", "unreachable"]
+        downloads:
+          type: boolean
+        mark_alarms:
+          type: boolean
+        marks_lost:
+          type: integer
+        bytes:
+          type: [integer, "null"]
+        dropped_bytes:
+          type: [integer, "null"]
+        errors:
+          type: [integer, "null"]
+        stopped_no_space:
+          type: [boolean, "null"]
+        marks:
+          type: [integer, "null"]
+        audio_codec:
+          type: [string, "null"]
+        audio_fallback:
+          type: [boolean, "null"]
+    RecordingList:
+      type: object
+      required: [items, next_from_ms]
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+            required: [file, stream, start_ms, end_ms, bytes, complete, marked]
+        next_from_ms:
+          type: [integer, "null"]
+    MarkList:
+      type: object
+      required: [items, next_from_ms]
+      properties:
+        items:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+            required: [t_ms, source, text]
+        next_from_ms:
+          type: [integer, "null"]
+    RecorderMark:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 80
+        t_ms:
+          type: integer
+          minimum: 0
+    RecorderExport:
+      type: object
+      required: [name, confirm]
+      properties:
+        name:
+          type: string
+          pattern: "^[A-Za-z0-9_-]{1,64}$"
+        from_ms:
+          type: integer
+          minimum: 0
+        to_ms:
+          type: integer
+          minimum: 0
+        stream:
+          type: string
+          enum: [audio, eti, edi]
+        confirm:
+          type: boolean
+    RecorderExported:
+      type: object
+      required: [folder]
+      properties:
+        folder:
+          type: string
+    Nothing:
+      type: object
+    Blackbox:
+      type: object
+      required: [enabled, readable, captures, supervisor]
+      properties:
+        enabled:
+          type: boolean
+        readable:
+          type: [boolean, "null"]
+        captures:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+            required: [id, cause, fault_ms, complete, simulated, bytes, written_at, kept]
+        supervisor:
+          type: [object, "null"]
+    CaptureKeep:
+      type: object
+      required: [keep]
+      properties:
+        keep:
+          type: boolean
+    CaptureKept:
+      type: object
+      required: [id, kept]
+      properties:
+        id:
+          type: string
+        kept:
+          type: boolean
+    Roles:
+      type: object
+      required: [editable, air_editable, locked, changed, security_file, actions, roles]
+      properties:
+        editable:
+          type: boolean
+        air_editable:
+          type: boolean
+        locked:
+          type: array
+          items:
+            type: string
+        changed:
+          type: array
+          items:
+            type: string
+        security_file:
+          type: object
+          description: "The list of roles of each action as the security file has it."
+        actions:
+          type: array
+          items:
+            type: string
+        roles:
+          type: array
+          items:
+            type: object
+            required: [role, permissions, users]
+    RolesWrite:
+      type: object
+      required: [permissions, confirm]
+      properties:
+        permissions:
+          type: object
+          description: "Action to list of roles; null gives an action back its list of the security file."
+        confirm:
+          type: boolean
     Broadcast:
       type: object
       required: [enabled, link, origin, age_ms, mpx, rds_set, uecp, ews, supervision]
