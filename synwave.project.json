@@ -12,8 +12,8 @@
     "Contracts"
   ],
   "deployment_target": "Library used by the other repositories",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Platform",
   "parent": "SYNWAVE",
