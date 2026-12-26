@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The administrator has the permission `programme` from the factory, so that it can launch and end the emergency warning. A list of roles set by an installation is not changed. Consumers that copy the contracts need to sync.
 - Contract of `GET /api/broadcast`, the status of SYNWAVE-BROADCAST as the server shows it.
 - Contract of the emergency warning (EWS): `GET` and `POST /api/v1/ews`, with the actions `ews.start` and `ews.stop`, a confirmation and the permission to change the programme.
 - The language of the day and month names of RDS takes ten more European languages (`station_language`).
