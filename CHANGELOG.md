@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Contracts for the clock of the screens, audio processing, listening and paired phones
+
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - Server contract: the clock of the screens has a selectable source: internet time or the time of the computer, which is given also when the system has not synchronised it (`computer_utc_ms`, `computer_synced`).
 - Contract of the clock of the screens: `GET` and `POST /api/v1/time` and `GET /api/v1/time/zones`.
