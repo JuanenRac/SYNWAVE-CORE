@@ -25,6 +25,9 @@ ROUTES = {
     ("get", "/api/recorder/file"): "downloadRecording", ("get", "/api/blackbox"): "getBlackbox",
     ("get", "/api/blackbox/{id}"): "downloadCapture", ("post", "/api/blackbox/{id}/keep"): "keepCapture",
     ("get", "/api/admin/roles"): "getRoles", ("post", "/api/admin/roles"): "setRoles",
+    ("get", "/api/processor"): "getProcessor", ("get", "/api/processor/meters"): "getProcessorMeters",
+    ("post", "/api/processor/units/{id}"): "setProcessorUnit", ("post", "/api/processor/presets"): "saveProcessorPreset",
+    ("post", "/api/processor/presets/{id}/delete"): "deleteProcessorPreset",
 }
 # Read by every role; what hands over content or shows who may do what asks for more.
 NOT_READ = {"/api/recorder/file", "/api/admin/roles"}

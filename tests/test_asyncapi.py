@@ -18,7 +18,7 @@ TOPICS = {
     "synwave/server/telemetry": {"qos": 0, "retain": False},
 }
 # The messages of /ws that carry a type, in the order the server sends them after the token.
-WS_TYPES = {"auth", "snapshot", "event", "telemetry"}
+WS_TYPES = {"auth", "snapshot", "event", "telemetry", "meters", "processor"}
 
 
 def document() -> dict:
@@ -90,14 +90,14 @@ class AsyncContractTest(unittest.TestCase):
 
     def test_the_server_receives_only_the_token_and_nothing_by_mqtt(self):
         receiving = [name for name, operation in self.contract["operations"].items() if operation["action"] == "receive"]
-        self.assertEqual(receiving, ["wsReceiveAuth"])
+        self.assertEqual(receiving, ["wsReceiveAuth", "wsReceiveMeters"])
         operation = self.contract["operations"]["wsReceiveAuth"]
         self.assertEqual(operation["channel"]["$ref"], "#/channels/ws")
         self.assertEqual(operation["messages"], [{"$ref": "#/channels/ws/messages/auth"}])
 
     def test_the_websocket_messages_have_the_types_the_server_sends(self):
         types = set()
-        for name in ("WsAuth", "WsSnapshot", "WsEvent", "WsTelemetry"):
+        for name in ("WsAuth", "WsSnapshot", "WsEvent", "WsTelemetry", "WsMeters", "WsProcessor"):
             payload = self.contract["components"]["messages"][name]["payload"]["$ref"].rsplit("/", 1)[1]
             schema = self.schemas[payload]
             self.assertIn("type", schema["required"], payload)
@@ -105,7 +105,7 @@ class AsyncContractTest(unittest.TestCase):
         self.assertEqual(types, WS_TYPES)
         status = self.schemas[self.contract["components"]["messages"]["WsStatus"]["payload"]["$ref"].rsplit("/", 1)[1]]
         self.assertNotIn("type", status["properties"])
-        self.assertEqual(set(self.channels["ws"]["messages"]), {"status", "auth", "snapshot", "event", "telemetry"})
+        self.assertEqual(set(self.channels["ws"]["messages"]), {"status", "auth", "snapshot", "event", "telemetry", "meters", "processor"})
         self.assertEqual(self.channels["ws"]["address"], "/ws")
 
     def test_the_snapshot_holds_what_a_reconnecting_client_needs(self):
