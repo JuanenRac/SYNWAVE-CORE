@@ -28,6 +28,8 @@ ROUTES = {
     ("get", "/api/processor"): "getProcessor", ("get", "/api/processor/meters"): "getProcessorMeters",
     ("post", "/api/processor/units/{id}"): "setProcessorUnit", ("post", "/api/processor/presets"): "saveProcessorPreset",
     ("post", "/api/processor/presets/{id}/delete"): "deleteProcessorPreset",
+    ("get", "/api/audio"): "getAudioPoints", ("get", "/api/audio/meters"): "getAudioMeters",
+    ("get", "/api/audio/listen"): "listenAudio", ("post", "/api/audio/settings"): "setAudioListening",
 }
 # Read by every role; what hands over content or shows who may do what asks for more.
 NOT_READ = {"/api/recorder/file", "/api/admin/roles"}
