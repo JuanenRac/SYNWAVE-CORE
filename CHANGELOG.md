@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Contract of the routes outside `/api/v1`: the single programme grid (`/api/grid`), continuity, the recorder, the black box and the roles (`/api/admin/roles`).
+- `GET /api/v1/clock` says `time_quality`: `SYNCED`, `HOLDOVER` or `UNSYNCED`.
+- Contract of the audio sources of the DAB chain: a backup input, `test:` signals, a stereo alarm and packet data sources, each only with a chain service that lists it in `source_fields`, and all off unless named.
+
 ## [0.0.7] - Contracts for the equipment profile, emergency warning, broadcast status and RDS2
 
 - Server contract: the preference `rds_profile` also takes `rds2`, which shows everything `complete` shows and the plan of the RDS2 carriers. Only a view. Consumers that copy the contracts need to sync.
