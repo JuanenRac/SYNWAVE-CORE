@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: the clock of the screens has a selectable source: internet time or the time of the computer, which is given also when the system has not synchronised it (`computer_utc_ms`, `computer_synced`).
 - Contract of the clock of the screens: `GET` and `POST /api/v1/time` and `GET /api/v1/time/zones`.
 - Contract of `/api/audio`: meters and listening at chosen points of the audio path.
 - Audio processor: catalog of the stages and settings that exist (the FM processor of SYNWAVE-BROADCAST and the DAB loudness leveller of SYNWAVE-MUX, `schemas/catalog/processor.json`, names in eight languages), the routes `/api/processor` and the `meters` messages of `/ws`. Off as shipped; it works over a simulated signal.
