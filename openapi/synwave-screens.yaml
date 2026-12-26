@@ -1276,7 +1276,7 @@ components:
           $ref: "#/components/schemas/ProcessorPresetList"
     ProcessorUnit:
       type: object
-      required: [id, band, channel, on, bypass, values, label, config_lines]
+      required: [id, band, channel, on, bypass, values, config_lines]
       properties:
         id: {type: string, pattern: "^(fm|dab):[1-8]$"}
         band:
@@ -1288,8 +1288,6 @@ components:
         values:
           type: object
           description: "Every setting of the band; keys and ranges in the catalog."
-        label:
-          type: [string, "null"]
         config_lines:
           type: array
           description: "FM: the lines of the configuration file of synwave-fm that give these settings; empty for DAB."
