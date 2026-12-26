@@ -36,6 +36,8 @@ tags:
     description: "Pairing of a phone by QR and the discovery switch."
   - name: processor
     description: "The audio processor, FM and DAB apart, over a simulated signal."
+  - name: audio
+    description: "Meters and listening at chosen points of the audio path."
 paths:
   /api/levels:
     get:
@@ -1243,6 +1245,151 @@ paths:
           $ref: "#/components/responses/Refused"
         "500":
           $ref: "#/components/responses/Refused"
+  /api/audio:
+    get:
+      operationId: getAudioPoints
+      tags: [audio]
+      summary: "Points of the audio path"
+      description: "Sources and their points, and whether listening is switched on."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/AudioView"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/audio/meters:
+    get:
+      operationId: getAudioMeters
+      tags: [audio]
+      summary: "Meters of a source"
+      description: "Peak and RMS of each point; a simulated point is marked."
+      x-synwave-permission: read
+      parameters:
+        - name: source
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: "^(station:[0-9]+|(fm|dab):[1-8])$"
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/AudioMeters"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/audio/listen:
+    get:
+      operationId: listenAudio
+      tags: [audio]
+      summary: "Listen at a point"
+      description: "The audio of one point while the session lasts: 16 bit PCM, 48 kHz, two channels, with the headers X-Audio-Format and X-Audio-Simulated. Off as shipped; a second request of the same token ends the first."
+      x-synwave-permission: read
+      parameters:
+        - name: source
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: "^(station:[0-9]+|(fm|dab):[1-8])$"
+        - name: point
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [stream, encoder_in, encoder_out, processor_in, processor_out]
+      responses:
+        "200":
+          description: "Audio."
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+        "503":
+          $ref: "#/components/responses/Refused"
+  /api/audio/settings:
+    post:
+      operationId: setAudioListening
+      tags: [audio]
+      summary: "Switch listening"
+      description: "Switching it off ends what is sounding. Who configures or administers."
+      x-synwave-permission: configure
+      x-synwave-action: audio.listen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AudioSettings"
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/AudioSettings"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
 components:
   securitySchemes:
     bearerAuth:
@@ -1260,6 +1407,56 @@ components:
           schema:
             $ref: "synwave-server.yaml#/components/schemas/ErrorEnvelope"
   schemas:
+    AudioView:
+      type: object
+      required: [listen, sources]
+      properties:
+        listen: {type: boolean}
+        sources:
+          type: array
+          items:
+            type: object
+            required: [id, kind, name, points]
+            properties:
+              id: {type: string}
+              kind:
+                type: string
+                enum: [station, processor]
+              name: {type: string}
+              points:
+                type: array
+                items:
+                  type: object
+                  required: [point, simulated]
+                  properties:
+                    point:
+                      type: string
+                      enum: [stream, encoder_in, encoder_out, processor_in, processor_out]
+                    simulated: {type: boolean}
+    AudioMeters:
+      type: object
+      required: [source, points]
+      properties:
+        source: {type: string}
+        points:
+          type: array
+          items:
+            type: object
+            required: [point, simulated, peak_dbfs, rms_dbfs]
+            properties:
+              point: {type: string}
+              simulated: {type: boolean}
+              peak_dbfs:
+                type: [array, "null"]
+                items: {type: number}
+              rms_dbfs:
+                type: [array, "null"]
+                items: {type: number}
+    AudioSettings:
+      type: object
+      required: [listen]
+      properties:
+        listen: {type: boolean}
     ProcessorView:
       type: object
       required: [simulated, catalog, units, presets]
