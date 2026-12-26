@@ -4,10 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The administrator has the permission `programme` from the factory, so that it can launch and end the emergency warning. A list of roles set by an installation is not changed. Consumers that copy the contracts need to sync.
 - Contract of the equipment profile: what a unit is for (FM, DAB or both), its DAC module and its power model, with the functions, outputs and setting groups each gives (`synwave_core.equipment`, `schemas/catalog/equipment.json` and shared cases). Until the factory fixes one, every function is available.
 - Server contract: `GET` and `POST /api/v1/equipment` (action `equipment.set`) and the permission `factory`, which no role holds as shipped. Consumers that copy the shared lists need to sync.
 - Contract of SYNWAVE-SERVER: `rds2` of the RDS settings (the plan of the additional carriers of RDS2) and of the RDS answer. Off as shipped, simulation only.
-
 - Contract of `GET /api/broadcast`, the status of SYNWAVE-BROADCAST as the server shows it.
 - Contract of the emergency warning (EWS): `GET` and `POST /api/v1/ews`, with the actions `ews.start` and `ews.stop`, a confirmation and the permission to change the programme.
 - The language of the day and month names of RDS takes ten more European languages (`station_language`).
