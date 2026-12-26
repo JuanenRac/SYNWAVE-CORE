@@ -25,6 +25,15 @@ def load_can() -> dict:
     return json.loads((SCHEMAS / "catalog" / "can.json").read_text(encoding="utf-8"))
 
 
+def fault_of_alarm(number: int) -> str | None:
+    """The fault code an alarm of a node raises; None for a known alarm that has none. A number that is not in the
+    catalog of the bus is not dropped: it raises NODE_ALARM_UNKNOWN."""
+    for alarm in load_can()["alarms"]:
+        if alarm["code"] == number:
+            return alarm["fault"]
+    return "NODE_ALARM_UNKNOWN"
+
+
 def messages() -> dict[str, dict]:
     return {message["name"]: message for message in load_can()["messages"]}
 

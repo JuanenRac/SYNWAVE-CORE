@@ -71,6 +71,8 @@ ones of a machine with two kinds of core, `off` and a list such as `4-7` are the
 [faults.json](../schemas/catalog/faults.json) is the numbered catalog of faults. The `code` is the one an alarm carries and a number is never
 reused: 1xx amplifier, 2xx power, 3xx cooling, 4xx clock and reference, 5xx RF safety, 6xx hardware, 7xx configuration, 8xx signal and outputs,
 9xx system. `effect` is `trip` (to `FAULT_LATCHED`), `disarm`, `refuse_arm`, `reduce_power` or `alarm_only`; `by_state` changes it in some states.
+An alarm of a node whose number is not in the catalog of the bus is not dropped: it raises
+`NODE_ALARM_UNKNOWN`, a warning with the node and the number.
 No fault arms or starts emission. Severities and effects are proposed and not validated on hardware. Every implementation reproduces
 [state-cases.json](../schemas/catalog/state-cases.json).
 

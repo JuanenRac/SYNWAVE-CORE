@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Catalog of faults: 606 `NODE_ALARM_UNKNOWN`, the warning for an alarm of a node whose number is not in the catalog of the bus; `synwave_core.can.fault_of_alarm` says which fault each number raises. Consumers need to sync the contracts.
+- Server contract: `GET /api/v1/clock`, the time reference and the used tuning range of the OCXO with the date it is expected to run out. Simulation. Consumers that copy the contracts need to sync.
+- Contract of the routes outside `/api/v1`: `GET /api/broadcast` also carries `supervision`, which the server already answers.
+- Fixed: the contract of the emergency warning no longer says that it always ends with a restart of the server; with `ews.resume` on, a warning with time left comes back.
 - The administrator has the permission `programme` from the factory, so that it can launch and end the emergency warning. A list of roles set by an installation is not changed. Consumers that copy the contracts need to sync.
 - Contract of the equipment profile: what a unit is for (FM, DAB or both), its DAC module and its power model, with the functions, outputs and setting groups each gives (`synwave_core.equipment`, `schemas/catalog/equipment.json` and shared cases). Until the factory fixes one, every function is available.
 - Server contract: `GET` and `POST /api/v1/equipment` (action `equipment.set`) and the permission `factory`, which no role holds as shipped. Consumers that copy the shared lists need to sync.

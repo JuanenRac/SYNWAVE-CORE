@@ -129,7 +129,7 @@ paths:
       operationId: getBroadcast
       tags: [screens]
       summary: "What SYNWAVE-BROADCAST says it is generating"
-      description: "Read only, from the status file of synwave-fm. Its signal is simulated or a recording, never hardware. A part that is switched off there is null."
+      description: "Read only, from the status file of synwave-fm and, in supervision, from that of synwave-broadcastd. Its signal is simulated or a recording, never hardware. A part that is switched off there is null."
       x-synwave-permission: read
       responses:
         "200":
@@ -446,7 +446,7 @@ components:
   schemas:
     Broadcast:
       type: object
-      required: [enabled, link, origin, age_ms, mpx, rds_set, uecp, ews]
+      required: [enabled, link, origin, age_ms, mpx, rds_set, uecp, ews, supervision]
       properties:
         enabled:
           type: boolean
@@ -467,6 +467,45 @@ components:
           type: [object, "null"]
         ews:
           type: [object, "null"]
+        supervision:
+          $ref: "#/components/schemas/Supervision"
+    Supervision:
+      type: object
+      description: "What the status file of synwave-broadcastd says of the supervision of the two sources. Read only."
+      required: [enabled, link, age_ms, state, inputs]
+      properties:
+        enabled:
+          type: boolean
+        link:
+          type: string
+          enum: ["off", "ok", "stale", "unreadable"]
+        age_ms:
+          type: [integer, "null"]
+        state:
+          type: [object, "null"]
+          description: "on_air, alarms, changes, packets_sent, output_errors, tcp_clients and tcp_refused; a figure the service does not say is null."
+        inputs:
+          type: array
+          maxItems: 2
+          description: "The sources, each with input, health, counters, open and connected; connected is null for a source without a connection."
+          items:
+            type: object
+            required: [open, connected]
+            properties:
+              open: {type: boolean}
+              connected:
+                type: [boolean, "null"]
+              input: {}
+              health: {}
+              good: {}
+              damaged: {}
+              blank: {}
+              lost: {}
+              duplicated: {}
+              reordered: {}
+              restarts: {}
+              refused: {}
+              silent_ms: {}
     LevelFrame:
       type: object
       required: [seq, at, meters]

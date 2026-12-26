@@ -212,6 +212,18 @@ class ContractTest(unittest.TestCase):
         for code in ("429", "503", "423", "422"):
             self.assertNotIn(code, stop["responses"])
 
+    def test_the_clock_is_read_by_who_reads_and_says_it_is_simulated(self):
+        route = self.contract["paths"]["/api/v1/clock"]
+        self.assertEqual(list(route), ["get"])
+        self.assertEqual(route["get"]["x-synwave-permission"], "read")
+        schemas = self.contract["components"]["schemas"]
+        self.assertEqual(schemas["ClockView"]["required"], ["simulated", "reference", "ocxo"])
+        self.assertEqual(schemas["OcxoView"]["required"], ["tune_used_percent", "exhaustion_date"])
+
+    def test_the_warning_ends_with_a_restart_only_when_it_is_not_resumed(self):
+        description = self.contract["paths"]["/api/v1/ews"]["post"]["description"]
+        self.assertIn("unless the server is set to resume it (ews.resume)", description)
+
     def test_renewing_the_holdover_is_an_order_of_a_person_who_may_arm(self):
         renew = self.contract["paths"]["/api/v1/clock/holdover/renew"]["post"]
         self.assertEqual((renew["x-synwave-permission"], renew["x-synwave-action"]), ("arm", "holdover.renew"))
