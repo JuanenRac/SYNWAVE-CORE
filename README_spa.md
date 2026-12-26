@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnología | Python 3.11+, JSON Schema, OpenAPI 3.1 |
 | Destino | Biblioteca que usan los demás repositorios |
 | Licencia | GPL-3.0-or-later |
-| Pruebas | 250 (`unittest`) |
+| Pruebas | 256 (`unittest`) |
 
 ## 📡 Qué es
 
@@ -66,6 +66,8 @@ No depende de ningún otro repositorio. El servidor, los servicios y los cliente
 Un paquete Python sin dependencias con el modelo común: calidad de la telemetría, códigos de error, sobre de los mensajes, transacción de configuración, estados del transmisor y permiso de emisión, validación de perfiles, alarmas y eventos. Incluye esquemas JSON, documentos de conformidad para cualquier lenguaje, el contrato OpenAPI de cada ruta del servidor y el contrato AsyncAPI de sus mensajes WebSocket y MQTT, y pruebas que leen ambos contratos. Los contratos son un borrador, descrito en `docs/CONTRACTS.md`. Distinguen una petición de silencio RF (pedida, confirmada o sin confirmar) de un silencio confirmado, que exige tres lecturas coincidentes. También describe la parrilla de programación del servidor (ninguna de sus rutas toca el transmisor), las reglas de variantes y tabla de potencia, las de la referencia de tiempo externa y su mantenimiento sin ella, y las negativas a reanudar solo tras un corte de red o a que una unidad de reserva tome el relevo. Todo probado solo en un ordenador. Tiene además las reglas de un emplazamiento de red de frecuencia única, como modelo en el ordenador.
 
 Los contratos cubren también el editor RDS y su horario, la aplicación de un múltiplex con sus entradas y salidas de red a la cadena DAB y las definiciones del enlace con la FPGA (un formato de trama con CRC, en C++, SystemVerilog y Python). Comprobado solo en un ordenador.
+
+Los contratos cubren además el perfil de equipo que fija la fábrica, el aviso de emergencia y el plan de portadoras RDS2.
 
 ## 📊 Estado del proyecto
 
