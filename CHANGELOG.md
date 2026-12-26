@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Contract of `GET /api/broadcast`, the status of SYNWAVE-BROADCAST as the server shows it.
+- Contract of the emergency warning (EWS): `GET` and `POST /api/v1/ews`, with the actions `ews.start` and `ews.stop`, a confirmation and the permission to change the programme.
 - The language of the day and month names of RDS takes ten more European languages (`station_language`).
 
 - Contract of the routes of the server outside `/api/v1` (`openapi/synwave-screens.yaml`): level meters and their event stream, multiplex status, EDI reception and its switches, level calibration of the RF analyzer and pairing by QR, with permissions, statuses and bodies, and contract tests. It describes what the server already answers; `synwave-server.yaml` does not change, so nothing has to be synced.
