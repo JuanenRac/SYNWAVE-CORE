@@ -12,4 +12,6 @@ A Python package without dependencies with the shared model: telemetry quality, 
 
 The contracts also cover the RDS editor and its timetable, applying a multiplex with its network inputs and outputs to the DAB chain, and the definitions of the link to the FPGA (a frame format with CRC, in C++, SystemVerilog and Python). Checked on a host only.
 
+The contracts also cover the equipment profile fixed by the factory, the emergency warning and the plan of the RDS2 carriers.
+
 ![Architecture](../images/architecture.svg)

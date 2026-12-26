@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technologies | Python 3.11+, JSON Schema, OpenAPI 3.1 |
 | Cible | Bibliothèque utilisée par les autres dépôts |
 | Licence | GPL-3.0-or-later |
-| Tests | 250 (`unittest`) |
+| Tests | 256 (`unittest`) |
 
 ## 📡 De quoi il s'agit
 
@@ -66,6 +66,8 @@ Il ne dépend d'aucun autre dépôt. Le serveur, les services et les clients y p
 Un paquet Python sans dépendances avec le modèle commun : qualité de la télémétrie, codes d'erreur, enveloppe des messages, transaction de configuration, états de l'émetteur et autorisation d'émettre, validation des profils, alarmes et événements. Il est accompagné de schémas JSON, de documents de conformité pour tout langage, du contrat OpenAPI de chaque route du serveur et du contrat AsyncAPI de ses messages WebSocket et MQTT, et de tests qui lisent les deux contrats. Les contrats sont une ébauche, décrite dans `docs/CONTRACTS.md`. Ils distinguent une demande de coupure RF (demandée, confirmée ou non confirmée) d'une coupure confirmée, qui exige trois mesures concordantes. Il décrit aussi la grille des programmes du serveur (aucune de ses routes ne touche l'émetteur), les règles de variantes et de table de puissance, celles de la référence de temps externe et de son maintien, et les refus d'une reprise automatique après une coupure de courant ou d'un relais par une unité de secours. Le tout essayé sur ordinateur seulement. Il comporte aussi les règles d'un site de réseau à fréquence unique, sous forme de modèle sur ordinateur.
 
 Les contrats couvrent aussi l'éditeur RDS et sa grille, l'application d'un multiplex avec ses entrées et sorties réseau à la chaîne DAB, et les définitions de la liaison avec le FPGA (un format de trame avec CRC, en C++, SystemVerilog et Python). Vérifié sur ordinateur seulement.
+
+Les contrats couvrent aussi le profil d'équipement fixé en usine, l'alerte d'urgence et le plan des porteuses RDS2.
 
 ## 📊 État du projet
 
