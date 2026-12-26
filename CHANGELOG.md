@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Server contract: the preference `rds_profile` also takes `rds2`, which shows everything `complete` shows and the plan of the RDS2 carriers. Only a view. Consumers that copy the contracts need to sync.
 - Catalog of faults: 606 `NODE_ALARM_UNKNOWN`, the warning for an alarm of a node whose number is not in the catalog of the bus; `synwave_core.can.fault_of_alarm` says which fault each number raises. Consumers need to sync the contracts.
 - Server contract: `GET /api/v1/clock`, the time reference and the used tuning range of the OCXO with the date it is expected to run out. Simulation. Consumers that copy the contracts need to sync.
 - Contract of the routes outside `/api/v1`: `GET /api/broadcast` also carries `supervision`, which the server already answers.
