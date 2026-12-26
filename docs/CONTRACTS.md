@@ -174,6 +174,20 @@ No figure of a unit is kept in the repository. `variants.load` reads them from a
 `SYNWAVE_VARIANTS_FILE`: `{"variants": {"<module>": {"max_fm", "max_dab", "both_bands", "released"}}, "pa": {"released", "rows": [...]}}`.
 Without the file there is no profile and every request is refused. The figures of the cases are invented. This is a host model; the server does not call it yet.
 
+## Equipment profile
+
+What the factory fixes for a unit: what it is for (`FM`, `DAB` or `FM_DAB`), its DAC module and its power model. Module `synwave_core.equipment`, catalog
+[equipment.json](../schemas/catalog/equipment.json) and the cases every implementation reproduces, [equipment-cases.json](../schemas/catalog/equipment-cases.json).
+The server answers it at `GET /api/v1/equipment`; clients show what `features`, `outputs` and `setting_groups` say.
+
+- Until the factory fixes a profile every function is available. This is what development and tests use.
+- A profile hides or disables. It removes no code, no route and no stored value.
+- No channel of an excluded band can be put in use or armed (`MODE_NOT_SUPPORTED`). Taking one out of use is always allowed.
+- Fixing it is an operation of the factory, apart from the normal users: a switch of the server, off as shipped, and the permission `factory`, which no
+  role holds as shipped. A stored profile that cannot be understood makes nothing that goes on air available.
+- No figure of a real power model is in this repository. `max_fm_w`, `max_dab_w` and `max_level_dbm` are set with the profile; only `max_level_dbm` is
+  checked today, against the ceiling of the output level. The power table of the PA is in `synwave_core.variants`.
+
 ## Reference and holdover
 
 `reference` says what refuses to arm and what stops. A profile with DAB, or in a single frequency network, needs an external reference (GNSS,
