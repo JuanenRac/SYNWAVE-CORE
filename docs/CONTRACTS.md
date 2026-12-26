@@ -23,7 +23,9 @@ The Python package reads the schemas from a checkout of this repository; an inst
 
 [synwave-server.yaml](../openapi/synwave-server.yaml) is the contract of `/api/v1` and [synwave-server-async.yaml](../openapi/synwave-server-async.yaml) that of the WebSocket and MQTT.
 [synwave-screens.yaml](../openapi/synwave-screens.yaml) is that of the routes of the server outside `/api/v1`: level meters, multiplex status, EDI reception,
-level calibration, pairing, the single programme grid, continuity, the recorder, the black box and the roles. Their bodies are plain objects, not commands.
+level calibration, pairing, the single programme grid, continuity, the recorder, the black box, the roles and the audio processor. Their bodies are plain objects, not commands.
+
+[processor.json](../schemas/catalog/processor.json) lists the stages and settings of the audio processor, names in eight languages: those of the FM processor of SYNWAVE-BROADCAST (`synwave-fm`) and the DAB loudness leveller of SYNWAVE-MUX, which has none. The FM processor of the multiplexer (`synwave-signal-fm`) is a different one and is not listed. Keys are those of the configuration file of `synwave-fm`.
 
 ## Quantities
 

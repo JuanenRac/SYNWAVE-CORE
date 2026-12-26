@@ -34,6 +34,8 @@ tags:
     description: "Level calibration of the RF analyzer. Reception only."
   - name: pairing
     description: "Pairing of a phone by QR and the discovery switch."
+  - name: processor
+    description: "The audio processor, FM and DAB apart, over a simulated signal."
 paths:
   /api/levels:
     get:
@@ -1048,6 +1050,188 @@ paths:
           $ref: "#/components/responses/Refused"
         "500":
           $ref: "#/components/responses/Refused"
+  /api/processor:
+    get:
+      operationId: getProcessor
+      tags: [processor]
+      summary: "The audio processor"
+      description: "The catalog of stages and parameters, the units (fm:1 to dab:8, only the bands the equipment has) and the saved presets. Every unit is off as shipped. Simulation: the settings act on a simulated signal and do not reach synwave-fm nor the multiplexer yet."
+      x-synwave-permission: read
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ProcessorView"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/processor/meters:
+    get:
+      operationId: getProcessorMeters
+      tags: [processor]
+      summary: "One look at the meters of a unit"
+      description: "The same frame that the WebSocket /ws sends to who watches the unit. Simulated."
+      x-synwave-permission: read
+      parameters:
+        - name: unit
+          in: query
+          required: true
+          schema: {type: string, pattern: "^(fm|dab):[1-8]$"}
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ProcessorFrame"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/processor/units/{id}:
+    post:
+      operationId: setProcessorUnit
+      tags: [processor]
+      summary: "Switch, bypass and settings of a unit"
+      description: "Only what is named changes. A preset puts every setting of its values and the defaults for the rest; values change single settings after it."
+      x-synwave-permission: programme
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, pattern: "^(fm|dab):[1-8]$"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProcessorChange"
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ProcessorUnit"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/processor/presets:
+    post:
+      operationId: saveProcessorPreset
+      tags: [processor]
+      summary: "Save a preset"
+      description: "A preset of the same name and band is replaced."
+      x-synwave-permission: programme
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProcessorPresetWrite"
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ProcessorPreset"
+        "400":
+          $ref: "#/components/responses/Refused"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "409":
+          $ref: "#/components/responses/Refused"
+        "413":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
+  /api/processor/presets/{id}/delete:
+    post:
+      operationId: deleteProcessorPreset
+      tags: [processor]
+      summary: "Delete a saved preset"
+      description: "The presets of the factory are not deleted."
+      x-synwave-permission: programme
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, maxLength: 16}
+      responses:
+        "200":
+          description: "Done."
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "synwave-server.yaml#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ProcessorPresetList"
+        "401":
+          $ref: "#/components/responses/Refused"
+        "403":
+          $ref: "#/components/responses/Refused"
+        "404":
+          $ref: "#/components/responses/Refused"
+        "429":
+          $ref: "#/components/responses/Refused"
+        "500":
+          $ref: "#/components/responses/Refused"
 components:
   securitySchemes:
     bearerAuth:
@@ -1065,6 +1249,132 @@ components:
           schema:
             $ref: "synwave-server.yaml#/components/schemas/ErrorEnvelope"
   schemas:
+    ProcessorView:
+      type: object
+      required: [simulated, catalog, units, presets]
+      properties:
+        simulated: {type: boolean, const: true}
+        catalog:
+          type: object
+          description: "schemas/catalog/processor.json."
+        units:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProcessorUnit"
+        presets:
+          $ref: "#/components/schemas/ProcessorPresetList"
+    ProcessorUnit:
+      type: object
+      required: [id, band, channel, on, bypass, values, label, config_lines]
+      properties:
+        id: {type: string, pattern: "^(fm|dab):[1-8]$"}
+        band:
+          type: string
+          enum: [fm, dab]
+        channel: {type: integer, minimum: 1, maximum: 8}
+        on: {type: boolean, description: "False as shipped: the audio passes untouched."}
+        bypass: {type: boolean}
+        values:
+          type: object
+          description: "Every setting of the band; keys and ranges in the catalog."
+        label:
+          type: [string, "null"]
+        config_lines:
+          type: array
+          description: "FM: the lines of the configuration file of synwave-fm that give these settings; empty for DAB."
+          items: {type: string}
+    ProcessorChange:
+      type: object
+      additionalProperties: false
+      properties:
+        on: {type: boolean}
+        bypass: {type: boolean}
+        preset: {type: string, maxLength: 64}
+        values: {type: object}
+    ProcessorPreset:
+      type: object
+      required: [id, band, name, values]
+      properties:
+        id: {type: string}
+        band:
+          type: string
+          enum: [fm, dab]
+        name: {type: string, maxLength: 32}
+        values: {type: object}
+    ProcessorPresetWrite:
+      type: object
+      required: [band, name, values]
+      additionalProperties: false
+      properties:
+        band:
+          type: string
+          enum: [fm, dab]
+        name: {type: string, minLength: 1, maxLength: 32}
+        values: {type: object}
+    ProcessorPresetList:
+      type: array
+      items:
+        $ref: "#/components/schemas/ProcessorPreset"
+    ProcessorLevels:
+      type: object
+      required: [peak_dbfs, rms_dbfs]
+      properties:
+        peak_dbfs: {type: array, items: {type: number}, minItems: 2, maxItems: 2}
+        rms_dbfs: {type: array, items: {type: number}, minItems: 2, maxItems: 2}
+    ProcessorFrame:
+      type: object
+      required: [unit, seq, at, simulated, on, bypass, active, input, output, loudness, reduction, spectrum, mpx]
+      properties:
+        unit: {type: string, pattern: "^(fm|dab):[1-8]$"}
+        seq: {type: integer, minimum: 0}
+        at: {type: string, format: date-time}
+        simulated: {type: boolean, const: true}
+        on: {type: boolean}
+        bypass: {type: boolean}
+        active:
+          type: array
+          description: "Stages that are processing now; none while off or bypassed."
+          items: {type: string}
+        input:
+          $ref: "#/components/schemas/ProcessorLevels"
+        output:
+          $ref: "#/components/schemas/ProcessorLevels"
+        loudness:
+          type: object
+          required: [momentary_lufs, short_lufs, integrated_lufs]
+          properties:
+            momentary_lufs: {type: number}
+            short_lufs: {type: number}
+            integrated_lufs: {type: number}
+        reduction:
+          type: object
+          description: "Gain of each stage in dB, null while the stage does not act. Compressor and limiter figures are positive reductions; AGC and leveller figures are the gain applied."
+          required: [agc_gain_db, band_reduction_db, limiter_reduction_db, leveller_gain_db]
+          properties:
+            agc_gain_db:
+              type: [number, "null"]
+            band_reduction_db:
+              type: [array, "null"]
+              items: {type: number}
+            limiter_reduction_db:
+              type: [number, "null"]
+            leveller_gain_db:
+              type: [number, "null"]
+        spectrum:
+          type: object
+          required: [bands_hz, input_db, output_db]
+          properties:
+            bands_hz: {type: array, items: {type: number}}
+            input_db: {type: array, items: {type: number}}
+            output_db: {type: array, items: {type: number}}
+        mpx:
+          type: [object, "null"]
+          description: "FM only."
+          properties:
+            deviation_peak_hz: {type: number}
+            limit_hz: {type: number}
+            pilot_hz: {type: number}
+            power_dbr: {type: number}
     GridView:
       type: object
       required: [revision, grid, time_zone, now_utc, now_local, holiday, in_force, missing_presets, simulated]
