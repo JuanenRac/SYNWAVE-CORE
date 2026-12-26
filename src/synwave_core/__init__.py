@@ -5,4 +5,4 @@
 # =============================================================================
 """Shared model of SYNWAVE: states and roles every component agrees on."""
 
-__version__ = "0.0.7"
+__version__ = "0.0.8"
